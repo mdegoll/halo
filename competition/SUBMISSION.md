@@ -22,7 +22,7 @@ With separate empty caches, this command took 71 seconds on the base and 64 seco
 
 ## Platforms used
 
-Hugging Face Jobs ran the comparison and both clean reproductions on one NVIDIA RTX PRO 6000 Blackwell Server Edition for 484 seconds. The preparation row uses the host's CPUs. A separate CPU job ran the regression tests in the same public `blackwell-1.3.0` image.
+Hugging Face Jobs ran the comparison and both clean reproductions on one NVIDIA RTX PRO 6000 Blackwell Server Edition for 484.617 seconds. The preparation row uses the host's CPUs. Separate CPU workers ran the regression tests in the same public `blackwell-1.3.0` image. [Test results](artifacts/inkling-packed-text/validation.txt)
 
 ## Reuse and scope
 
