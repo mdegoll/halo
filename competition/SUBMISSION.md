@@ -6,11 +6,13 @@ On the `opt-inkling` data-processing row, median preparation time fell from 25.4
 
 ## Method
 
-Halo encodes raw documents without padding. During a packed bake, it keeps each nonempty token sequence and passes the IDs to the packer. It can decide which documents to keep before writing an attention mask or reading the tokenized rows a second time. End-of-sequence handling and the packing algorithm are shared with the ordinary preprocessing path.
+Halo encodes raw documents without padding, so every position in a retained document would have a mask value of one. The packer needs only the IDs. The base spent a median 4.829 seconds scanning 100,000 tokenized FineWeb-Edu documents and rejected zero. The change tests each document as it is encoded, omits the temporary mask and passes retained IDs to the existing packer.
 
 ## Measurement
 
-The unmodified `inkling2-small-data-processing-cpu16` row timed 100,000 FineWeb-Edu documents with the released Inkling tokenizer, 16 pinned CPUs and three interleaved runs per commit after warm-up. Median throughput rose from 3,926.0 to 5,436.6 input rows per second. The input, packed-output, cold-cache and whole-launch checks passed. The timing covers the combined change to packed raw-text preparation. [Reference results](artifacts/inkling-packed-text/result.json) · [FineWeb-Edu sample-10BT](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) · [thinkingmachines/Inkling-2-Small](https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c)
+The unmodified `inkling2-small-data-processing-cpu16` row used the released Inkling tokenizer, 16 pinned CPUs and three interleaved runs per commit after warm-up. Median throughput rose from 3,926.0 to 5,436.6 input rows per second. Median time from launch to exit fell from 40.7 to 33.8 seconds. [Reference results](artifacts/inkling-packed-text/result.json) · [FineWeb-Edu sample-10BT](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) · [thinkingmachines/Inkling-2-Small](https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c)
+
+On a separate CPU worker, median preparation time fell on all four held-out corpora. WikiText-2 had 1,467 empty rows among 4,358. Both revisions retained the same 2,891 documents and produced identical packed output in 7.841 and 7.430 seconds. [All held-out measurements](artifacts/inkling-packed-text/heldout/README.md)
 
 From a clean checkout inside the public Halo image, run
 
