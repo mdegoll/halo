@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 import torch
-from datasets import Dataset, Features, List, Value
+from datasets import Dataset, Features
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
@@ -243,7 +243,7 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
-    packed_text = for_packing and config.mode == "text"
+    packed_text = for_packing and config.pack_sequences and config.mode == "text"
     if packed_text:
         process = functools.partial(
             _packed_text_batch,
@@ -251,8 +251,7 @@ def tokenize_dataset(
             tokenizer=tokenizer,
             eos_id=tokenizer.eos_token_id if config.append_eos else None,
         )
-        # A worker's first batch can consist entirely of rejected documents.
-        map_kwargs = {"batched": True, "features": Features({"input_ids": List(Value("int32"))})}
+        map_kwargs = {"batched": True}
     else:
         process = _row_processor(config, tokenizer, eos_token_ids)
         map_kwargs = {}

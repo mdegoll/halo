@@ -125,6 +125,24 @@ def test_packed_text_matches_packing_standalone_token_ids(tmp_path, monkeypatch,
     assert actual.to_dict() == expected.to_dict()
 
 
+def test_packed_text_preserves_sparse_token_ids(tmp_path, monkeypatch):
+    tokenizer = word_level_tokenizer()
+    wide_id = 2**31
+    monkeypatch.setattr(type(tokenizer), "__call__", lambda self, text, **kwargs: {"input_ids": [wide_id]})
+    corpus = Dataset.from_dict({"text": ["wide"]})
+    config = PreprocessingConfig(model_name_or_path="local", mode="text", pack_sequences=True, num_proc=1)
+
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "standalone"))
+    standalone = tokenize_dataset(corpus, tokenizer, config)
+    expected = coordinated_pack(standalone, config.max_length, num_proc=1)
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "packed"))
+    actual = preprocess_dataset(corpus, tokenizer, config)["train"]
+
+    assert expected.features["input_ids"].feature.dtype == "int64"
+    assert actual.features == expected.features
+    assert actual["input_ids"][0] == expected["input_ids"][0] == [wide_id, tokenizer.eos_token_id]
+
+
 def test_packed_text_refuses_a_split_with_no_token_ids(tmp_path, monkeypatch):
     monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "cache"))
     config = PreprocessingConfig(model_name_or_path="local", mode="text", pack_sequences=True, num_proc=1)
