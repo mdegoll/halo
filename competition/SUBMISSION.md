@@ -1,45 +1,25 @@
-# Submission
+# Packed raw-text preparation for Inkling 2
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Team lead: @mdegoll
 
-## Track
+The `opt-inkling` entry uses `thinkingmachines/Inkling-2-Small` in the `data-processing` category. The intended public fork branch is `feat/opt-inkling`.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## Method
 
-## What changed and why
+Halo encodes raw documents without padding. During a packed bake, it keeps each nonempty token sequence and passes the IDs to the packer. It can decide which documents to keep before writing an attention mask or reading the tokenized rows a second time. End-of-sequence handling and the packing algorithm are shared with the ordinary preprocessing path.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+## Measurement
 
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
+The eligible-hardware comparison is pending. The `inkling2-small-data-processing-cpu16` reference workload reads `HuggingFaceFW/fineweb-edu`, `sample-10BT`, and checks the token IDs and document lengths of every packed row in order. From the checkout in the public Halo image, run
 
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Reuse and scope
 
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Tinygrad's optional scalar expansion for uniform tensors illustrates how a consumer can use a constant without writing a full buffer. Halo applies this idea to the intermediate mask using its existing tokenizer, Arrow datasets and TRL packer. Standalone tokenization and chat preparation retain their output schemas. [tinygrad source](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86)
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- @mdegoll read and accepted the competition rules on 2026-12-01.

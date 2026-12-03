@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 import torch
-from datasets import Dataset, Features
+from datasets import Dataset, Features, List, Value
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
@@ -23,7 +23,12 @@ from halo.data.completion_spans import (
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
-from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
+from halo.data.pipeline.text_rows import (
+    build_chat_row_processor,
+    build_text_row_processor,
+    text_render_kwargs,
+    tokenize_text_document,
+)
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
@@ -103,25 +108,23 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
     return resolve_eos_token_ids(tokenizer, hf_config, generation_config)
 
 
-def _drop_rejected_rows(
-    tokenized: Dataset,
+def _drop_rejected_rows(tokenized: Dataset, config: PreprocessingConfig, split_name: str) -> Dataset:
+    return coordinated_filter(
+        tokenized, is_valid_example, desc=f"filtering {split_name}", num_proc=resolve_map_num_proc(config.num_proc)
+    )
+
+
+def _report_bake_rejections(
+    original_len: int,
+    filtered_len: int,
     config: PreprocessingConfig,
     split_name: str,
     *,
     stage: str,
     cause: str,
     context: str,
-) -> Dataset:
+) -> None:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
-    original_len = len(tokenized)
-    tokenized = coordinated_filter(
-        tokenized,
-        is_valid_example,
-        desc=f"filtering {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-    )
-    filtered_len = len(tokenized)
-
     if original_len > 0 and filtered_len == 0:
         raise ValueError(
             f"Every example in the '{split_name}' split was dropped during {stage} "
@@ -130,7 +133,6 @@ def _drop_rejected_rows(
         )
 
     report_rejected_rows(original_len, filtered_len, context)
-    return tokenized
 
 
 def _reject_fully_masked_labels(tokenized: Dataset, split_name: str) -> None:
@@ -214,6 +216,15 @@ def _bake_labels(
     )
 
 
+def _packed_text_batch(batch: dict, *, text_field: str, tokenizer: PreTrainedTokenizer, eos_id: int | None) -> dict:
+    documents = []
+    for text in batch.get(text_field, ()):
+        ids = tokenize_text_document(text, tokenizer, eos_id)
+        if ids:
+            documents.append(ids)
+    return {"input_ids": documents}
+
+
 def tokenize_dataset(
     dataset: Dataset,
     tokenizer: PreTrainedTokenizer,
@@ -221,8 +232,9 @@ def tokenize_dataset(
     split_name: str = "train",
     *,
     eos_token_ids: frozenset[int] | None = None,
+    for_packing: bool = False,
 ) -> Dataset:
-    """Input_ids and attention_mask, plus labels under ``train_on_completions_only``; resolves unset terminators.
+    """Token IDs, attention masks and any completion labels. Raw text going straight to the packer needs only IDs.
     Refuses ``reasoning_effort_field`` under a template that renders no level, as run setup does, since a run training
     the baked rows renders none of them."""
     reject_unrendered_reasoning_effort(tokenizer, config.reasoning_effort_field)
@@ -231,16 +243,32 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
+    packed_text = for_packing and config.mode == "text"
+    if packed_text:
+        process = functools.partial(
+            _packed_text_batch,
+            text_field=config.text_field,
+            tokenizer=tokenizer,
+            eos_id=tokenizer.eos_token_id if config.append_eos else None,
+        )
+        # A worker's first batch can consist entirely of rejected documents.
+        map_kwargs = {"batched": True, "features": Features({"input_ids": List(Value("int32"))})}
+    else:
+        process = _row_processor(config, tokenizer, eos_token_ids)
+        map_kwargs = {}
     tokenized = coordinated_map(
         dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
+        process,
         desc=f"tokenizing {split_name}",
         num_proc=resolve_map_num_proc(config.num_proc),
-        # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
         remove_columns=list(dataset.column_names),
+        **map_kwargs,
     )
-    tokenized = _drop_rejected_rows(
-        tokenized,
+    if not packed_text:
+        tokenized = _drop_rejected_rows(tokenized, config, split_name)
+    _report_bake_rejections(
+        len(dataset),
+        len(tokenized),
         config,
         split_name,
         stage="tokenization",
@@ -431,8 +459,10 @@ def tokenize_vlm_dataset(
             "max_pixels": config.max_pixels,
         },
     )
-    tokenized = _drop_rejected_rows(
-        tokenized,
+    tokenized = _drop_rejected_rows(tokenized, config, split_name)
+    _report_bake_rejections(
+        len(dataset),
+        len(tokenized),
         config,
         split_name,
         stage="VLM tokenization",

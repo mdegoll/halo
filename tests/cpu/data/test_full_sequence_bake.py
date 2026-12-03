@@ -9,8 +9,11 @@ from trl.trainer.sft_trainer import DataCollatorForLanguageModeling as TRLDataCo
 
 from halo.data.collators.packing import DataCollatorWithFlattening, DataCollatorWithPacking
 from halo.data.collators.padded import DataCollatorForCausalLMWithPadding
+from halo.data.pipeline.coordinated_map import coordinated_pack
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.preparation import preprocess_dataset
+from halo.data.preprocessed.tokenization import tokenize_dataset
+from tests.common.tiny_models import word_level_tokenizer
 from tests.common.tokenizers import load_cached_tokenizer
 
 MODEL = "Qwen/Qwen3-0.6B"
@@ -81,6 +84,54 @@ def test_a_full_sequence_bake_stores_no_labels(tmp_path, monkeypatch, tokenizer,
         rows = _bake(tmp_path / f"{mode}-{packed}", monkeypatch, tokenizer, packed=packed, mode=mode)
         assert rows and all("labels" not in row for row in rows), f"{mode} packed={packed}: {sorted(rows[0])}"
         assert all(("attention_mask" in row) != packed for row in rows), f"{mode} packed={packed}: {sorted(rows[0])}"
+
+
+@pytest.mark.parametrize(
+    ("strategy", "append_eos", "workers"), [("bfd", True, 1), ("bfd_split", False, 2), ("wrapped", True, 1)]
+)
+def test_packed_text_matches_packing_standalone_token_ids(tmp_path, monkeypatch, strategy, append_eos, workers):
+    tokenizer = word_level_tokenizer(["red", "blue"])
+    # The leading rejections exhaust a writer batch at one worker and a whole shard at two.
+    texts = [None] * 1000 + ["", "unknown", "  ", "red blue red blue red blue", "blue", "red"]
+    corpus = Dataset.from_dict({"body": texts, "labels": [[99]] * len(texts)})
+    config = PreprocessingConfig(
+        model_name_or_path="local",
+        mode="text",
+        text_field="body",
+        max_length=4,
+        pack_sequences=True,
+        packing_strategy=strategy,
+        append_eos=append_eos,
+        num_proc=workers,
+    )
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "standalone"))
+    standalone = tokenize_dataset(corpus, tokenizer, config)
+    ids = [[0], [], [2, 3, 2, 3, 2, 3], [3], [2]]
+    ids = [doc + [tokenizer.eos_token_id] for doc in ids] if append_eos else [doc for doc in ids if doc]
+    assert standalone.to_dict() == {"input_ids": ids, "attention_mask": [[1] * len(doc) for doc in ids]}
+    expected = coordinated_pack(standalone, config.max_length, strategy, num_proc=1)
+
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "packed"))
+    tokenizer_call = type(tokenizer).__call__
+
+    def encode_without_mask(self, *args, **kwargs):
+        assert kwargs.get("return_attention_mask") is False
+        return tokenizer_call(self, *args, **kwargs)
+
+    monkeypatch.setattr(type(tokenizer), "__call__", encode_without_mask)
+    actual = preprocess_dataset(corpus, tokenizer, config)["train"]
+    assert set(actual.column_names) == {"input_ids", "seq_lengths"}
+    assert actual.features == expected.features
+    assert actual.to_dict() == expected.to_dict()
+
+
+def test_packed_text_refuses_a_split_with_no_token_ids(tmp_path, monkeypatch):
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "cache"))
+    config = PreprocessingConfig(model_name_or_path="local", mode="text", pack_sequences=True, num_proc=1)
+    tokenizer = word_level_tokenizer()
+    tokenizer.eos_token = None
+    with pytest.raises(ValueError, match="Every example in the 'train' split was dropped"):
+        preprocess_dataset(Dataset.from_dict({"text": ["", None, "   "]}), tokenizer, config)
 
 
 def test_packed_rows_batch_alike_with_and_without_the_copy(tmp_path, monkeypatch, tokenizer):
