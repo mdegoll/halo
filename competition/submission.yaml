@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# announced by the organizers. Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: "opt-inkling"
+track: "opt-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,7 +31,7 @@ track: "opt-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Omit temporary attention masks during packed text preparation"
+title: "Skip temporary masks and a second document scan when packing text for Gemma"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: "The packed raw-text bake accepts or rejects each document during encoding and sends only token IDs to the packer."
@@ -54,7 +54,7 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16"       # ONE command that reproduces your result
+  command: "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -150,20 +150,28 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on:
-  - "https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86"       # anyone else's published work you reused. You only get credit for what you add on top.
+  - "https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  - "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT"
+  - "https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet"
+  - "https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
+  - "https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86"
+  - "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts:
+  - "competition/artifacts/gemma-packed-text/local-pilot.json"
 agents:
   - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: "Applies to the offline packed raw-text bake. The official hardware comparison is pending."     # free form: where it does not help, what it costs, what you did not test
+notes: "Our Inkling and Gemma entries share the same Halo code at 972c1d054310ca56e91c6976ac21d061ab8294b2. Each uses its own model-specific reference row."
+limitations: "The local pilot used two emulated x86 CPUs. Median preparation time fell from 24.72 to 20.75 s on 4,096 FineWeb-Edu documents. Median launch time rose from 44.56 to 47.07 s. The official Gemma comparison is pending."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
-  model: "thinkingmachines/Inkling-2-Small"
-  reference_row: "inkling2-small-data-processing-cpu16"           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+  model: "google/gemma-4-26B-A4B-it"
+  reference_row: "gemma4-26b-a4b-data-processing-cpu16"
+  model_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
