@@ -1,0 +1,11 @@
+{
+  "id": "sb-01M91J8EW58P7J6Q562W5DHZPW",
+  "stage": "cpu",
+  "exit": 0,
+  "duration_seconds": 389.699401,
+  "gross_usd": "0.26741259",
+  "cost_by_resource": {
+    "CPU": "0.24577042",
+    "Memory": "0.02164216"
+  }
+}

@@ -2,7 +2,7 @@
 
 Team lead: @mdegoll
 
-This entry tests whether our Inkling data-processing change transfers to the tokenizer for `google/gemma-4-26B-A4B-it`. The designated public fork branch for `opt-gemma` is `feat/opt-gemma`. [Gemma tokenizer](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52)
+Our Inkling data-processing change raised throughput by 19.42% in a native CPU trial using `google/gemma-4-26B-A4B-it`. The official eligible-host comparison is pending. The designated public fork branch for `opt-gemma` is `feat/opt-gemma`. [Gemma tokenizer](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) · [CPU comparison](artifacts/gemma-packed-text/native-cpu/report.txt)
 
 ## Method
 
@@ -10,9 +10,9 @@ Halo's packer needs the token IDs of each unpadded document. The base writes an 
 
 ## Measurement
 
-The official Gemma comparison is pending. In the local pilot, median preparation time fell from 24.72 to 20.75 seconds over 4,096 FineWeb-Edu documents. Median time from launch to exit rose from 44.56 to 47.07 seconds. Both versions produced identical token IDs and document boundaries on the FineWeb-Edu sample and the WikiText-2 test split. [All local runs](artifacts/gemma-packed-text/local-pilot.json) · [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) · [WikiText-2 test split](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet)
+The native CPU trial compared three runs per side over 100,000 FineWeb-Edu documents with 16 pinned workers. Median preparation time fell from 28.254 to 23.659 seconds and the whole launch fell from 43.5 to 39.0 seconds. Each launch produced the same 90,458,604 token IDs and document boundaries. The gain passed the condition we set for trying an eligible GPU host. [Trial protocol](artifacts/gemma-packed-text/native-protocol.json) · [Native results](artifacts/gemma-packed-text/native-cpu/result.json) · [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
 
-The native CPU trial determines whether to allocate an eligible GPU host. It requires higher median throughput outside the benchmark's noise margin and a shorter median whole launch. [Trial protocol](artifacts/gemma-packed-text/native-protocol.json)
+On two emulated x86 CPUs, median preparation time fell from 24.72 to 20.75 seconds over 4,096 documents, but median time from launch to exit rose from 44.56 to 47.07 seconds. Token IDs and document boundaries matched on both this sample and WikiText-2. [All local runs](artifacts/gemma-packed-text/local-pilot.json) · [WikiText-2 test split](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet)
 
 From the root of a clean checkout in the public Halo image, run
 
@@ -22,7 +22,7 @@ python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-proce
 
 ## Platforms used
 
-Docker Desktop on Apple Silicon ran the local pilot in the public Halo Hopper image with two emulated x86 CPUs. The shared code also passed its packing regression tests on a Hugging Face Jobs CPU worker. The broader CPU suite had one GPT-OSS failure that also occurred on the base. [Regression results](artifacts/gemma-packed-text/shared-code-validation.txt)
+Modal ran the native CPU trial in one x86 VM for 389.699401 seconds at $0.26741259 before credits. Docker Desktop ran the emulated pilot. The shared code passed its packing regression tests on Hugging Face Jobs. The broader CPU suite reproduced a GPT-OSS failure on both revisions. [Modal usage](artifacts/gemma-packed-text/native-cpu/usage.json) · [Regression results](artifacts/gemma-packed-text/shared-code-validation.txt)
 
 ## Reuse and scope
 
