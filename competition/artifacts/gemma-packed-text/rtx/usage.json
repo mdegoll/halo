@@ -1,0 +1,12 @@
+{
+  "id": "sb-CefU0JVuJ3ZtOmNIJzPIzH",
+  "stage": "rtx",
+  "exit": 0,
+  "duration_seconds": 582.000208,
+  "gross_usd": "0.67816828",
+  "cost_by_resource": {
+    "Memory": "0.00776515",
+    "RTX-PRO-6000": "0.54805020",
+    "CPU": "0.12235293"
+  }
+}

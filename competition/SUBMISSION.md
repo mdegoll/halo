@@ -2,31 +2,41 @@
 
 Team lead: @mdegoll
 
-Our Inkling data-processing change raised throughput by 19.42% in a native CPU trial using `google/gemma-4-26B-A4B-it`. The official eligible-host comparison is pending. The designated public fork branch for `opt-gemma` is `feat/opt-gemma`. [Gemma tokenizer](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) · [CPU comparison](artifacts/gemma-packed-text/native-cpu/report.txt)
+Halo prepared 100,000 FineWeb-Edu documents with the tokenizer for `google/gemma-4-26B-A4B-it` at 5,423.6 rows per second, up from 4,349.0 (+24.71%). The designated public fork branch for `opt-gemma` is `feat/opt-gemma`. [Benchmark report](artifacts/gemma-packed-text/rtx/report.txt) · [Gemma tokenizer](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) · [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
 
 ## Method
 
-Halo's packer needs the token IDs of each unpadded document. The base writes an attention mask of ones alongside those IDs and scans the tokenized rows for empty sequences. Our change keeps each nonempty sequence as the tokenizer produces it and passes the IDs to the same packer. The Gemma benchmark hashes both token IDs and document lengths in row order.
+Halo's base implementation writes a one in the attention mask for every token in an unpadded document. The packer takes only token IDs. Our Inkling and Gemma entries use the same change. Halo maps batches of documents, tokenizes each document separately and retains nonempty sequences during encoding. This skips writing the intermediate masks and scanning the tokenized dataset a second time. [Tokenization code](../halo/data/preprocessed/tokenization.py) · [Regression tests](../tests/cpu/data/test_full_sequence_bake.py)
 
-## Measurement
+## Measurements
 
-The native CPU trial compared three runs per side over 100,000 FineWeb-Edu documents with 16 pinned workers. Median preparation time fell from 28.254 to 23.659 seconds and the whole launch fell from 43.5 to 39.0 seconds. Each launch produced the same 90,458,604 token IDs and document boundaries. The gain passed the condition we set for trying an eligible GPU host. [Trial protocol](artifacts/gemma-packed-text/native-protocol.json) · [Native results](artifacts/gemma-packed-text/native-cpu/result.json) · [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
+The full sample ran on 16 pinned CPU workers in each native comparison, with one discarded warm-up and three interleaved timed runs per revision. All eight launches on each host produced 22,159 packed rows and 90,458,604 token IDs with identical document boundaries. The emulated pilot used 4,096 documents and four timed runs per side. [Eligible-host runs](artifacts/gemma-packed-text/rtx/result.json) · [CPU screening runs](artifacts/gemma-packed-text/native-cpu/result.json) · [Emulated pilot](artifacts/gemma-packed-text/local-pilot.json) · [Trial protocol](artifacts/gemma-packed-text/native-protocol.json)
 
-On two emulated x86 CPUs, median preparation time fell from 24.72 to 20.75 seconds over 4,096 documents, but median time from launch to exit rose from 44.56 to 47.07 seconds. Token IDs and document boundaries matched on both this sample and WikiText-2. [All local runs](artifacts/gemma-packed-text/local-pilot.json) · [WikiText-2 test split](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet)
+| Host | Median preparation, base / change | Median launch to exit, base / change |
+| --- | ---: | ---: |
+| RTX PRO 6000 host, 100,000 documents | 22.994 / 18.438 s | 37.2 / 33.3 s |
+| CPU VM, 100,000 documents | 28.254 / 23.659 s | 43.5 / 39.0 s |
+| Two emulated x86 CPUs, 4,096 documents | 24.72 / 20.75 s | 44.56 / 47.07 s |
 
-From the root of a clean checkout in the public Halo image, run
+The whole launch took longer in the emulated pilot. That pilot also compared the complete packed output on the WikiText-2 test split. [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet) A local check with the Gemma tokenizer reproduced all token IDs, document boundaries and Arrow types under all three packing strategies with the end-of-sequence token on and off. [Edge cases](artifacts/gemma-packed-text/edge-cases/verification.json) · [Edge inputs and outputs](artifacts/gemma-packed-text/edge-cases/raw.tar.gz)
+
+## Reproduce
+
+From a clean checkout in `public.ecr.aws/whitecircle/halo:blackwell-1.3.0`, run
 
 ```bash
 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
+With empty caches the command took 100 seconds on `db5cca3f2f52` and 92 seconds on `55e03222f39a`. The packed-batch digests matched. [Base replay](artifacts/gemma-packed-text/rtx/repro-base.log) · [Changed replay](artifacts/gemma-packed-text/rtx/repro-head.log) · [All launch logs](artifacts/gemma-packed-text/rtx/launches.tar.gz)
+
 ## Platforms used
 
-Modal ran the native CPU trial in one x86 VM for 389.699401 seconds at $0.26741259 before credits. Docker Desktop ran the emulated pilot. The shared code passed its packing regression tests on Hugging Face Jobs. The broader CPU suite reproduced a GPT-OSS failure on both revisions. [Modal usage](artifacts/gemma-packed-text/native-cpu/usage.json) · [Regression results](artifacts/gemma-packed-text/shared-code-validation.txt)
+Modal ran the CPU trial in 389.7 seconds and the RTX comparison with both clean reproductions in 582.0 seconds. The two jobs cost $0.94558087 before credits. Docker Desktop ran the emulated check. The shared code passed its packing tests on Hugging Face Jobs. A GPT-OSS test in the wider suite failed on both revisions. [CPU usage](artifacts/gemma-packed-text/native-cpu/usage.json) · [RTX usage](artifacts/gemma-packed-text/rtx/usage.json) · [Regression results](artifacts/gemma-packed-text/shared-code-validation.txt)
 
 ## Reuse and scope
 
-Tinygrad's scalar expansion for uniform tensors inspired omitting the mask. Karpathy's autoresearch informed the choice to fix the evaluator and code revision before measuring. This benchmark covers offline preparation of packed raw text. Training-step time and GPU memory use remain unmeasured. [tinygrad source](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86) · [autoresearch protocol](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md)
+Tinygrad's scalar expansion inspired omitting uniform masks. Karpathy's autoresearch informed our choice to fix the evaluator and code revision before measuring. The benchmark times these preparation changes together. Training-step time and GPU memory use remain unmeasured. [tinygrad source](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86) · [autoresearch protocol](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md)
 
 ## Acknowledgment
 

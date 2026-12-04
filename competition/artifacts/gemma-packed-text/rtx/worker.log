@@ -1,0 +1,72 @@
+Fri Dec  4 22:29:11 UTC 2026
+Linux x86_64
+Filesystem      Size  Used Avail Use% Mounted on
+none            512G  8.0K  512G   1% /
+               total        used        free      shared  buff/cache   available
+Mem:            32Gi       8.2Mi        31Gi          0B       7.1Mi        31Gi
+Swap:             0B          0B          0B
+Native host: x86_64 16 None {'name': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'total_mib': 97887, 'free_mib': 97301}
+/input/gemma.bundle is okay
+The bundle contains this ref:
+55e03222f39a085aa2f359b922d1e4c5d0290c84 refs/heads/feat/opt-gemma
+The bundle requires this ref:
+db5cca3f2f529557a50dc9c76d116469dfbbdb32 
+The bundle uses this hash algorithm: sha1
+Comparing gemma4-26b-a4b-data-processing-cpu16 db5cca3f2f529557a50dc9c76d116469dfbbdb32 and 55e03222f39a085aa2f359b922d1e4c5d0290c84 at 22:29:19
+[compare] scratch root /tmp/gemma-trial/reference (from --root)
+[compare] gemma4-26b-a4b-data-processing-cpu16: 6 measured launches and 2 discarded warm-up launches, each a cold data-processing run over the whole sample on 16 pinned CPUs. A launch an earlier run of the same base, head and kit finished is read back.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+{
+ "repo": "HuggingFaceFW/fineweb-edu",
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "file": "sample/10BT/000_00000.parquet",
+ "rows": 100000,
+ "columns": [
+  "id",
+  "text"
+ ],
+ "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+ "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample head in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/warm-up-head
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample base in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/warm-up-base
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample base in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/base-1
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample head in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/head-1
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample head in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/head-2
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample base in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/base-2
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample base in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/base-3
+[compare] gemma4-26b-a4b-data-processing-cpu16 whole sample head in /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/sample/head-3
+gemma4-26b-a4b-data-processing-cpu16: base db5cca3f2f52, head 55e03222f39a
+CPU only: 16 map workers on CPUs 0-15
+point                          base rows/s         head rows/s  speedup  checks
+whole sample                       4,349.0             5,423.6    1.247  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.247 (+24.7%, 1 points outside noise)
+[compare] wrote /tmp/gemma-trial/reference/results/gemma4-26b-a4b-data-processing-cpu16/result.json
+gemma4-26b-a4b-data-processing-cpu16: base db5cca3f2f52, head 55e03222f39a
+CPU only: 16 map workers on CPUs 0-15
+point                          base rows/s         head rows/s  speedup  checks
+whole sample                       4,349.0             5,423.6    1.247  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.247 (+24.7%, 1 points outside noise)
+
+result:
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 3
+  baseline: 4349.0
+  value: 5423.6
+  conditions: 'reference row gemma4-26b-a4b-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.2471 (+24.71%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 37.2/33.3, 33.7. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 4.6/3.9. The head''s warm-up launch in the clock over its measured median: whole sample 1.02. CPU seconds
+    in the clock per pinned CPU and second, the median base/head: whole sample 0.59/0.54 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 4349.0
+    value: 5423.6
+
+Fri Dec  4 22:38:53 UTC 2026
