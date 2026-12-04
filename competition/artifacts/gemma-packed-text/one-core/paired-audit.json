@@ -1,0 +1,33 @@
+{
+  "scope": "local exploratory 1/64 FineWeb, not an eligible benchmark",
+  "warmups": 2,
+  "timed_launches": 8,
+  "pairs_saved_seconds": [
+    7.265801253999996,
+    3.150896544000034,
+    0.9999059180000245,
+    4.384517544000062
+  ],
+  "pairs_saved_percent": [
+    34.98678117794927,
+    13.461310138220917,
+    4.8071402919128605,
+    18.070221599921084
+  ],
+  "base_first_median_saving_s": 5.825159399000029,
+  "mask_first_median_saving_s": 2.075401231000029,
+  "arm_medians_s": {
+    "base": 22.103744218500026,
+    "mask": 19.839890446
+  },
+  "median_paired_saving_s": 3.7677070440000477,
+  "median_paired_time_reduction_percent": 15.765765869071,
+  "mask_wins": 4,
+  "rows": 353,
+  "token_ids": 1437516,
+  "packed_sha256": "0618e40b45876b60d140f8708ea53f84a613ae9fa13822080348a7b155a18b31",
+  "outputs_matching_first_base": 10,
+  "direct_comparisons_against_first_base": 9,
+  "result_sha256": "1730fa706fa3d9e09807d1a0b9bc5ed95375afa239b18904972dcec3dc974768",
+  "billed_usd": 0
+}
