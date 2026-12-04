@@ -169,7 +169,7 @@ artifacts:
 agents:
   - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "Median preparation for 100,000 documents fell from 25.471 s to 18.394 s (27.78% less time). Every repeat produced the same 23,469 packed rows and 95,781,865 tokens. Empty-cache reproduction took 71 s on base and 64 s on the measured commit."
-limitations: "The benchmark covers packed raw-text preparation for the Inkling tokenizer. It times mask removal and eliminating the filter pass together. Training-step performance remains unmeasured."
+limitations: "The benchmark covers cold packed raw-text preparation for the Inkling tokenizer. It times mask removal and row filtering together. Training-step time and peak GPU memory remain unmeasured."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
