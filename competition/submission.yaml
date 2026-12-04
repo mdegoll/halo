@@ -162,7 +162,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts:
-  - "competition/artifacts/gemma-packed-text/local-pilot.json"
+  - "competition/artifacts/gemma-packed-text/"
 agents:
   - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "Our Inkling and Gemma entries share the same Halo code at 972c1d054310ca56e91c6976ac21d061ab8294b2. Each uses its own model-specific reference row."

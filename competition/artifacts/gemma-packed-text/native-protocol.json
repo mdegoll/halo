@@ -1,0 +1,12 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "row": "gemma4-26b-a4b-data-processing-cpu16",
+  "candidate_commit": "55e03222f39a085aa2f359b922d1e4c5d0290c84",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "hypothesis": "Omitting unpadded all-one masks and filtering documents during encoding reduces time for the whole packed-text preparation launch on a native host.",
+  "primary": "Run the unmodified 100,000-document row with 16 pinned workers. Retain its per-launch preparation, launch to exit, and residual time outside preparation; identical inputs and packed outputs in both arms.",
+  "order": "Reference kit defaults with one excluded warm-up per revision, followed by three interleaved repeats per revision.",
+  "advance": "One native CPU comparison. Allocate a single eligible GPU host only if the kit prints a gain outside noise with every check passing, higher median throughput, and lower median full-launch time. Keep the earlier two-core emulation run visible whatever the result.",
+  "qualify": "One official RTX PRO 6000 host with the same comparison; run the clean reproduce command in fresh checkouts, HF caches and output roots on both sides. The kit supplies the manifest block. Report flat or adverse outcomes.",
+  "budgets": "Modal CPU-only VM 20 minutes and conditional RTX PRO 6000 22 minutes; jobs exit on completion."
+}
