@@ -10,7 +10,7 @@ Halo's base implementation writes a one in the attention mask for every token in
 
 ## Measurements
 
-The full sample ran on 16 pinned CPU workers in each native comparison, with one discarded warm-up and three interleaved timed runs per revision. All eight launches on each host produced 22,159 packed rows and 90,458,604 token IDs with identical document boundaries. The emulated pilot used 4,096 documents and four timed runs per side. [Eligible-host runs](artifacts/gemma-packed-text/rtx/result.json) · [CPU screening runs](artifacts/gemma-packed-text/native-cpu/result.json) · [Emulated pilot](artifacts/gemma-packed-text/local-pilot.json) · [Trial protocol](artifacts/gemma-packed-text/native-protocol.json)
+The full sample ran on 16 pinned CPU workers in each native comparison, with one discarded warm-up and three interleaved timed runs per revision. All eight launches on each host produced 22,159 packed rows and 90,458,604 token IDs with identical document boundaries. The emulated pilot used 4,096 documents and four timed runs per side. [Eligible-host runs](artifacts/gemma-packed-text/rtx/result.json) · [CPU screening runs](artifacts/gemma-packed-text/native-cpu/result.json) · [Emulated pilot](artifacts/gemma-packed-text/local-pilot.json) · [Trial protocol](artifacts/gemma-packed-text/native-protocol.json) · [Halo benchmark config](https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml)
 
 | Host | Median preparation, base / change | Median launch to exit, base / change |
 | --- | ---: | ---: |
@@ -18,7 +18,9 @@ The full sample ran on 16 pinned CPU workers in each native comparison, with one
 | CPU VM, 100,000 documents | 28.254 / 23.659 s | 43.5 / 39.0 s |
 | Two emulated x86 CPUs, 4,096 documents | 24.72 / 20.75 s | 44.56 / 47.07 s |
 
-The whole launch took longer in the emulated pilot. That pilot also compared the complete packed output on the WikiText-2 test split. [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet) A local check with the Gemma tokenizer reproduced all token IDs, document boundaries and Arrow types under all three packing strategies with the end-of-sequence token on and off. [Edge cases](artifacts/gemma-packed-text/edge-cases/verification.json) · [Edge inputs and outputs](artifacts/gemma-packed-text/edge-cases/raw.tar.gz)
+The whole launch took longer in the emulated pilot. That pilot also compared the complete packed output on the [WikiText-2 test split](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet). On one emulated CPU, all four timed pairs produced identical packed rows. [One-core pilot](artifacts/gemma-packed-text/one-core/paired-audit.json)
+
+A local check with the Gemma tokenizer reproduced all token IDs, document boundaries and Arrow types under all three packing strategies with the end-of-sequence token on and off. [Edge cases](artifacts/gemma-packed-text/edge-cases/verification.json) · [Edge inputs and outputs](artifacts/gemma-packed-text/edge-cases/raw.tar.gz)
 
 ## Reproduce
 

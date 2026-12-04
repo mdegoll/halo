@@ -188,3 +188,4 @@ extra:
   batch_digests_sha256: "909344254774501d91573536a06a43a582ce095db1e918a077a9af6fe4166b25"
   image: "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
   edge_control: "Six local checks with the pinned Gemma tokenizer covered three packing strategies with EOS on and off. The base and change produced byte-identical records and Arrow schemas."
+  one_core_pilot: "On one emulated CPU the four timed pairs preserved all 353 packed rows and 1,437,516 ordered token IDs from 1,563 source documents. The median paired preparation-time reduction was 15.77%. This pilot did not measure launch-to-exit time."
