@@ -1,24 +1,30 @@
-# Packed raw-text preparation for Inkling 2
+# Packed text preparation for Mistral Small 4
 
 Team lead: @mdegoll
 
-The `opt-inkling` entry uses `thinkingmachines/Inkling-2-Small` in the `data-processing` category. The intended public fork branch is `feat/opt-inkling`.
+Our `opt-mistral` data-processing entry tests the change we first measured on Inkling. It uses the released tokenizer for `mistralai/Mistral-Small-4-119B-2603`. The designated public fork branch is `feat/opt-mistral`. [Mistral tokenizer](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d)
 
 ## Method
 
-Halo encodes raw documents without padding. During a packed bake, it keeps each nonempty token sequence and passes the IDs to the packer. It can decide which documents to keep before writing an attention mask or reading the tokenized rows a second time. End-of-sequence handling and the packing algorithm are shared with the ordinary preprocessing path.
+Halo encodes each raw document without padding. Its packer consumes token IDs, so the dataset map can omit the all-ones attention masks and drop empty sequences while encoding a batch. The packer still receives the IDs in document order. The pilot also compares this implementation with one that passes groups of documents into the native tokenizer. [Pilot protocol](artifacts/mistral-packed-text/design.json)
 
 ## Measurement
 
-The eligible-hardware comparison is pending. The `inkling2-small-data-processing-cpu16` reference workload reads `HuggingFaceFW/fineweb-edu`, `sample-10BT`, and checks the token IDs and document lengths of every packed row in order. From the checkout in the public Halo image, run
+An eligible-hardware comparison is pending. The organizer's row packs the pinned FineWeb-Edu sample and checks the ordered token IDs and document lengths. [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
+
+From a clean checkout in the public Halo image, run
 
 ```bash
-python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
+python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16
 ```
+
+## Platforms used
+
+The local pilot uses Docker Desktop on Apple Silicon with an emulated x86 CPU in the public Halo Hopper image.
 
 ## Reuse and scope
 
-Tinygrad's optional scalar expansion for uniform tensors illustrates how a consumer can use a constant without writing a full buffer. Halo applies this idea to the intermediate mask using its existing tokenizer, Arrow datasets and TRL packer. Standalone tokenization and chat preparation retain their output schemas. [tinygrad source](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86)
+Tinygrad's scalar expansion for uniform tensors inspired omitting the masks. Karpathy's autoresearch informed the use of fixed revisions and a fixed evaluator. The workload covers offline packing of raw text. Training-step time and GPU memory use remain unmeasured. [tinygrad source](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86) · [autoresearch protocol](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md)
 
 ## Acknowledgment
 

@@ -1,0 +1,87 @@
+{
+  "track": "opt-mistral",
+  "row": "mistral-small-4-data-processing-cpu16",
+  "model": "mistralai/Mistral-Small-4-119B-2603",
+  "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+  "full_corpus_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "host": "Darwin arm64 with one emulated linux/amd64 CPU of the cached public Halo Hopper 1.3.0 image",
+  "host_logical_cpus": 16,
+  "host_load_before": [
+    291.57275390625,
+    273.87548828125,
+    213.11376953125
+  ],
+  "sampling": "Every 128th row starting at zero of the frozen 100,000-row FineWeb-Edu parquet; each row keeps id and text",
+  "expected_sample_rows": 782,
+  "stride": 128,
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "commits": {
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "mask": "f168c6091ea798064ebcd4afba1c3763aa5b248b",
+    "batch": "9e484365654dbd34ea704df8fe28d5be55adc616"
+  },
+  "sha256_by_arm": {
+    "base": {
+      "halo/data/preprocessed/tokenization.py": "588e28e3dd7e29985ae2eabd4e3206c28e5956335e1d85e72536802b10cfcddd",
+      "halo/data/preprocessed/preparation.py": "62c8744952cc364f752049a38a3b57832a0609aacd0abcacc6f3cf35345fb094",
+      "halo/data/pipeline/text_rows.py": "4364b3a9831402be93b5e704e439f0f155ce4449f474f1a2f57a28fa98f6d4d0",
+      "scripts/benchmarks/reference/preparation.py": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+    },
+    "mask": {
+      "halo/data/preprocessed/tokenization.py": "23fa5b827d0d890f1fb0e77675233cceec74204960723ac35b1cc21ed24420fa",
+      "halo/data/preprocessed/preparation.py": "79718c468c4bbc7061ccc745ef00965dce6d554c1db59d08f62fdffe402e8d26",
+      "halo/data/pipeline/text_rows.py": "37c81b86774e65881c138b8a53c2fc3efec04bac8c51cf0c9142315d9a16717b",
+      "scripts/benchmarks/reference/preparation.py": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+    },
+    "batch": {
+      "halo/data/preprocessed/tokenization.py": "dd609644f3125ee24291e026009028184a4f5084fa4d94ce7e5075936f14cb3e",
+      "halo/data/preprocessed/preparation.py": "79718c468c4bbc7061ccc745ef00965dce6d554c1db59d08f62fdffe402e8d26",
+      "halo/data/pipeline/text_rows.py": "37c81b86774e65881c138b8a53c2fc3efec04bac8c51cf0c9142315d9a16717b",
+      "scripts/benchmarks/reference/preparation.py": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+    }
+  },
+  "warmup": [
+    "base",
+    "mask",
+    "batch"
+  ],
+  "timed_block_orders": [
+    [
+      "base",
+      "mask",
+      "batch"
+    ],
+    [
+      "mask",
+      "batch",
+      "base"
+    ],
+    [
+      "batch",
+      "base",
+      "mask"
+    ],
+    [
+      "batch",
+      "mask",
+      "base"
+    ],
+    [
+      "mask",
+      "base",
+      "batch"
+    ],
+    [
+      "base",
+      "batch",
+      "mask"
+    ]
+  ],
+  "timers": [
+    "run_dataset_preparation through stock read_artifact (hashes outside)",
+    "worker process start to exit including imports and validation"
+  ],
+  "predeclared_at": "2026-12-04T22:10:26Z",
+  "billed_usd": 0
+}
