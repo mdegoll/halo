@@ -154,6 +154,8 @@ builds_on:
   - "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"
   - "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d"
   - "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT"
+  - "https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet"
+  - "https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -173,3 +175,4 @@ extra:
   reference_row: "mistral-small-4-data-processing-cpu16"
   model_revision: "a11f36bebf709121056b1dbcc943d1c6afbe494d"
   dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+  local_screen: "All 21 local launches matched on 175 packed rows and 712257 ordered token IDs. Across six timed orders, base to mask plus batching saved a median 5.441 seconds of prep (6/6) and 5.183 seconds whole-launch (4/6). Whole-launch medians versus base changed sign when run order reversed for both candidates. All three arms matched on the complete WikiText-2 raw test split and a 90-document boundary fixture."

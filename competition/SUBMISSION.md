@@ -10,7 +10,7 @@ Halo encodes each raw document without padding. Its packer consumes token IDs, s
 
 ## Measurement
 
-An eligible-hardware comparison is pending. The organizer's row packs the pinned FineWeb-Edu sample and checks the ordered token IDs and document lengths. [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
+An eligible-hardware comparison is pending. All three implementations produced identical ordered token IDs, document lengths and Arrow types on the local FineWeb-Edu sample, complete WikiText-2 raw test split and boundary fixture. Batching reduced local preparation time in every measured round against base. Whole-process timing changed direction with run order. [Local measurements and controls](artifacts/mistral-packed-text/local/README.md) · [FineWeb-Edu source](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
 
 From a clean checkout in the public Halo image, run
 

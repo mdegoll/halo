@@ -1,0 +1,108 @@
+{
+  "all_three_match": true,
+  "billed_usd": 0,
+  "timed": false,
+  "inputs": {
+    "wikitext-2-raw-test": {
+      "rows": 4358,
+      "empty_strings": 1467,
+      "nulls": 0,
+      "non_ascii_rows": 619,
+      "ordered_text_sha256": "63c46622b7f845402c984bf64ec7e61378603f435d60d040a15cf85b4f6fa14d",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+    },
+    "boundary-stress": {
+      "rows": 90,
+      "empty_strings": 1,
+      "nulls": 1,
+      "non_ascii_rows": 6,
+      "ordered_text_sha256": "2914c0b5ae0654fe7fad556e4161b5c37c5aa1233b525e361f6ed431ebb41805",
+      "repeat_unit": " x",
+      "raw_boundary_token_counts": [
+        4094,
+        4095,
+        4096
+      ],
+      "lengths_with_append_eos": [
+        4095,
+        4096,
+        4097
+      ],
+      "eos_string": "</s>",
+      "eos_id": 2,
+      "long_string_characters": [
+        65535,
+        65536,
+        65537
+      ]
+    }
+  },
+  "commits": {
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "mask": "f168c6091ea798064ebcd4afba1c3763aa5b248b",
+    "batch": "9e484365654dbd34ea704df8fe28d5be55adc616"
+  },
+  "model": "mistralai/Mistral-Small-4-119B-2603",
+  "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+  "software": {
+    "datasets": "5.0.1",
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  },
+  "checks": "Ordered Arrow tables, feature schema, token IDs and document lengths, complete readback under BFD-4096.",
+  "outputs": {
+    "wikitext-2-raw-test": {
+      "rows": 76,
+      "tokens": 304367,
+      "segment_count": 2891,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "199829d553c9fccd7891a6d14a74fcdb050d40fff66a2bea146f0488179a30f4",
+      "ids_sha256": "2d77930e3a99dc5c0ecd5b439ba17d856fc7c809bfdab46509e1faf6b5f71414",
+      "document_boundaries_sha256": "580e172610f35be3a1e9dd18a5d29eb1aeb531e4715ab5b62f65a952d9c447ae"
+    },
+    "boundary-stress": {
+      "rows": 7,
+      "tokens": 25265,
+      "segment_count": 88,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "bab51d39dfc7d047a679ad2511d12529d001d89e757f2037c69446625e568e22",
+      "ids_sha256": "626c71effd81257b36498cbe87734ab0f1df635b845f2a1b321621d5a714fdd1",
+      "document_boundaries_sha256": "e51a05223564008e11f08a6d28dd1f84f09eff25f123afe0604375282cc65c48"
+    }
+  }
+}

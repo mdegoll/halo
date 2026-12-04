@@ -1,0 +1,75 @@
+{
+  "arm_medians_seconds": {
+    "base": {
+      "preparation_s": 21.11560992649993,
+      "worker_process_s": 106.99416221549995
+    },
+    "mask": {
+      "preparation_s": 21.6315386765001,
+      "worker_process_s": 113.76911463599981
+    },
+    "batch": {
+      "preparation_s": 16.919955382499893,
+      "worker_process_s": 106.41910748700002
+    }
+  },
+  "contrasts": {
+    "base_to_mask": {
+      "preparation_s": {
+        "wins": 4,
+        "paired_median_seconds_saved": 4.52993279400016,
+        "paired_median_percent_saved": 20.523752648358485,
+        "median_seconds_if_before_arm_first": 6.0820672939998985,
+        "median_seconds_if_after_arm_first": 2.977798294000422
+      },
+      "worker_process_s": {
+        "wins": 3,
+        "paired_median_seconds_saved": -2.358536542499678,
+        "paired_median_percent_saved": -3.9312215528453613,
+        "median_seconds_if_before_arm_first": 7.5430175860005875,
+        "median_seconds_if_after_arm_first": -12.260090670999944
+      },
+      "whole_launch_improves_in_both_orders": false
+    },
+    "base_to_batch": {
+      "preparation_s": {
+        "wins": 6,
+        "paired_median_seconds_saved": 5.4410723355001664,
+        "paired_median_percent_saved": 27.750236078338958,
+        "median_seconds_if_before_arm_first": 5.14829871000029,
+        "median_seconds_if_after_arm_first": 12.078041171000223
+      },
+      "worker_process_s": {
+        "wins": 4,
+        "paired_median_seconds_saved": 5.183374022999942,
+        "paired_median_percent_saved": 7.203696892939575,
+        "median_seconds_if_before_arm_first": 8.651480587000151,
+        "median_seconds_if_after_arm_first": -14.81573334199993
+      },
+      "whole_launch_improves_in_both_orders": false
+    },
+    "mask_to_batch": {
+      "preparation_s": {
+        "wins": 4,
+        "paired_median_seconds_saved": 3.6220183134998933,
+        "paired_median_percent_saved": 12.418189514900135,
+        "median_seconds_if_before_arm_first": 0.23058670699992945,
+        "median_seconds_if_after_arm_first": 7.013449919999857
+      },
+      "worker_process_s": {
+        "wins": 4,
+        "paired_median_seconds_saved": 7.54191056549962,
+        "paired_median_percent_saved": 9.62477846583538,
+        "median_seconds_if_before_arm_first": 13.975358129999677,
+        "median_seconds_if_after_arm_first": 1.1084630009995635
+      },
+      "whole_launch_improves_in_both_orders": true
+    }
+  },
+  "timing_only_candidate": null,
+  "rows": 175,
+  "tokens": 712257,
+  "input_rows": 782,
+  "warmups": 3,
+  "timed_launches": 18
+}
