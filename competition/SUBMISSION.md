@@ -10,7 +10,7 @@ Halo encodes each raw document without padding. Its packer consumes token IDs, s
 
 ## Measurement
 
-An eligible-hardware comparison is pending. All three implementations produced identical ordered token IDs, document lengths and Arrow types on the local FineWeb-Edu sample, complete WikiText-2 raw test split and boundary fixture. Batching reduced local preparation time in every measured round against base. Whole-process timing changed direction with run order. [Local measurements and controls](artifacts/mistral-packed-text/local/README.md) · [FineWeb-Edu source](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
+The mask reduced median paired preparation time by 13.27% on eight native CPU workers and 100,000 FineWeb-Edu documents. It won five of six timed pairs. The batching layer won four of six against the mask. All three implementations produced identical ordered IDs, document lengths and Arrow types on the full sample and on the local WikiText and boundary controls. Whole-process results on the small emulated FineWeb sample varied with execution order. An eligible-hardware result is pending. [Native timings](artifacts/mistral-packed-text/native-cpu/README.md) · [Local controls](artifacts/mistral-packed-text/local/README.md) · [FineWeb-Edu source](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
 
 From a clean checkout in the public Halo image, run
 
@@ -20,7 +20,7 @@ python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-proc
 
 ## Platforms used
 
-The local pilot uses Docker Desktop on Apple Silicon with an emulated x86 CPU in the public Halo Hopper image.
+Hugging Face Jobs ran the native CPU comparison in the public Halo Blackwell image. The local pilot used Docker Desktop on Apple Silicon with an emulated x86 CPU in the public Halo Hopper image.
 
 ## Reuse and scope
 

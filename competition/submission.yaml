@@ -176,3 +176,4 @@ extra:
   model_revision: "a11f36bebf709121056b1dbcc943d1c6afbe494d"
   dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
   local_screen: "All 21 local launches matched on 175 packed rows and 712257 ordered token IDs. Across six timed orders, base to mask plus batching saved a median 5.441 seconds of prep (6/6) and 5.183 seconds whole-launch (4/6). Whole-launch medians versus base changed sign when run order reversed for both candidates. All three arms matched on the complete WikiText-2 raw test split and a 90-document boundary fixture."
+  native_cpu_screen: "On eight native CPU workers and 100000 documents, 21 launches matched on 22345 rows, 91192682 ordered token IDs, document boundaries and Arrow types. The mask reduced paired median prep by 13.27% and whole-launch time by 8.349 seconds, winning 5/6 on both clocks. Adding native batching won only 4/6 on either clock. All runs are in native-cpu."
