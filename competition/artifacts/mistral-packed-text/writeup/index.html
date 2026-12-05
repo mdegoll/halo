@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Packed raw-text preparation for Mistral Small 4 in the White Circle Halo Competition."><title>Packed text preparation for Mistral Small 4</title><style>* { box-sizing: border-box; }
+body { margin: 0; color: #202823; background: #fafaf7; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { max-width: 49rem; margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem); }
+h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+h1 { max-width: 22ch; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 1.2rem; }
+h2 { font-size: 1.5rem; margin: 1.9rem 0 .6rem; }
+p { margin: .65rem 0; }
+a { color: #125e4a; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+code { overflow-wrap: anywhere; font-size: .92em; } pre { white-space: pre-wrap; padding: .85rem; border-left: 2px solid #658872; background: #eef1eb; }
+@media print { body { color: black; background: white; font-size: 10pt; line-height: 1.33; } main { max-width: none; padding: 0; }
+h1 { font-size: 20pt; max-width: none; } h2 { margin: .85em 0 .25em; font-size: 13pt; } p { margin: .4em 0; } }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin: 1rem 0; } th, td { text-align: left; vertical-align: top; padding: .35rem .45rem; border-bottom: 1px solid #d8ded8; } @media(max-width: 32rem) { table { font-size: .86rem } th, td { padding: .25rem .2rem } }
+@media print { html { font-size: 10pt; } body { font-size: 10pt; line-height: 1.23; } h1 { font-size: 18pt; margin: 0 0 .3em; } h2 { font-size: 12pt; margin: .6em 0 .15em; } p { margin: .25em 0; } table { margin: .4em 0; font-size: 9.5pt; } th, td { padding: .2em .3em; } pre { margin: .35em 0; padding: .4em .6em; } }
+</style></head><body><main><article>
+<h1>Packed text preparation for Mistral Small 4</h1>
+<p>Team lead: @mdegoll</p>
+<p>Our <code>opt-mistral</code> data-processing entry tests the change we first measured on Inkling. It uses the released tokenizer for <code>mistralai/Mistral-Small-4-119B-2603</code>. The designated public fork branch is <code>feat/opt-mistral</code>. <a href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d">Mistral tokenizer</a></p>
+<h2>Method</h2>
+<p>Halo encodes each raw document without padding. Its packer consumes token IDs, so the dataset map can omit the all-ones attention masks and drop empty sequences while encoding a batch. The packer still receives the IDs in document order. The pilot also compares this implementation with one that passes groups of documents into the native tokenizer. <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/design.json">Pilot protocol</a></p>
+<h2>Measurement</h2>
+<p>On one RTX PRO 6000 Blackwell host with 16 pinned CPU workers, the median preparation time fell from <strong>23.107 to 17.886 seconds</strong> on 100,000 FineWeb-Edu documents. That is 22.59% less preparation time and 29.19% more input rows per second. Median time from launch to exit fell from 38.6 to 34.0 seconds. All eight launches, including both warm-ups, matched on 22,345 packed rows, 91,192,682 ordered IDs and every document length. Independent clean runs took 74 and 69 seconds. <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/rtx/report.txt">Official report</a> · <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/rtx/launches.tar.gz">Launch recordings</a> · <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/rtx/audit.json">Reproduction audit</a></p>
+<p>On eight native CPUs the mask reduced median paired prep by 13.27%. Adding tokenizer batching beat the mask in four of six pairs. On the small emulated sample whole-launch timings changed direction with run order. All three implementations matched on the full corpus, WikiText-2 and packing boundaries. <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/native-cpu/README.md">Native timings</a> · <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/local/README.md">Local controls</a> · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT">FineWeb-Edu</a> · <a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2</a></p>
+<p>From a clean checkout in the public Halo image, run</p>
+<pre><code class="language-bash">python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16
+</code></pre>
+<h2>Platforms used</h2>
+<p>Hugging Face Jobs ran the native CPU and RTX tests in the public Halo Blackwell image. The local pilot used Docker on Apple Silicon. The shared mask code passed its packing tests. One GPT-OSS gradient assertion failed on both the mask and unmodified base. <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/rtx/job.json">RTX job receipt</a> · <a href="https://github.com/mdegoll/halo/blob/9a118bf7703220f6d70cdbc208370dcc3acdf05e/competition/artifacts/mistral-packed-text/shared-code-validation.txt">Shared regression checks</a></p>
+<h2>Reuse and scope</h2>
+<p>Tinygrad's scalar expansion for uniform tensors inspired omitting the masks. Karpathy's autoresearch informed the use of fixed revisions and a fixed evaluator. The workload covers offline packing of raw text. Training-step time and GPU memory use remain unmeasured. <a href="https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86">tinygrad source</a> · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md">autoresearch protocol</a></p>
+</article></main></body></html>
