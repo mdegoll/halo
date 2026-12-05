@@ -10,7 +10,9 @@ Halo encodes each raw document without padding. Its packer consumes token IDs, s
 
 ## Measurement
 
-The mask reduced median paired preparation time by 13.27% on eight native CPU workers and 100,000 FineWeb-Edu documents. It won five of six timed pairs. The batching layer won four of six against the mask. All three implementations produced identical ordered IDs, document lengths and Arrow types on the full sample and on the local WikiText and boundary controls. Whole-process results on the small emulated FineWeb sample varied with execution order. An eligible-hardware result is pending. [Native timings](artifacts/mistral-packed-text/native-cpu/README.md) · [Local controls](artifacts/mistral-packed-text/local/README.md) · [FineWeb-Edu source](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT)
+On one RTX PRO 6000 Blackwell host with 16 pinned CPU workers, the median preparation time fell from **23.107 to 17.886 seconds** on 100,000 FineWeb-Edu documents. That is 22.59% less preparation time and 29.19% more input rows per second. Median time from launch to exit fell from 38.6 to 34.0 seconds. All eight launches, including both warm-ups, matched on 22,345 packed rows, 91,192,682 ordered IDs and every document length. Independent clean runs took 74 and 69 seconds. [Official report](artifacts/mistral-packed-text/rtx/report.txt) · [Launch recordings](artifacts/mistral-packed-text/rtx/launches.tar.gz) · [Reproduction audit](artifacts/mistral-packed-text/rtx/audit.json)
+
+On eight native CPUs the mask reduced median paired prep by 13.27%. Adding tokenizer batching beat the mask in four of six pairs. On the small emulated sample whole-launch timings changed direction with run order. All three implementations matched on the full corpus, WikiText-2 and packing boundaries. [Native timings](artifacts/mistral-packed-text/native-cpu/README.md) · [Local controls](artifacts/mistral-packed-text/local/README.md) · [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) · [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet)
 
 From a clean checkout in the public Halo image, run
 
@@ -20,7 +22,7 @@ python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-proc
 
 ## Platforms used
 
-Hugging Face Jobs ran the native CPU comparison in the public Halo Blackwell image. The local pilot used Docker Desktop on Apple Silicon with an emulated x86 CPU in the public Halo Hopper image.
+Hugging Face Jobs ran the native CPU and RTX tests in the public Halo Blackwell image. The local pilot used Docker on Apple Silicon. The shared mask code passed its packing tests. One GPT-OSS gradient assertion failed on both the mask and unmodified base. [RTX job receipt](artifacts/mistral-packed-text/rtx/job.json) · [Shared regression checks](artifacts/mistral-packed-text/shared-code-validation.txt)
 
 ## Reuse and scope
 

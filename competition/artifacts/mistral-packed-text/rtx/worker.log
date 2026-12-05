@@ -1,0 +1,67 @@
+Fri Dec  4 23:52:21 UTC 2026
+{"machine": "x86_64", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "total_mib": 97887, "free_mib": 97312, "affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191], "cpu_max": "2300000 100000", "disk_free": 11932486733824}
+candidate.bundle: OK
+run.sh: OK
+/persist/input/mistral-rtx-fe58ea002286/candidate.bundle is okay
+The bundle contains this ref:
+fe58ea002286cf8952e698c2af4d009957e71123 refs/heads/feat/opt-mistral
+The bundle requires this ref:
+db5cca3f2f529557a50dc9c76d116469dfbbdb32 
+The bundle uses this hash algorithm: sha1
+[compare] scratch root /tmp/mistral-rtx/reference (from --root)
+[compare] mistral-small-4-data-processing-cpu16: 6 measured launches and 2 discarded warm-up launches, each a cold data-processing run over the whole sample on 16 pinned CPUs. A launch an earlier run of the same base, head and kit finished is read back.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+{
+ "repo": "HuggingFaceFW/fineweb-edu",
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "file": "sample/10BT/000_00000.parquet",
+ "rows": 100000,
+ "columns": [
+  "id",
+  "text"
+ ],
+ "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+ "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[compare] mistral-small-4-data-processing-cpu16 whole sample head in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/warm-up-head
+[compare] mistral-small-4-data-processing-cpu16 whole sample base in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/warm-up-base
+[compare] mistral-small-4-data-processing-cpu16 whole sample base in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/base-1
+[compare] mistral-small-4-data-processing-cpu16 whole sample head in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/head-1
+[compare] mistral-small-4-data-processing-cpu16 whole sample head in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/head-2
+[compare] mistral-small-4-data-processing-cpu16 whole sample base in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/base-2
+[compare] mistral-small-4-data-processing-cpu16 whole sample base in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/base-3
+[compare] mistral-small-4-data-processing-cpu16 whole sample head in /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/sample/head-3
+mistral-small-4-data-processing-cpu16: base db5cca3f2f52, head fe58ea002286
+CPU only: 16 map workers on CPUs 0-15
+point                          base rows/s         head rows/s  speedup  checks
+whole sample                       4,327.7             5,591.0    1.292  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.292 (+29.2%, 1 points outside noise)
+[compare] wrote /tmp/mistral-rtx/reference/results/mistral-small-4-data-processing-cpu16/result.json
+mistral-small-4-data-processing-cpu16: base db5cca3f2f52, head fe58ea002286
+CPU only: 16 map workers on CPUs 0-15
+point                          base rows/s         head rows/s  speedup  checks
+whole sample                       4,327.7             5,591.0    1.292  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.292 (+29.2%, 1 points outside noise)
+
+result:
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 3
+  baseline: 4327.7
+  value: 5591.0
+  conditions: 'reference row mistral-small-4-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16
+    map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.2919 (+29.19%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 38.6/34.0, 34.1. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 5.2/4.6. The head''s warm-up launch in the clock over its measured median: whole sample 1.01. CPU seconds
+    in the clock per pinned CPU and second, the median base/head: whole sample 0.71/0.66 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 4327.7
+    value: 5591.0
+
+Sat Dec  5 00:00:31 UTC 2026
