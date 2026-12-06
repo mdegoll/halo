@@ -1,0 +1,74 @@
+{
+  "protocol": "gpt-oss-mask-native8-20261205",
+  "model": "openai/gpt-oss-20b",
+  "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "workers": 8,
+  "warmup": [
+    "base",
+    "mask"
+  ],
+  "timed_orders": [
+    [
+      "base",
+      "mask"
+    ],
+    [
+      "mask",
+      "base"
+    ],
+    [
+      "mask",
+      "base"
+    ],
+    [
+      "base",
+      "mask"
+    ]
+  ],
+  "commits": {
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "mask": "972c1d054310ca56e91c6976ac21d061ab8294b2"
+  },
+  "trees": {
+    "base": "39ea7f105b533f25337fa1b7974cbab54e198577",
+    "mask": "c4f81b05bb9deedffdd8061a1dc1241ce24921da"
+  },
+  "runtime_trees": {
+    "base": {
+      "halo": "fba90242e58a4164223d2fd829ae303da30968d8",
+      "scripts": "38241bbeb189f70f1a136a80f551c8a2f631d5ad"
+    },
+    "mask": {
+      "halo": "639825f6b0204acbec0dc01b3661da360e8de8bb",
+      "scripts": "38241bbeb189f70f1a136a80f551c8a2f631d5ad"
+    }
+  },
+  "model_files": {
+    "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+    "config.json": "3a2a26ded679375b7928ddeca59764df7cea83220c1961035f6d6e232659e9ce",
+    "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+    "model.safetensors.index.json": "0e085b977c4c9942f85938828e8c989ed7d5cdabf852e4da6a67c116cd502cd1",
+    "original/config.json": "317522155fc243327ee341857d0c752d0094a0817e0e9aee2890d5ad8e009e04",
+    "original/dtypes.json": "566c9e6aded8957f41f1589cabaf73e39f2d1fcda3351d63efdfb7e9e78d376b",
+    "special_tokens_map.json": "dd5e191d20c12d2fee1da5bae14ca1db0f5f4215300af691f23cdee97120a293",
+    "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070"
+  },
+  "sample_file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+  "sample_text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5",
+  "input_rows": 100000,
+  "packed_rows": 21652,
+  "packed_tokens": 88351955,
+  "image": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0",
+  "hardware": "Hugging Face CPU Upgrade 8 vCPU, 32 GB, no GPU",
+  "measures": "Stock preparation timer and external invocation-to-exit clock. Both use a fresh process, input path, datasets cache, temporary directory and published output for every launch. One warm-up per arm and four fixed counterbalanced pairs. The fraction saved is (base minus mask)/base within each pair.",
+  "advance_rule": "All ten launches must match ordered token IDs, segment lengths, inputs and physical schema. Median paired full-preparation reduction must be at least 10 percent; both relative-order groups must have positive median whole-launch savings. This eight-CPU control does not establish an eligible GPU-host result.",
+  "max_attempts": 1,
+  "timeout_minutes": 36,
+  "maximum_usd_including_extra_minute": "0.0185",
+  "positive_direction": "base - mask. Positive seconds favor the mask.",
+  "track": "opt-gpt-oss",
+  "reference_row": "gpt-oss-20b-data-processing-cpu16",
+  "reference_model": "openai/gpt-oss-20b",
+  "design_frozen_utc": "2026-12-06T04:07:44.539597+00:00"
+}

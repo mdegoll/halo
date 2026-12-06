@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: "opt-inkling"
+track: "opt-gpt-oss"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Omit temporary attention masks during packed text preparation"
+title: "Prepare packed text for OpenAI gpt-oss-20b without temporary attention masks"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "The packed raw-text bake accepts or rejects each document during encoding and sends only token IDs to the packer."
+description: "Halo maps batches of raw text, encodes each document separately, and sends only nonempty token IDs to the existing packer."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,7 +54,7 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16"       # ONE command that reproduces your result
+  command: "python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-data-processing-cpu16"       # ONE command that reproduces your result
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -151,19 +151,28 @@ final_review: false
 trajectories: []
 builds_on:
   - "https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86"       # anyone else's published work you reused. You only get credit for what you add on top.
+  - "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"
+  - "https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee"
+  - "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT"
+  - "https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet"
+  - "https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts:
+  - "competition/artifacts/gpt-oss-packed-text/"
 agents:
   - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: "Applies to the offline packed raw-text bake. The official hardware comparison is pending."     # free form: where it does not help, what it costs, what you did not test
+notes: "This is the same packed-text change measured for Inkling, Gemma and Mistral. Each track uses its own frozen model tokenizer and reference row."
+limitations: "The official 16-worker row on eligible GPU hardware and its clean reproductions are pending. Training-step time and GPU memory are unmeasured."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
-  model: "thinkingmachines/Inkling-2-Small"
-  reference_row: "inkling2-small-data-processing-cpu16"           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+  model: "openai/gpt-oss-20b"
+  reference_row: "gpt-oss-20b-data-processing-cpu16"
+  model_revision: "6cee5e81ee83917806bbde320786a8fb61efebee"
+  dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+  local_parity: "The mask matched the base on 96 FineWeb-Edu documents, the complete 4358-row WikiText-2 raw test split and boundary cases with EOS on and off."
