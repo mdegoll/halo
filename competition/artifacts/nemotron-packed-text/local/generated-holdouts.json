@@ -1,0 +1,89 @@
+{
+  "model": "nemotron",
+  "models_pinned_in": "generated-holdout-replay.tar.gz",
+  "input_rows": 10240,
+  "workers": 1,
+  "timed": false,
+  "billed_usd": 0,
+  "packed_output_equals_base": true,
+  "independent_replay_matches": true,
+  "per_corpus": {
+    "short": {
+      "rows": 13,
+      "tokens": 44003,
+      "segment_count": 4046,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "257186c817613773ae23fdebbd3ccbbec97197925a3c11db35ddbdeaa6c5b983",
+      "ids_sha256": "6b92a3acf60ae4efeca9adf6ea2ed9fca47f0ff457eaee22faa62b4489e132c7",
+      "document_boundaries_sha256": "6b3e70a018d869bd504999f43d3bb0586295823818cd98c8012e07e0349d1e25"
+    },
+    "mixed": {
+      "rows": 82,
+      "tokens": 330438,
+      "segment_count": 4046,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "22551a8de9a7e381f8262211e1200a53713c165bee134c1132410e982750f5f1",
+      "ids_sha256": "b3e8b17ccc550074314eb5cc581fbf0d489eb8b096bb600df15bf2aad366c0e2",
+      "document_boundaries_sha256": "c98b5b33fa9cc80833f42902523f93bbe011435f2b8cf27651545b91232ae304"
+    },
+    "long-skew": {
+      "rows": 101,
+      "tokens": 406222,
+      "segment_count": 2023,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "21def400b78b6f43faf3c0c078938179a805faaca2c0262456f572ebff077ddf",
+      "ids_sha256": "5752946a122c7ce94973fec8f19e395e88123269fd40165abff27c445067a16b",
+      "document_boundaries_sha256": "db6c20d93283400539d7daefc30573aa240c4739a679aa339d7b161d59f398c6"
+    }
+  },
+  "total_output_tokens": 780663,
+  "replay_archive_sha256": "dcdb73908bc155fabba3c12e9cd923b728163aa3610390654ca44c8909823bdd"
+}

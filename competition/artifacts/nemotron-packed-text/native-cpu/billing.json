@@ -1,0 +1,9 @@
+{
+  "provider": "Hugging Face Jobs",
+  "source": "https://huggingface.co/api/settings/billing/usage/jobs",
+  "as_of_utc": "2026-12-06T04:31:18.183Z",
+  "job_id": "6b14e0c9dccc34da9456fa8a",
+  "minutes": 17,
+  "flavor": "cpu-upgrade",
+  "gross_usd": "0.008500"
+}

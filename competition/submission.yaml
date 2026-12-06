@@ -176,3 +176,8 @@ extra:
   model_revision: "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
   dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
   local_parity: "The mask matched the base on 98 FineWeb-Edu documents, the complete 4358-row WikiText-2 raw test split and boundary cases with EOS on and off."
+  cpu_pilot_design: "One eight-vCPU Hugging Face Jobs host. 100000 FineWeb-Edu input rows. One warm-up per arm and four timed pairs in base-first, mask-first, mask-first, base-first order."
+  cpu_pilot_measurements: "Median paired preparation reduction 26.33%. Independent median prep seconds were 63.387 base and 52.195 mask. All four prep pairs favored the mask. Three whole launches were faster. Pair 3 took 2.186 s longer. See the audit for the measured times before rounding."
+  cpu_pilot_output: "All ten outputs matched in order, token IDs, document boundaries and physical Arrow field types. 22345 packed rows and 91192683 token IDs. SHA-256 5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486."
+  cpu_pilot_cost: "Hugging Face Jobs itemized $0.008500 for 17 billable minutes for job 6b14e0c9dccc34da9456fa8a. Local correctness checks cost $0."
+  generated_holdouts: "10240 input documents per tokenizer, 4096 short, 4096 mixed and 2048 with long outliers. Two full local runs matched the base and mask across 780663 token IDs, boundaries and field types."
