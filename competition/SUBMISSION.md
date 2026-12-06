@@ -6,7 +6,7 @@ Our `opt-mistral` data-processing entry tests the change we first measured on In
 
 ## Method
 
-Halo encodes each raw document without padding. Its packer consumes token IDs, so the dataset map can omit the all-ones attention masks and drop empty sequences while encoding a batch. The packer still receives the IDs in document order. The pilot also compares this implementation with one that passes groups of documents into the native tokenizer. [Pilot protocol](artifacts/mistral-packed-text/design.json)
+Halo encodes each raw document without padding. Its packer consumes token IDs, so the dataset map can omit the all-ones attention masks and drop empty sequences while encoding a batch. The packer still receives the IDs in document order. The pilot also compares this implementation with one that passes groups of documents into the native tokenizer. [Pilot protocol](artifacts/mistral-packed-text/design.json) · [Halo benchmark config](https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml)
 
 ## Measurement
 
