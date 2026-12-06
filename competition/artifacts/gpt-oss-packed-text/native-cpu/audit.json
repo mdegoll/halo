@@ -1,0 +1,299 @@
+{
+  "complete_launches": 10,
+  "n_timed": 8,
+  "arms": {
+    "base": {
+      "median_preparation_s": 121.93199999999999,
+      "median_whole_launch_s": 148.71264182851883,
+      "median_rows_per_s": 936.4325495634378,
+      "all": [
+        {
+          "block": 1,
+          "slot": 1,
+          "arm": "base",
+          "preparation_s": 164.903,
+          "whole_launch_s": 199.07318962801946,
+          "rows_per_s": 606.4171058137208,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+          "stages": {
+            "load": 8.037,
+            "map operation (tokenizing train)": 130.195,
+            "filter operation (filtering train)": 22.717,
+            "packing the train split": 2.993,
+            "write": 0.909
+          },
+          "cpu_s": 907.883
+        },
+        {
+          "block": 2,
+          "slot": 2,
+          "arm": "base",
+          "preparation_s": 173.486,
+          "whole_launch_s": 210.3527226469596,
+          "rows_per_s": 576.4153879851976,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+          "stages": {
+            "load": 10.131,
+            "map operation (tokenizing train)": 143.129,
+            "filter operation (filtering train)": 16.788,
+            "packing the train split": 2.597,
+            "write": 0.816
+          },
+          "cpu_s": 1043.607
+        },
+        {
+          "block": 3,
+          "slot": 2,
+          "arm": "base",
+          "preparation_s": 67.425,
+          "whole_launch_s": 88.052838343021,
+          "rows_per_s": 1483.1294030404154,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+          "stages": {
+            "load": 4.545,
+            "map operation (tokenizing train)": 52.882,
+            "filter operation (filtering train)": 8.512,
+            "packing the train split": 1.174,
+            "write": 0.303
+          },
+          "cpu_s": 442.188
+        },
+        {
+          "block": 4,
+          "slot": 1,
+          "arm": "base",
+          "preparation_s": 78.961,
+          "whole_launch_s": 98.35209402901819,
+          "rows_per_s": 1266.4479933131547,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+          "stages": {
+            "load": 4.637,
+            "map operation (tokenizing train)": 63.032,
+            "filter operation (filtering train)": 9.815,
+            "packing the train split": 1.151,
+            "write": 0.317
+          },
+          "cpu_s": 524.966
+        }
+      ]
+    },
+    "mask": {
+      "median_preparation_s": 91.4645,
+      "median_whole_launch_s": 123.25316619200748,
+      "median_rows_per_s": 1120.7796180789296,
+      "all": [
+        {
+          "block": 1,
+          "slot": 2,
+          "arm": "mask",
+          "preparation_s": 112.581,
+          "whole_launch_s": 154.9568885890185,
+          "rows_per_s": 888.2493493573515,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+          "stages": {
+            "load": 6.541,
+            "map operation (tokenizing train)": 102.633,
+            "packing the train split": 2.374,
+            "write": 1.021
+          },
+          "cpu_s": 683.839
+        },
+        {
+          "block": 2,
+          "slot": 1,
+          "arm": "mask",
+          "preparation_s": 105.781,
+          "whole_launch_s": 145.51313539699186,
+          "rows_per_s": 945.3493538537166,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+          "stages": {
+            "load": 8.386,
+            "map operation (tokenizing train)": 95.336,
+            "packing the train split": 1.458,
+            "write": 0.592
+          },
+          "cpu_s": 683.799
+        },
+        {
+          "block": 3,
+          "slot": 1,
+          "arm": "mask",
+          "preparation_s": 77.148,
+          "whole_launch_s": 100.99319698702311,
+          "rows_per_s": 1296.2098823041426,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+          "stages": {
+            "load": 5.462,
+            "map operation (tokenizing train)": 69.337,
+            "packing the train split": 1.677,
+            "write": 0.665
+          },
+          "cpu_s": 508.503
+        },
+        {
+          "block": 4,
+          "slot": 2,
+          "arm": "mask",
+          "preparation_s": 45.315,
+          "whole_launch_s": 63.540005837974604,
+          "rows_per_s": 2206.7747986317995,
+          "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+          "commit": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+          "stages": {
+            "load": 3.603,
+            "map operation (tokenizing train)": 40.414,
+            "packing the train split": 0.974,
+            "write": 0.32
+          },
+          "cpu_s": 313.455
+        }
+      ]
+    }
+  },
+  "warmups": {
+    "base": {
+      "block": 0,
+      "slot": 1,
+      "arm": "base",
+      "preparation_s": 335.468,
+      "whole_launch_s": 377.3277380610234,
+      "rows_per_s": 298.091025075417,
+      "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+      "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "stages": {
+        "load": 8.184,
+        "map operation (tokenizing train)": 277.05,
+        "filter operation (filtering train)": 43.555,
+        "packing the train split": 5.364,
+        "write": 1.267
+      },
+      "cpu_s": 1088.206
+    },
+    "mask": {
+      "block": 0,
+      "slot": 2,
+      "arm": "mask",
+      "preparation_s": 192.556,
+      "whole_launch_s": 228.72476277902024,
+      "rows_per_s": 519.3294418247159,
+      "digest": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+      "commit": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+      "stages": {
+        "load": 7.556,
+        "map operation (tokenizing train)": 181.863,
+        "packing the train split": 2.215,
+        "write": 0.917
+      },
+      "cpu_s": 747.306
+    }
+  },
+  "contrasts": {
+    "base->mask": {
+      "all": {
+        "n": 4,
+        "median_prep_s": 42.983999999999995,
+        "median_launch_s": 39.46419461502228,
+        "median_prep_percent": 35.37757982696165,
+        "wins_prep": 3,
+        "wins_launch": 3
+      },
+      "order_groups": {
+        "a_first": {
+          "n": 2,
+          "median_prep_s": 42.983999999999995,
+          "median_launch_s": 39.46419461502228,
+          "median_prep_percent": 37.16993249669995,
+          "wins_prep": 2,
+          "wins_launch": 2
+        },
+        "b_first": {
+          "n": 2,
+          "median_prep_s": 28.990999999999993,
+          "median_launch_s": 25.94961430298281,
+          "median_prep_percent": 12.302868328887923,
+          "wins_prep": 1,
+          "wins_launch": 1
+        }
+      },
+      "four_pairs": [
+        {
+          "block": 1,
+          "order": [
+            "base",
+            "mask"
+          ],
+          "a_first": true,
+          "preparation_s": 52.32199999999999,
+          "launch_s": 44.11630103900097,
+          "preparation_percent": 31.728955810385497
+        },
+        {
+          "block": 2,
+          "order": [
+            "mask",
+            "base"
+          ],
+          "a_first": false,
+          "preparation_s": 67.70499999999998,
+          "launch_s": 64.83958724996774,
+          "preparation_percent": 39.0262038435378
+        },
+        {
+          "block": 3,
+          "order": [
+            "mask",
+            "base"
+          ],
+          "a_first": false,
+          "preparation_s": -9.722999999999999,
+          "launch_s": -12.940358644002117,
+          "preparation_percent": -14.420467185761954
+        },
+        {
+          "block": 4,
+          "order": [
+            "base",
+            "mask"
+          ],
+          "a_first": true,
+          "preparation_s": 33.646,
+          "launch_s": 34.812088191043586,
+          "preparation_percent": 42.6109091830144
+        }
+      ],
+      "base_deployment_bar": true
+    }
+  },
+  "output": {
+    "content_sha256": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+    "physical_schema": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "rows": 21652,
+    "token_ids": 88351955,
+    "digest_blocks": 85
+  },
+  "compute": {
+    "provider_created_to_finished_s": 1732.135,
+    "rounded_elapsed_minutes": 29,
+    "usd_per_minute": "0.0005",
+    "elapsed_estimate_usd": "0.0145",
+    "method": "Elapsed creation-to-completion minutes rounded up, multiplied by the public rate. The itemized provider billing ledger determines the charge."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "model": "gpt-oss",
+  "models_pinned_in": "generated-holdout-replay.tar.gz",
+  "input_rows": 10240,
+  "workers": 1,
+  "timed": false,
+  "billed_usd": 0,
+  "packed_output_equals_base": true,
+  "independent_replay_matches": true,
+  "per_corpus": {
+    "short": {
+      "rows": 13,
+      "tokens": 42802,
+      "segment_count": 4046,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "fffabd2388adf3bdf271e2e562a936d62818533dbd6fa8a925d00b0c2f25ac10",
+      "ids_sha256": "81654732e759396bf2e8373e5eca20731343c43b0520af8a0bea03946b0cff02",
+      "document_boundaries_sha256": "da922eb1dbbde43f95c99f6b2c8bf53513775df85f2123c2e1d53a553ca8b97c"
+    },
+    "mixed": {
+      "rows": 78,
+      "tokens": 312644,
+      "segment_count": 4046,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "0912d4b2efc43966427948208bf089b78013b0efb3ef57b35174a1711c1339a9",
+      "ids_sha256": "8aca0b431957fe5aedb48fdbf42a370feb4d29d83c73a2d1b0a047484d4d7ff2",
+      "document_boundaries_sha256": "ee1e4f55e15c5ba958af0af84f63f7e4bab6f25030d75d00e39d4e208728ffa1"
+    },
+    "long-skew": {
+      "rows": 98,
+      "tokens": 395306,
+      "segment_count": 2023,
+      "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "sha256": "33839160585596e64d433ed0340fb0878c4b330d623e1dbaa685a8d963f2bb94",
+      "ids_sha256": "d5ea97b210cb78f763eabe213c9a5c44bb4167174f51cc1005f3788e1fc1d3c4",
+      "document_boundaries_sha256": "523259b04210c3d7ccd46f253c558bf745e624fa945c3639cf30fc669a7379b7"
+    }
+  },
+  "total_output_tokens": 750752,
+  "replay_archive_sha256": "dcdb73908bc155fabba3c12e9cd923b728163aa3610390654ca44c8909823bdd"
+}

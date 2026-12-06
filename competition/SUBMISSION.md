@@ -10,7 +10,11 @@ Halo encodes each unpadded document separately. The map drops rows with no token
 
 ## Measurement
 
+Three of four timed pairs ran faster with the mask on 100,000 FineWeb-Edu documents. The median paired reduction in preparation time was 35.37% on one eight-CPU host. In pair three the mask took 9.723 s longer to prepare and over 12.94 s longer for the whole launch. All ten outputs, including warm-ups, matched across 21,652 packed rows and 88,351,955 token IDs. [All CPU measurements](artifacts/gpt-oss-packed-text/native-cpu/README.md)
+
 Local CPU checks matched all ordered token IDs, document lengths and saved field types across 96 FineWeb-Edu documents, the full 4,358-row WikiText-2 raw test split and boundary cases with EOS on and off. [Local outputs](artifacts/gpt-oss-packed-text/local/meta-gpt-results.json) · [Replay](artifacts/gpt-oss-packed-text/local/meta-gpt-replay.tar.gz) · [WikiText](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet)
+
+Both local runs also matched the ordered IDs, document lengths and Arrow types on 10,240 generated documents. [Holdout results](artifacts/gpt-oss-packed-text/local/generated-holdouts.json) · [Holdout replay](artifacts/gpt-oss-packed-text/local/generated-holdout-replay.tar.gz)
 
 From each clean checkout in the public Halo image, run
 
@@ -20,7 +24,7 @@ python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-data-processi
 
 ## Platforms used
 
-The local output checks ran in Docker on Apple Silicon. The workload measures offline data preparation. Training-step time and GPU memory use remain unmeasured.
+Hugging Face Jobs billed $0.014500 for the eight-CPU pilot. The untimed output checks ran locally in Docker on Apple Silicon. Training-step time and GPU memory use remain unmeasured. [Itemized charge](artifacts/gpt-oss-packed-text/native-cpu/billing.json)
 
 ## Reuse
 
