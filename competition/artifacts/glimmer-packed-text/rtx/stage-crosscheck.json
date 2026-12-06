@@ -1,0 +1,107 @@
+[
+  {
+    "row": "muse-glimmer-30b-data-processing-cpu16",
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "head": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+    "rows": 21713,
+    "tokens": 88599483,
+    "content_sha256": "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8",
+    "ordered_blocks": 85,
+    "ordered_blocks_sha256": "4fbb7debba25ae51c0c5d9f2b4941abe477cfd6fdad78e35920e55b300e569d2",
+    "reference_recordings": 8,
+    "clean_replay_s": {
+      "base": 74,
+      "head": 68
+    },
+    "arms": {
+      "base": {
+        "preparation_s": [
+          25.425,
+          25.621,
+          25.009
+        ],
+        "process_s": [
+          41.1,
+          41.4,
+          40.7
+        ],
+        "stages_s": {
+          "load": [
+            4.012,
+            4.031,
+            4.046
+          ],
+          "map operation (tokenizing train)": [
+            16.242,
+            16.427,
+            15.845
+          ],
+          "filter operation (filtering train)": [
+            4.24,
+            4.247,
+            4.187
+          ],
+          "packing the train split": [
+            0.658,
+            0.654,
+            0.67
+          ],
+          "write": [
+            0.264,
+            0.252,
+            0.25
+          ]
+        },
+        "median_stages_s": {
+          "load": 4.031,
+          "map operation (tokenizing train)": 16.242,
+          "filter operation (filtering train)": 4.24,
+          "packing the train split": 0.658,
+          "write": 0.252
+        },
+        "median_within_run_tokenizer_map_share": 0.6388200589970502
+      },
+      "head": {
+        "preparation_s": [
+          19.825,
+          21.925,
+          20.093
+        ],
+        "process_s": [
+          35.5,
+          37.8,
+          36.0
+        ],
+        "stages_s": {
+          "load": [
+            4.024,
+            4.26,
+            4.087
+          ],
+          "map operation (tokenizing train)": [
+            14.869,
+            16.791,
+            15.064
+          ],
+          "packing the train split": [
+            0.651,
+            0.624,
+            0.681
+          ],
+          "write": [
+            0.277,
+            0.245,
+            0.258
+          ]
+        },
+        "median_stages_s": {
+          "load": 4.087,
+          "map operation (tokenizing train)": 15.064,
+          "packing the train split": 0.651,
+          "write": 0.258
+        },
+        "median_within_run_tokenizer_map_share": 0.7500126103404792
+      }
+    }
+  }
+]

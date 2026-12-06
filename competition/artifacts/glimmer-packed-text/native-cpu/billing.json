@@ -1,0 +1,8 @@
+{
+  "job_id": "6b134d81dccc34da944fd1e4",
+  "minutes": 20,
+  "flavor": "cpu-upgrade",
+  "gross_usd": "0.010000",
+  "source": "https://huggingface.co/api/settings/billing/usage/jobs",
+  "as_of_utc": "2026-12-06T04:35:13.456Z"
+}
