@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Packed raw-text preparation for NVIDIA Nemotron 3.5 Lightning in the White Circle Halo Competition."><title>Packed text preparation for NVIDIA Nemotron 3.5 Lightning</title><style>* { box-sizing: border-box; }
+body { margin: 0; color: #202823; background: #fafaf7; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { max-width: 49rem; margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem); }
+h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+h1 { max-width: 22ch; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 1.2rem; }
+h2 { font-size: 1.5rem; margin: 1.9rem 0 .6rem; }
+p { margin: .65rem 0; }
+a { color: #125e4a; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+code { overflow-wrap: anywhere; font-size: .92em; } pre { white-space: pre-wrap; padding: .85rem; border-left: 2px solid #658872; background: #eef1eb; }
+@media print { body { color: black; background: white; font-size: 10pt; line-height: 1.33; } main { max-width: none; padding: 0; }
+h1 { font-size: 20pt; max-width: none; } h2 { margin: .85em 0 .25em; font-size: 13pt; } p { margin: .4em 0; } }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin: 1rem 0; } th, td { text-align: left; vertical-align: top; padding: .35rem .45rem; border-bottom: 1px solid #d8ded8; } @media(max-width: 32rem) { table { font-size: .86rem } th, td { padding: .25rem .2rem } }
+@media print { html { font-size: 10pt; } body { font-size: 10pt; line-height: 1.23; } h1 { font-size: 18pt; margin: 0 0 .3em; } h2 { font-size: 12pt; margin: .6em 0 .15em; } p { margin: .25em 0; } table { margin: .4em 0; font-size: 9.5pt; } th, td { padding: .2em .3em; } pre { margin: .35em 0; padding: .4em .6em; } }
+</style></head><body><main><article>
+<h1>Packed text preparation for NVIDIA Nemotron 3.5 Lightning</h1>
+<p>Team lead: @mdegoll</p>
+<p>The <code>opt-nemotron</code> data-processing entry uses <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code>. The designated public fork branch is <code>feat/opt-nemotron</code>. <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Pinned model release</a></p>
+<h2>Method</h2>
+<p>Halo maps batches of unpadded documents and encodes each one separately. It omits temporary attention masks, drops rows with no IDs during the map, and passes the remaining IDs to the existing packer. The reference row measures batched mapping, mask omission and inline filtering together. <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/halo/data/preprocessed/tokenization.py">Packed-text map</a></p>
+<h2>Measurement</h2>
+<p>One RTX PRO 6000 Blackwell server used 16 pinned host CPUs to prepare 100,000 FineWeb-Edu documents. Across three timed repeats per side, median prep was <strong>23.332 s on the base and 17.503 s on the mask</strong>. Median process time was 38.1 and 32.3 s. Median prep took 24.98% less time. Throughput rose from 4,286.0 to 5,713.3 input rows/s, a 33.30% increase. <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/rtx/report.txt">Organizer report</a> · <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/rtx/timings.json">Every launch</a> · <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/rtx/audit.json">Output checks</a></p>
+<table>
+<thead>
+<tr>
+<th>Launch</th>
+<th style="text-align:right">Prep base / mask (s)</th>
+<th style="text-align:right">Process base / mask (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warm-up</td>
+<td style="text-align:right">23.240 / 17.528</td>
+<td style="text-align:right">38.0 / 32.4</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align:right">22.809 / 17.503</td>
+<td style="text-align:right">37.9 / 32.3</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">23.332 / 17.528</td>
+<td style="text-align:right">38.1 / 32.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">23.377 / 17.104</td>
+<td style="text-align:right">38.1 / 32.0</td>
+</tr>
+<tr>
+<td>Fresh checkout</td>
+<td style="text-align:right">22.918 / 17.347</td>
+<td style="text-align:right">37.8 / 32.3</td>
+</tr>
+</tbody>
+</table>
+<p>The full clean command, including downloads, took 71.738 s for the base and 63.729 s for the mask. All ten outputs matched across 22,345 packed rows, 91,192,683 ordered IDs and all document lengths. A separate eight-CPU pilot saved 26.33% in median paired prep time. In its third pair the mask process took 2.186 s longer. Local checks matched on WikiText-2, EOS boundaries and 10,240 generated documents. <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/native-cpu/README.md">CPU measurements</a> · <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/local/nemotron-results.json">Local output checks</a> · <a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2 release</a> · <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/local/generated-holdouts.json">Generated holdouts</a></p>
+<p>Run on each clean checkout in Halo's public Blackwell 1.3.0 image.</p>
+<pre><code class="language-bash">python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16
+</code></pre>
+<h2>Platforms used</h2>
+<p>Hugging Face Jobs billed $0.412497 for the RTX job and $0.008500 for the eight-CPU pilot. The held-out checks ran in local Docker on Apple Silicon. Training-step time and GPU memory remain unmeasured. The wider CPU suite's GPT-OSS pinned-routing gradient check failed on both the mask and the unmodified base. <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/rtx/billing.json">RTX receipt</a> · <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/native-cpu/billing.json">CPU receipt</a> · <a href="https://github.com/mdegoll/halo/blob/a476ea086921655bde326b33f48df77bf411b927/competition/artifacts/nemotron-packed-text/local/shared-mask-validation.txt">Shared-mask validation</a></p>
+<h2>Reuse</h2>
+<p>Tinygrad's treatment of uniform tensors inspired omitting the mask. Karpathy's autoresearch informed the use of a fixed workload and evaluator. <a href="https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86">tinygrad</a> · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md">autoresearch</a> · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT">FineWeb-Edu</a></p>
+</article></main></body></html>
