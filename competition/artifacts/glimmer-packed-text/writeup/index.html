@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Packed raw-text preparation for Meta Muse Glimmer 30B in the White Circle Halo Competition."><title>Packed text preparation for Meta Muse Glimmer</title><style>* { box-sizing: border-box; }
+body { margin: 0; color: #202823; background: #fafaf7; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { max-width: 49rem; margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem); }
+h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+h1 { max-width: 22ch; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 1.2rem; }
+h2 { font-size: 1.5rem; margin: 1.9rem 0 .6rem; }
+p { margin: .65rem 0; }
+a { color: #125e4a; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+code { overflow-wrap: anywhere; font-size: .92em; } pre { white-space: pre-wrap; padding: .85rem; border-left: 2px solid #658872; background: #eef1eb; }
+@media print { body { color: black; background: white; font-size: 10pt; line-height: 1.33; } main { max-width: none; padding: 0; }
+h1 { font-size: 20pt; max-width: none; } h2 { margin: .85em 0 .25em; font-size: 13pt; } p { margin: .4em 0; } }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin: 1rem 0; } th, td { text-align: left; vertical-align: top; padding: .35rem .45rem; border-bottom: 1px solid #d8ded8; } @media(max-width: 32rem) { table { font-size: .86rem } th, td { padding: .25rem .2rem } }
+@media print { html { font-size: 10pt; } body { font-size: 10pt; line-height: 1.23; } h1 { font-size: 18pt; margin: 0 0 .3em; } h2 { font-size: 12pt; margin: .6em 0 .15em; } p { margin: .25em 0; } table { margin: .4em 0; font-size: 9.5pt; } th, td { padding: .2em .3em; } pre { margin: .35em 0; padding: .4em .6em; } }
+</style></head><body><main><article>
+<h1>Packed text preparation for Meta Muse Glimmer</h1>
+<p>Team lead: @mdegoll</p>
+<p>The <code>opt-meta</code> data-processing candidate uses <code>meta-models/Muse-Glimmer-30B</code>. Its designated public fork branch is <code>feat/opt-meta</code>. <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Pinned model release</a></p>
+<h2>Method</h2>
+<p>Halo encodes unpadded documents one at a time. The batched map omits each document's all-ones attention mask and drops empty token lists as it goes. The packer receives the same IDs in the same order. <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml">Halo benchmark config</a></p>
+<h2>Measurement</h2>
+<p>On one RTX PRO 6000 Blackwell host, the unmodified reference row prepared 100,000 FineWeb-Edu documents with 16 pinned CPUs. Median prep time fell from <strong>25.425 to 20.093 seconds</strong> across three cold measurements per side. The mask cut prep time by 20.97% and raised input rows per second by 26.53%. Median time from process start to exit went from 41.1 to 36.0 seconds. <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/rtx/report.txt">Official report</a> · <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/rtx/result.json">All measurements</a></p>
+<p>All eight reference launches and both clean reproductions agreed on 21,713 packed rows, 88,599,483 ordered token IDs and every document length. Clean runs took 74 seconds on the base and 68 on the mask. A separate eight-CPU test reduced median paired prep time by 26.52% across four pairs. The code also matched on WikiText-2 and at packing boundaries with EOS on and off. <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/rtx/stage-crosscheck.json">Digest and replay checks</a> · <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/native-cpu/audit.json">CPU measurements</a> · <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/local/meta-gpt-results.json">Held-out checks</a> · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT">FineWeb-Edu</a> · <a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2</a></p>
+<p>Use the public Halo Blackwell 1.3.0 image on clean checkouts of base <code>db5cca3f2f529557a50dc9c76d116469dfbbdb32</code> and mask <code>972c1d054310ca56e91c6976ac21d061ab8294b2</code>.</p>
+<pre><code class="language-bash">python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-data-processing-cpu16
+</code></pre>
+<h2>Platforms used</h2>
+<p>Hugging Face Jobs billed $0.010000 for the CPU pilot and $0.412497 for the RTX comparison and clean reproductions. The preparation ran on the host CPUs. Docker on Apple Silicon ran the local output checks. Training-step time and peak GPU memory remain unmeasured. <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/rtx/job.json">RTX receipt</a> · <a href="https://github.com/mdegoll/halo/blob/7b0105e64261430e216f2865a1e0f7c0b4bba1e5/competition/artifacts/glimmer-packed-text/native-cpu/billing.json">CPU receipt</a></p>
+<h2>Reuse</h2>
+<p>Tinygrad's treatment of uniform tensors inspired omitting the mask. Karpathy's autoresearch informed our use of a fixed workload and evaluator. <a href="https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86">tinygrad source</a> · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md">autoresearch protocol</a></p>
+</article></main></body></html>
