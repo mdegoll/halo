@@ -1,0 +1,154 @@
+{
+  "all_three_match": true,
+  "timed": false,
+  "cpus": [
+    4
+  ],
+  "software": {
+    "datasets": "5.0.1",
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  },
+  "billed_usd": 0,
+  "commits": {
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "mask": "f168c6091ea798064ebcd4afba1c3763aa5b248b",
+    "batch": "9e484365654dbd34ea704df8fe28d5be55adc616"
+  },
+  "official_rows": {
+    "nemotron": {
+      "id": "nemotron-3.5-lightning-data-processing-cpu16",
+      "model": {
+        "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+      }
+    }
+  },
+  "models": {
+    "nemotron": {
+      "cases": {
+        "fineweb-stride-1024": {
+          "rows": 25,
+          "tokens": 100912,
+          "segment_count": 98,
+          "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+          "features": {
+            "input_ids": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "seq_lengths": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            }
+          },
+          "sha256": "732909a2a8674d207804bff5500025c7a7be6d3653f30b7f7c100e621a4f456b",
+          "ids_sha256": "6e32a79d3f4aabc924d33ea00eefba175dd7f29ba8908b8078e6d2c9af85e464",
+          "document_boundaries_sha256": "23bd93689656f058cd4cca5d36068a979868982a86a0b31548d026ac11a022cc"
+        },
+        "wikitext-complete": {
+          "rows": 76,
+          "tokens": 304367,
+          "segment_count": 2891,
+          "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+          "features": {
+            "input_ids": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "seq_lengths": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            }
+          },
+          "sha256": "71a055ea8f29da3ebce258b6a0ef980bd76999bdb48e801cf3693191245fce6b",
+          "ids_sha256": "ac92d973e4cf673660e1bb1e6197ee0dd0b2ce0f8ceed6bb41b1958e7d911b8c",
+          "document_boundaries_sha256": "580e172610f35be3a1e9dd18a5d29eb1aeb531e4715ab5b62f65a952d9c447ae"
+        },
+        "boundary-eos-on": {
+          "rows": 7,
+          "tokens": 25271,
+          "segment_count": 90,
+          "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+          "features": {
+            "input_ids": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "seq_lengths": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            }
+          },
+          "sha256": "76b03fc6c80951b71018d71245e8c5f2b279ff7d8ca744648c1c72f095810d12",
+          "ids_sha256": "2bc9880b67b3ac12d6cdc3a5dd2b1e4e084c3442665c7e2f5a3ad6a1e08252e2",
+          "document_boundaries_sha256": "8c02403cb06a1512519301162eef6700bc8e0e7dee70b48098c5c63fe69f0885"
+        },
+        "boundary-eos-off": {
+          "rows": 7,
+          "tokens": 25185,
+          "segment_count": 90,
+          "schema": "input_ids: list<item: int32>\n  child 0, item: int32\nseq_lengths: list<item: int32>\n  child 0, item: int32",
+          "features": {
+            "input_ids": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            },
+            "seq_lengths": {
+              "feature": {
+                "dtype": "int32",
+                "_type": "Value"
+              },
+              "_type": "List"
+            }
+          },
+          "sha256": "96dc581c6be3abe73515bea1f12fab93841c2a7377bd68c7e4e98e927c6e2a4b",
+          "ids_sha256": "6134a5e69ce477ecee535b934735c6bf6dce9c3bc50a74f771f20bf676887f54",
+          "document_boundaries_sha256": "014f728dbad6550f8872e4ea9a12bfcc61009d70b741f65f60e67a2e6ec858ad"
+        }
+      },
+      "layer": {
+        "tokenizer_class": "transformers.tokenization_utils_tokenizers.TokenizersBackend",
+        "backend_model": "BPE",
+        "native_guard": true,
+        "selected_path": "native document batches",
+        "native_scalar_ids_match": true,
+        "groups": [
+          15,
+          14,
+          12,
+          10,
+          7,
+          11,
+          9,
+          1,
+          11,
+          8
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "protocol": "nemotron-mask-native8-20261205",
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+  "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+  "workers": 8,
+  "warmup": [
+    "base",
+    "mask"
+  ],
+  "timed_orders": [
+    [
+      "base",
+      "mask"
+    ],
+    [
+      "mask",
+      "base"
+    ],
+    [
+      "mask",
+      "base"
+    ],
+    [
+      "base",
+      "mask"
+    ]
+  ],
+  "commits": {
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "mask": "972c1d054310ca56e91c6976ac21d061ab8294b2"
+  },
+  "trees": {
+    "base": "39ea7f105b533f25337fa1b7974cbab54e198577",
+    "mask": "c4f81b05bb9deedffdd8061a1dc1241ce24921da"
+  },
+  "runtime_trees": {
+    "base": {
+      "halo": "fba90242e58a4164223d2fd829ae303da30968d8",
+      "scripts": "38241bbeb189f70f1a136a80f551c8a2f631d5ad"
+    },
+    "mask": {
+      "halo": "639825f6b0204acbec0dc01b3661da360e8de8bb",
+      "scripts": "38241bbeb189f70f1a136a80f551c8a2f631d5ad"
+    }
+  },
+  "model_files": {
+    "chat_template.jinja": "58933db77d3099b4f78c55a38347a72e1ea05b97d6bd8f38775303dc0194e0a9",
+    "config.json": "a3827a0f5e311547b40943dc081e3ff2f8a277466e8c1a3df2291e8db8a7617c",
+    "generation_config.json": "0ed94823ae737b507aef6af01e837041b7aa2fb0306793a310cd201d89a31ff4",
+    "model.safetensors.index.json": "67f21da80ce245a3e24967f54eef3fa10e67a63eba16ef19a2d0569f06103f50",
+    "special_tokens_map.json": "e9435fefd6d838fd9fcbbc44b97a8e3ff322be7f6dfb7e4fd2468586574bb52b",
+    "tokenizer.json": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+    "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc"
+  },
+  "sample_file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+  "sample_text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5",
+  "input_rows": 100000,
+  "packed_rows": 22345,
+  "packed_tokens": 91192683,
+  "image": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0",
+  "hardware": "Hugging Face CPU Upgrade 8 vCPU, 32 GB, no GPU",
+  "measures": "Stock preparation timer and external invocation-to-exit clock. Both use a fresh process, input path, datasets cache, temporary directory and published output for every launch. One warm-up per arm and four fixed counterbalanced pairs. The fraction saved is (base minus mask)/base within each pair.",
+  "advance_rule": "All ten launches must match ordered token IDs, segment lengths, inputs and physical schema. Median paired full-preparation reduction must be at least 10 percent; both relative-order groups must have positive median whole-launch savings. This eight-CPU control does not establish an eligible GPU-host result.",
+  "max_attempts": 1,
+  "timeout_minutes": 36,
+  "maximum_usd_including_extra_minute": "0.0185",
+  "positive_direction": "base - mask. Positive seconds favor the mask.",
+  "track": "opt-nemotron",
+  "reference_row": "nemotron-3.5-lightning-data-processing-cpu16",
+  "reference_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+  "design_frozen_utc": "2026-12-06T04:07:43.192684+00:00"
+}
