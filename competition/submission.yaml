@@ -57,8 +57,8 @@ run:
   command: "python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16"       # ONE command that reproduces your result
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "RTX 6000 PRO"
+  minutes: 1.07
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,24 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 3
+  baseline: 4286.0
+  value: 5713.3
+  conditions: 'reference row nemotron-3.5-lightning-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only,
+    16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.3330 (+33.30%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 38.1/32.3, 32.4. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 5.8/5.8. The head''s warm-up launch in the clock over its measured median: whole sample 1.00. CPU seconds
+    in the clock per pinned CPU and second, the median base/head: whole sample 0.71/0.67 by process tree, 0.71/0.67 by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 4286.0
+    value: 5713.3
   seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -166,7 +172,7 @@ artifacts:
 agents:
   - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "This is the same packed-text change measured for Inkling, Gemma and Mistral. Each track uses its own frozen model tokenizer and reference row."
-limitations: "The official 16-worker row on eligible GPU hardware and its clean reproductions are pending. Training-step time and GPU memory are unmeasured."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Measured offline packed raw-text preparation. Training-step time, GPU memory and other GPU types are unmeasured."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
@@ -181,3 +187,17 @@ extra:
   cpu_pilot_output: "All ten outputs matched in order, token IDs, document boundaries and physical Arrow field types. 22345 packed rows and 91192683 token IDs. SHA-256 5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486."
   cpu_pilot_cost: "Hugging Face Jobs itemized $0.008500 for 17 billable minutes for job 6b14e0c9dccc34da9456fa8a. Local correctness checks cost $0."
   generated_holdouts: "10240 input documents per tokenizer, 4096 short, 4096 mixed and 2048 with long outliers. Two full local runs matched the base and mask across 780663 token IDs, boundaries and field types."
+  measured_commit: "972c1d054310ca56e91c6976ac21d061ab8294b2"
+  public_candidate_branch: "feat/opt-nemotron"
+  eligible_image: "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
+  eligible_job_id: "6b14fce15f905d98005f09cf"
+  eligible_design: "One RTX PRO 6000 Blackwell Server Edition host and 16 pinned CPUs. 100000 FineWeb-Edu documents. One warm-up and three interleaved timed repeats per arm, then two ordinary clean Git checkouts with independent caches and scratch."
+  eligible_result: "Median prep took 24.98% less time. Throughput rose from 4,286.0 to 5,713.3 input rows/s, a 33.30% increase."
+  eligible_method_scope: "The organizer measured batched mapping, omitting temporary attention masks and dropping empty rows during mapping together."
+  shared_mask_qa: "The wider CPU suite's GPT-OSS pinned-routing gradient check failed on the same mask commit and on the unmodified organizer base. See competition/artifacts/nemotron-packed-text/local/shared-mask-validation.txt."
+  eligible_prep_and_process_seconds: "[{\"launch\":\"Warm-up\",\"base_prep_s\":23.24,\"mask_prep_s\":17.528,\"base_process_s\":38.0,\"mask_process_s\":32.4},{\"launch\":\"1\",\"base_prep_s\":22.809,\"mask_prep_s\":17.503,\"base_process_s\":37.9,\"mask_process_s\":32.3},{\"launch\":\"2\",\"base_prep_s\":23.332,\"mask_prep_s\":17.528,\"base_process_s\":38.1,\"mask_process_s\":32.4},{\"launch\":\"3\",\"base_prep_s\":23.377,\"mask_prep_s\":17.104,\"base_process_s\":38.1,\"mask_process_s\":32.0},{\"launch\":\"Fresh checkout\",\"base_prep_s\":22.918,\"mask_prep_s\":17.347,\"base_process_s\":37.8,\"mask_process_s\":32.3}]"
+  eligible_median_seconds: "{\"base_prep_s\":23.332,\"mask_prep_s\":17.503,\"base_process_s\":38.1,\"mask_process_s\":32.3}"
+  eligible_clean_command_seconds: "Clean base 71.738 s and clean mask 63.729 s, both include data and tokenizer acquisition. run.minutes is the clean mask duration rounded up to one hundredth of a minute."
+  eligible_slower_points: "[]"
+  eligible_output: "Ten recordings matched 88 ordered digest blocks, 22345 packed rows, 91192683 token IDs, all per-row segment lengths and physical Arrow types. SHA-256 5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486."
+  eligible_itemized_cost: "USD 0.412497 for 9 billable minutes."

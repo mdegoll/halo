@@ -1,0 +1,312 @@
+{
+  "warm-up-head": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "warm-up-base": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "base-1": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "head-1": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "head-2": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "base-2": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "base-3": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "head-3": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "repro-base": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  },
+  "repro-head": {
+    "fields": [
+      [
+        "input_ids",
+        "list<item: int32>",
+        true
+      ],
+      [
+        "seq_lengths",
+        "list<item: int32>",
+        true
+      ]
+    ],
+    "features": {
+      "input_ids": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      },
+      "seq_lengths": {
+        "feature": {
+          "dtype": "int32",
+          "_type": "Value"
+        },
+        "_type": "List"
+      }
+    },
+    "shards": 1
+  }
+}

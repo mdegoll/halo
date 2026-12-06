@@ -1,0 +1,9 @@
+{
+  "job_id": "6b14fce15f905d98005f09cf",
+  "flavor": "rtx-pro-6000",
+  "minutes": 9,
+  "gross_usd": "0.412497",
+  "provider": "Hugging Face Jobs",
+  "source": "https://huggingface.co/api/settings/billing/usage/jobs",
+  "as_of_utc": "2026-12-06T06:22:38.064Z"
+}

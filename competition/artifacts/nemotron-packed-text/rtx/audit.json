@@ -1,0 +1,118 @@
+{
+  "method": "Independent offline reproduction of the official report and reconciliation of all ten raw outputs.",
+  "verified_inputs": {
+    "records.tar.gz": "661da1623654a24029c9ced93717aa41a7cf955b38be658fbc30cc6b0753ddd9",
+    "host.json": "97bf1dcafc29a313c2841fc3e3a1781a5c9dcd69a85a684bc595fa1bc65b5dc6",
+    "source.json": "47b0b98c8e5d0939dd0bcd637b9dfff378eee60d873986e2b4320238c76e7f7c",
+    "clones.json": "f43edbdf23622b2fd0343dcfa2337cba971115983b0a28b1fe246b3962403239",
+    "compare.log": "e2ee0c665494fe8a6226e4a4725d3dab451ebab6a11e5860633e3da3d91badf7",
+    "report.txt": "823588f191ef137fad84424f70703255b579f640b8d4fd6144a2fa7375a829b7",
+    "result.json": "1361131f8ca47e7873311e38f9fe24836f679bb74ac21c223cbe4847ae727968",
+    "schemas.json": "f344969c1684edfffa67ffc87e8bc3e8e8f2d629c64649e6c3f66f16b18bcd12",
+    "status.json": "7e56907256afb8da95f25441069b5e986f951bcb301f9ad39d35061221deaecf",
+    "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "repro-base.log": "e651d10328a2ba18b36fc252920456ecd160de60b99b844c49a9d9f495d77e02",
+    "repro-head.log": "c596cb25929584ec620dea0e923e5ec39685f110282ae1f1c9df446500ec0e70"
+  },
+  "frozen_design_sha256": "625264184cc40dc667337fb32e0e0102b521eccd016307a5b9e3f45151640074",
+  "verifier_sha256": "ede4481c0e98d54cb20c98ca25aaa66f354a5670efcd498afb9284bad941b5a7",
+  "preflight_verifier_sha256": "02e2d0df6d8d315f57473754ea03d1f637a187de464d8355c8e2758a288b89f2",
+  "verifier_correction": "The original verifier expected a Git commit in every recording. The organizer exports its four comparison-base launches without Git metadata. The corrected verifier requires null for precisely these four and the full Git commit for all six launches from checkouts, and checks the base archive and the logged arm chronology.",
+  "native_archive_sha256": "806aeea97f112784a8a5c56d33c7c8a28018277de9b07e278260732f8d3f9350",
+  "reference_row": "nemotron-3.5-lightning-data-processing-cpu16",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "measured_commit": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+  "submission_runtime_matches": "85b6deeb9acc71762a73a9df78c74ffb4ad6498a",
+  "audit": {
+    "arm_launches": {
+      "warm-up-head": {
+        "prep_s": 17.528,
+        "whole_launch_s": 32.4,
+        "rows_per_s": 5705.157462345961
+      },
+      "warm-up-base": {
+        "prep_s": 23.24,
+        "whole_launch_s": 38.0,
+        "rows_per_s": 4302.925989672978
+      },
+      "base-1": {
+        "prep_s": 22.809,
+        "whole_launch_s": 37.9,
+        "rows_per_s": 4384.234293480644
+      },
+      "head-1": {
+        "prep_s": 17.503,
+        "whole_launch_s": 32.3,
+        "rows_per_s": 5713.306290350226
+      },
+      "head-2": {
+        "prep_s": 17.528,
+        "whole_launch_s": 32.4,
+        "rows_per_s": 5705.157462345961
+      },
+      "base-2": {
+        "prep_s": 23.332,
+        "whole_launch_s": 38.1,
+        "rows_per_s": 4285.959197668438
+      },
+      "base-3": {
+        "prep_s": 23.377,
+        "whole_launch_s": 38.1,
+        "rows_per_s": 4277.7088591350475
+      },
+      "head-3": {
+        "prep_s": 17.104,
+        "whole_launch_s": 32.0,
+        "rows_per_s": 5846.585594013097
+      },
+      "repro-base": {
+        "prep_s": 22.918,
+        "whole_launch_s": 37.8,
+        "rows_per_s": 4363.3824941094335
+      },
+      "repro-head": {
+        "prep_s": 17.347,
+        "whole_launch_s": 32.3,
+        "rows_per_s": 5764.685536403988
+      }
+    },
+    "checked_base_archive": {
+      "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "stock_archive_path": "/tmp/halo-nemotron-official-z05jul5b/reference/.compare/trees/db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "exported_runtime_file": "halo/data/preprocessed/tokenization.py",
+      "exported_runtime_file_sha256": "588e28e3dd7e29985ae2eabd4e3206c28e5956335e1d85e72536802b10cfcddd",
+      "git_metadata_in_export": false
+    },
+    "stock_arm_directories_and_distinct_launch_ids": {
+      "warm-up-head": "39fcfbf896dcd33045117dd11f415a898c2113d1a6c47e5631ec6a3c055472c7",
+      "warm-up-base": "db98af22139fe6066790ec1415d6a337d7d37ad73ebc4eb0b5549d192b774bbe",
+      "base-1": "ae3080114690183bda21d791479bb4739d8809726a3f4ca1db5e77d1721c1a67",
+      "head-1": "aa60cd5543d6685bd24eec0cf0d5a31b4558debb5566178f301763fce0b30ca5",
+      "head-2": "50193717bfeda13fc76b4e1d4802b3dfe204071b9c5dce0a6f29ccb7d3e3473c",
+      "base-2": "c272ebc4a5df3585232d7ae442605b67ab36784c0dcbf4aca617fc2369867685",
+      "base-3": "d3d362b4011bb0224130b5724812170799fa752c4be026b29488cf18912de75a",
+      "head-3": "e220cd2a1b5da7edd196ef038950935c49bc5c969ae304b933f349ced9b10b76",
+      "repro-base": "45be7e6fa0d6dff865f10d7b024efc2d71ba484b8ebc7afc9ed1f6d0e968a2aa",
+      "repro-head": "13f2b78fa52bc59f647c71b422e3ed4c194143118ef9544dc92bf6093a132607"
+    },
+    "comparison_base_commit_field": "The stock driver exports the organizer base into .compare/trees/<base_commit>. The four base comparison recordings report null for the Git commit. The independently cloned base replay reports the full base commit. The mask recordings report their checked-out commit.",
+    "frozen_kit_files": 74,
+    "cold_clones": 2,
+    "ordered_output_rows": 22345,
+    "ordered_output_tokens": 91192683,
+    "ordered_content_sha256": "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+    "ordered_digest_blocks": 88,
+    "official_reference_verdict": {
+      "gain": 1.3330286236645148,
+      "points_measured": 1,
+      "points_outside_noise": 1,
+      "points_fit_on_head_only": [],
+      "failed": [],
+      "pass": true
+    },
+    "stock_block_present": true,
+    "report_sha256": "823588f191ef137fad84424f70703255b579f640b8d4fd6144a2fa7375a829b7",
+    "point_within_noise": false,
+    "point_speedup": 1.3330286236645148
+  }
+}

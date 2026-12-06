@@ -1,0 +1,52 @@
+{
+  "row": "nemotron-3.5-lightning-data-processing-cpu16",
+  "seconds_are_base_then_mask": true,
+  "measurements": [
+    {
+      "launch": "Warm-up",
+      "base_prep_s": 23.24,
+      "mask_prep_s": 17.528,
+      "base_process_s": 38.0,
+      "mask_process_s": 32.4
+    },
+    {
+      "launch": "1",
+      "base_prep_s": 22.809,
+      "mask_prep_s": 17.503,
+      "base_process_s": 37.9,
+      "mask_process_s": 32.3
+    },
+    {
+      "launch": "2",
+      "base_prep_s": 23.332,
+      "mask_prep_s": 17.528,
+      "base_process_s": 38.1,
+      "mask_process_s": 32.4
+    },
+    {
+      "launch": "3",
+      "base_prep_s": 23.377,
+      "mask_prep_s": 17.104,
+      "base_process_s": 38.1,
+      "mask_process_s": 32.0
+    },
+    {
+      "launch": "Fresh checkout",
+      "base_prep_s": 22.918,
+      "mask_prep_s": 17.347,
+      "base_process_s": 37.8,
+      "mask_process_s": 32.3
+    }
+  ],
+  "median_timed": {
+    "base_prep_s": 23.332,
+    "mask_prep_s": 17.503,
+    "base_process_s": 38.1,
+    "mask_process_s": 32.3
+  },
+  "clean_command_seconds": {
+    "base": 71.73745378502645,
+    "head": 63.72808001306839
+  },
+  "slower_mask_measurements": []
+}

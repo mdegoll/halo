@@ -1,0 +1,23 @@
+{
+  "comparison": {
+    "rev": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+    "clean": true,
+    "git_dir": "/tmp/halo-nemotron-official-z05jul5b/comparison/.git",
+    "worktree": "/tmp/halo-nemotron-official-z05jul5b/comparison",
+    "scratch": "/tmp/halo-nemotron-official-z05jul5b/reference/.compare"
+  },
+  "base": {
+    "rev": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "clean": true,
+    "git_dir": "/tmp/halo-nemotron-official-z05jul5b/clean-base/.git",
+    "worktree": "/tmp/halo-nemotron-official-z05jul5b/clean-base",
+    "scratch": "/tmp/halo-nemotron-official-z05jul5b/repro-base/.compare"
+  },
+  "head": {
+    "rev": "972c1d054310ca56e91c6976ac21d061ab8294b2",
+    "clean": true,
+    "git_dir": "/tmp/halo-nemotron-official-z05jul5b/clean-head/.git",
+    "worktree": "/tmp/halo-nemotron-official-z05jul5b/clean-head",
+    "scratch": "/tmp/halo-nemotron-official-z05jul5b/repro-head/.compare"
+  }
+}
