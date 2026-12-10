@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Four paired CPU measurements of packed FineWeb-Edu preparation with the gpt-oss-20b tokenizer in the White Circle Halo Competition.">
+<title>What four CPU pairs showed for gpt-oss-20b</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #202823; background: #fafaf7; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { max-width: 49rem; margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem); }
+h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+h1 { max-width: 22ch; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 1.2rem; }
+h2 { font-size: 1.5rem; margin: 1.9rem 0 .6rem; }
+p { margin: .65rem 0; }
+a { color: #125e4a; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+code { overflow-wrap: anywhere; font-size: .92em; } pre { white-space: pre-wrap; padding: .85rem; border-left: 2px solid #658872; background: #eef1eb; }
+@media print { body { color: black; background: white; font-size: 10pt; line-height: 1.33; } main { max-width: none; padding: 0; }
+h1 { font-size: 20pt; max-width: none; } h2 { margin: .85em 0 .25em; font-size: 13pt; } p { margin: .4em 0; } }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin: 1rem 0; } th, td { text-align: left; vertical-align: top; padding: .35rem .45rem; border-bottom: 1px solid #d8ded8; } @media(max-width: 32rem) { table { font-size: .86rem } th, td { padding: .25rem .2rem } }
+@media print { html { font-size: 10pt; } body { font-size: 10pt; line-height: 1.23; } h1 { font-size: 18pt; margin: 0 0 .3em; } h2 { font-size: 12pt; margin: .6em 0 .15em; } p { margin: .25em 0; } table { margin: .4em 0; font-size: 9.5pt; } th, td { padding: .2em .3em; } pre { margin: .35em 0; padding: .4em .6em; } }
+</style></head><body><main><article>
+<h1>What four CPU pairs showed for gpt-oss-20b</h1>
+<p>Team lead: @mdegoll</p>
+<p>Halo prepared 100,000 FineWeb-Edu documents faster in three of four pairs on an eight-vCPU host. The median reduction in preparation time within a pair was 35.37%. The third pair reversed direction. The 16-worker competition row on eligible hardware is still unmeasured. <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/native-cpu/README.md">Pilot results</a> · <a href="https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee">openai/gpt-oss-20b</a> · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT">FineWeb-Edu sample-10BT</a></p>
+<h2>The slower pair</h2>
+<table>
+<caption>The four timed pairs on one eight-vCPU host</caption>
+<thead><tr><th scope="col">Pair</th><th scope="col">First run</th><th scope="col">Base prep (s)</th><th scope="col">Changed prep (s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Base</td><td>164.903</td><td>112.581</td></tr>
+<tr><th scope="row">2</th><td>Change</td><td>173.486</td><td>105.781</td></tr>
+<tr><th scope="row">3</th><td>Change</td><td>67.425</td><td>77.148</td></tr>
+<tr><th scope="row">4</th><td>Base</td><td>78.961</td><td>45.315</td></tr>
+</tbody></table>
+<p>In pair three the change added 9.723 seconds to preparation and 12.940 seconds to the whole launch. Even the four base runs ranged from 67.425 to 173.486 seconds on the same documents. Each version ran first twice. Each launch had its own dataset cache and output directory, and all launches shared the operating system's page cache. We discarded one warm-up per version. <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/native-cpu/audit.json">All timings and paired reductions</a> · <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/cpu-design.json">Pilot design</a></p>
+<h2>What the change does</h2>
+<p>The packer receives one token list per accepted document. For unpadded raw text, Halo now encodes each document separately, skips its all-ones attention mask and drops empty token lists during the map. We tested the same implementation as our Inkling entry with the gpt-oss-20b tokenizer. All ten launches agreed on the 21,652 packed rows, 88,351,955 ordered IDs, document lengths and Arrow field types. <a href="https://github.com/mdegoll/halo/blob/972c1d054310ca56e91c6976ac21d061ab8294b2/halo/data/preprocessed/tokenization.py">Packed-text map</a> · <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/native-cpu/audit.json">Output checks</a></p>
+<p>Local comparisons matched on 96 FineWeb-Edu documents, all 4,358 WikiText-2 test rows and boundary cases with end-of-sequence insertion on and off. We repeated the comparison on 10,240 generated documents with short texts, mixed lengths and long outliers. Training-step time and peak GPU memory remain unmeasured. <a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2 test split</a> · <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/local/meta-gpt-results.json">Dataset and boundary checks</a> · <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/local/generated-holdouts.json">Generated inputs</a></p>
+<h2>Reproduce the CPU pilot</h2>
+<p>From the root of a full checkout of <code>feat/opt-gpt-oss</code>, the commands below check the saved timings and output hashes in a temporary directory. The archive contains base <code>db5cca3f2f52</code> and the patch for the measured revision <code>972c1d054310</code>. <a href="https://github.com/mdegoll/halo/tree/feat/opt-gpt-oss">opt-gpt-oss branch</a> · <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/native-cpu/gpt-oss-native-eight-evidence.tar.gz">Pilot archive</a></p>
+<pre><code>HALO_BASE="$PWD"
+archive="$PWD/competition/artifacts/gpt-oss-packed-text/native-cpu/gpt-oss-native-eight-evidence.tar.gz"
+work=$(mktemp -d)
+tar -xzf "$archive" -C "$work"
+cd "$work"
+python3 audit.py</code></pre>
+<details><summary>Rerun the ten launches on eight x86-64 CPUs</summary>
+<p>Continue in the same shell with Python 3.12 or newer and Docker on Linux. The worker verifies the public inputs before the timed launches.</p>
+<pre><code>python3 restore_sources.py --public-base "$HALO_BASE" --design raw/design.json --out restored.git
+python3 fetch_model.py --design raw/design.json --out model
+python3 stage_sources.py --repo restored.git --model model --driver raw --out staged
+mkdir receipts
+docker run --rm --platform linux/amd64 --cpus 8 \
+  -v "$PWD/staged:/driver:ro" -v "$PWD/receipts:/persist" \
+  public.ecr.aws/whitecircle/halo:blackwell-1.3.0 bash /driver/run.sh</code></pre>
+</details>
+<p>The separate 16-worker reference command below measures one clean checkout at a time. Both eligible-host reruns are pending. <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml">Halo reference configuration</a></p>
+<pre><code>python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-data-processing-cpu16</code></pre>
+<h2>Platforms used</h2>
+<p>Hugging Face Jobs billed $0.014500 for 29 minutes on one eight-vCPU AMD EPYC 7R13 host. The local checks ran in Docker on Apple Silicon. <a href="https://github.com/mdegoll/halo/blob/5b186c557847f4e6e299baf7c6a7d7ad3001390d/competition/artifacts/gpt-oss-packed-text/native-cpu/billing.json">Itemized CPU charge</a></p>
+<p>Tinygrad's representation of a uniform value inspired skipping the temporary mask. Andrej Karpathy's autoresearch informed our choice to fix the workload and evaluator before timing. <a href="https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86">tinygrad source</a> · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md">autoresearch protocol</a></p>
+</article></main></body></html>
