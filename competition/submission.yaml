@@ -34,7 +34,7 @@ partner_tracks: ["modal"]
 title: "Skip temporary masks and a second document scan when packing text for Gemma"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "The packed raw-text bake accepts or rejects each document during encoding and sends only token IDs to the packer."
+description: "The packed raw-text bake accepts or rejects each document during encoding and sends only token IDs to the packer. We measured preparation with 16 pinned CPU workers on a Modal RTX PRO 6000 host."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -57,7 +57,7 @@ run:
   command: "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "RTX 6000 PRO"
+  hardware: ""
   minutes: 1.5333333333333334
 
 # ------------------------------------------------------------------------------------------------------------
@@ -127,7 +127,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal ran the native CPU screen for 389.699401 s at $0.26741259 and the RTX PRO 6000 comparison plus two clean reproductions for 582.000208 s at $0.67816828. Gross cost was $0.94558087 before credits."
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://github.com/mdegoll/halo/blob/feat/opt-gemma/competition/artifacts/gemma-packed-text/modal-launch.md"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -172,7 +172,7 @@ artifacts:
   - "competition/artifacts/gemma-packed-text/"
 agents:
   - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Our Inkling and Gemma entries share the packed-text change at 972c1d054310ca56e91c6976ac21d061ab8294b2. On the eligible host median preparation took 22.994 s on base and 18.438 s on head. All eight launches produced 22,159 rows and 90,458,604 token IDs with identical boundaries. Fresh reproductions took 100 and 92 seconds, respectively."
+notes: "Our Inkling and Gemma entries share the packed-text change at 972c1d054310ca56e91c6976ac21d061ab8294b2. On the Modal RTX PRO 6000 host, median prep with 16 pinned CPU workers took 22.994 s on base and 18.438 s on head. All eight launches produced 22,159 rows and 90,458,604 token IDs with identical boundaries. Fresh reproductions took 100 and 92 seconds, respectively."
 limitations: "The local two-core emulated pilot prepared 4,096 documents in 24.72 s on base and 20.75 s on head but took 44.56 s and 47.07 s from launch to exit. The benchmark measures the combined preparation change. Training-step time and peak GPU memory remain unmeasured."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

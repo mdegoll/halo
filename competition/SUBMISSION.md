@@ -10,7 +10,7 @@ Halo's base implementation writes a one in the attention mask for every token in
 
 ## Measurements
 
-The full sample ran on 16 pinned CPU workers in each native comparison, with one discarded warm-up and three interleaved timed runs per revision. All eight launches on each host produced 22,159 packed rows and 90,458,604 token IDs with identical document boundaries. The emulated pilot used 4,096 documents and four timed runs per side. [Eligible-host runs](artifacts/gemma-packed-text/rtx/result.json) · [CPU screening runs](artifacts/gemma-packed-text/native-cpu/result.json) · [Emulated pilot](artifacts/gemma-packed-text/local-pilot.json) · [Trial protocol](artifacts/gemma-packed-text/native-protocol.json) · [Halo benchmark config](https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml)
+The full sample ran on 16 pinned CPU workers on both the Modal RTX PRO 6000 host and the CPU VM, with one discarded warm-up and three interleaved timed runs per revision. All eight launches on each host produced 22,159 packed rows and 90,458,604 token IDs with identical document boundaries. The emulated pilot used 4,096 documents and four timed runs per side. The organizers specify an empty `run.hardware` for CPU-only rows. [Organizer CPU-row FAQ](https://whitecircle.notion.site/Discord-FAQ-42bc3dbe979081feb05fee9b655d328c#42bc3dbe979081bd94ede0a4e0aa3533) · [RTX-host runs](artifacts/gemma-packed-text/rtx/result.json) · [CPU screening runs](artifacts/gemma-packed-text/native-cpu/result.json) · [Emulated pilot](artifacts/gemma-packed-text/local-pilot.json) · [Trial protocol](artifacts/gemma-packed-text/native-protocol.json) · [Halo benchmark config](https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml)
 
 | Host | Median preparation, base / change | Median launch to exit, base / change |
 | --- | ---: | ---: |
@@ -34,7 +34,7 @@ With empty caches the command took 100 seconds on `db5cca3f2f52` and 92 seconds 
 
 ## Platforms used
 
-Modal ran the CPU trial in 389.7 seconds and the RTX comparison with both clean reproductions in 582.0 seconds. The two jobs cost $0.94558087 before credits. Docker Desktop ran the emulated check. The shared code passed its packing tests on Hugging Face Jobs. A GPT-OSS test in the wider suite failed on both revisions. [CPU usage](artifacts/gemma-packed-text/native-cpu/usage.json) · [RTX usage](artifacts/gemma-packed-text/rtx/usage.json) · [Regression results](artifacts/gemma-packed-text/shared-code-validation.txt)
+Modal ran the CPU trial in 389.7 seconds and the RTX comparison with both clean reproductions in 582.0 seconds. The two jobs cost $0.94558087 before credits. Docker Desktop ran the emulated check. The shared code passed its packing tests on Hugging Face Jobs. A GPT-OSS test in the wider suite failed on both revisions. [Modal launcher excerpt](artifacts/gemma-packed-text/modal-launch.md) · [CPU usage](artifacts/gemma-packed-text/native-cpu/usage.json) · [RTX usage](artifacts/gemma-packed-text/rtx/usage.json) · [Regression results](artifacts/gemma-packed-text/shared-code-validation.txt)
 
 ## Reuse and scope
 
