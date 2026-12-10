@@ -12,6 +12,8 @@ Halo maps batches of unpadded documents and encodes each one separately. It omit
 
 One RTX PRO 6000 Blackwell server used 16 pinned host CPUs to prepare 100,000 FineWeb-Edu documents. Across three timed repeats per side, median prep was **23.332 s on the base and 17.503 s on the mask**. Median process time was 38.1 and 32.3 s. Median prep took 24.98% less time. Throughput rose from 4,286.0 to 5,713.3 input rows/s, a 33.30% increase. [Organizer report](artifacts/nemotron-packed-text/rtx/report.txt) · [Every launch](artifacts/nemotron-packed-text/rtx/timings.json) · [Output checks](artifacts/nemotron-packed-text/rtx/audit.json)
 
+We left `run.hardware` empty because the organizers rerun CPU rows on the closest available hardware, usually the CPUs of a default B200 node. [Organizer FAQ](https://whitecircle.notion.site/Discord-FAQ-42bc3dbe979081feb05fee9b655d328c#42bc3dbe9790818a997de49d5503c669)
+
 | Launch | Prep base / mask (s) | Process base / mask (s) |
 |---|---:|---:|
 | Warm-up | 23.240 / 17.528 | 38.0 / 32.4 |
