@@ -13,6 +13,11 @@ p { margin: .65rem 0; }
 a { color: #125e4a; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 code { overflow-wrap: anywhere; font-size: .92em; } pre { white-space: pre-wrap; padding: .85rem; border-left: 2px solid #658872; background: #eef1eb; }
+table { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: .92em; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: .35rem; text-align: left; }
+th, td { padding: .35em .3em; border-bottom: 1px solid #ccd5cd; text-align: right; }
+th:first-child { text-align: left; } tbody th { font-weight: 500; } td { white-space: nowrap; }
+@media (max-width: 28rem) { table { font-size: .85em; } th, td { padding-inline: .15em; } }
 @media print { body { color: black; background: white; font-size: 10pt; line-height: 1.33; } main { max-width: none; padding: 0; }
 h1 { font-size: 20pt; max-width: none; } h2 { margin: .85em 0 .25em; font-size: 13pt; } p { margin: .4em 0; } }
 </style></head><body><main><article>
@@ -27,6 +32,20 @@ h1 { font-size: 20pt; max-width: none; } h2 { margin: .85em 0 .25em; font-size: 
 <h2>What the packer wrote</h2>
 <p>Each revision had one warm-up and three interleaved cold runs on the same RTX PRO 6000 Blackwell server. All eight launches produced the same 23,469 packed rows, 95,781,865 ordered token IDs and document boundaries. Median time from launch to exit fell from 40.7 to 33.8 seconds. During preparation, the processes together used 202.129 CPU-seconds, down from 296.397 (31.8%). Training-step time and peak GPU memory were outside the measurement. <a href="https://github.com/mdegoll/halo/blob/20aec91578e0ed5a71465be622ad3b54a339371b/competition/artifacts/inkling-packed-text/result.json">Full comparison</a> · <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c">Inkling tokenizer revision</a> · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT">FineWeb-Edu sample-10BT revision</a></p>
 <p>WikiText-2 gave us a case where filtering mattered. Its raw test split contained 1,467 empty rows. Both revisions kept the same 2,891 documents, and median preparation fell from 7.841 to 7.430 seconds. We also checked three generated corpora with short documents, multilingual text and code, and long outliers. Both revisions gave identical output on all four corpora. The change took longer in one of the three short-document pairs. <a href="https://github.com/mdegoll/halo/blob/20aec91578e0ed5a71465be622ad3b54a339371b/competition/artifacts/inkling-packed-text/heldout/README.md">Held-out results and replay</a> · <a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2 test split</a></p>
+
+<h2>Results with five tokenizers</h2>
+<p>We ran Halo’s data-processing benchmark on the same 100,000 FineWeb-Edu documents with each tokenizer. All five comparisons used the same base revision and byte-identical changed Halo code. The clock started when Halo began preparation and stopped when it reopened the packed output. For each tokenizer, the packed token IDs and document boundaries matched across the warm-up and all three timed runs per revision. <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/rows.yaml">Benchmark definitions and tokenizer revisions</a></p>
+<table>
+<caption>Median input documents per second on 16 pinned CPUs</caption>
+<thead><tr><th scope="col">Tokenizer and report</th><th scope="col">Base</th><th scope="col">Changed</th><th scope="col">Gain</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/mdegoll/halo/blob/20aec91578e0ed5a71465be622ad3b54a339371b/competition/artifacts/inkling-packed-text/report.txt">Inkling 2 Small</a></th><td>3,926.0</td><td>5,436.6</td><td>+38.47%</td></tr>
+<tr><th scope="row"><a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/inkling-packed-text/transfer/nemotron-report.txt">Nemotron 3.5 Lightning 30B-A3B</a></th><td>4,286.0</td><td>5,713.3</td><td>+33.30%</td></tr>
+<tr><th scope="row"><a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/inkling-packed-text/transfer/mistral-report.txt">Mistral Small 4</a></th><td>4,327.7</td><td>5,591.0</td><td>+29.19%</td></tr>
+<tr><th scope="row"><a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/inkling-packed-text/transfer/meta-report.txt">Muse Glimmer 30B</a></th><td>3,933.1</td><td>4,976.9</td><td>+26.54%</td></tr>
+<tr><th scope="row"><a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/inkling-packed-text/transfer/gemma-report.txt">Gemma 4 26B-A4B</a></th><td>4,349.0</td><td>5,423.6</td><td>+24.71%</td></tr>
+</tbody>
+</table>
 
 <h2>Reproduction</h2>
 <p>From the repository root in <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>, run the command on clean checkouts of the base and measured change. With fresh caches it took 71 seconds on the base and 64 seconds on the change. The output digests matched. <a href="https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32">Base db5cca3f2f52</a> · <a href="https://github.com/mdegoll/halo/tree/972c1d054310ca56e91c6976ac21d061ab8294b2">Change 972c1d054310</a> · <a href="https://github.com/mdegoll/halo/blob/20aec91578e0ed5a71465be622ad3b54a339371b/competition/artifacts/inkling-packed-text/repro-base.log">Base run</a> · <a href="https://github.com/mdegoll/halo/blob/20aec91578e0ed5a71465be622ad3b54a339371b/competition/artifacts/inkling-packed-text/repro-head.log">Changed run</a></p>
