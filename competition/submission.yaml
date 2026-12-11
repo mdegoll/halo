@@ -55,11 +55,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 1.2
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 4
+  baseline: 4431.5
+  value: 26721.8
+  conditions: 'reference row nemotron-3.5-lightning-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only,
+    16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 4 interleaved
+    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 6.0300 (+503.00%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 37.0/18.6, 18.7. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 18.8/18.4. The head''s warm-up launch in the clock over its measured median: whole sample 1.00. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.73/0.09 by process tree, 0.73/0.09
+    by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 4431.5
+    value: 26721.8
   seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -156,10 +163,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/stream-transfer/"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private experiment. The original mask remains the candidate. No streaming results are claimed on this branch yet."
-limitations: "Single local Parquet text split. A CPU data preparation row measures no training steps."
+notes: "Measured streaming on nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 against original Halo and the mask. The private feat/opt-nemotron mask remains the candidate."
+limitations: "Packed raw text on one local Parquet train split. This CPU preparation row measures no training steps or GPU kernel speed."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
@@ -169,3 +176,17 @@ extra:
   model_revision: "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
   mask_commit: "8335e72d0559bfec686b7c9284c49f55af53beaa"
   stream_source: "ba5b21ec6eea515b2a80df71cb1bf4465e2e7c63"
+  host_hardware: "RTX 6000 PRO"
+  tested_head: "fc566b23c456b5bed47cb72c69384f9c07abb6da"
+  rtx_gain: "6.02"
+  rtx_mask_ratio: "4.49"
+  cpu_mask_ratio: "19.25"
+  input_rows: "100000"
+  output_rows: "22345"
+  ordered_tokens: "91192683"
+  output_sha256: "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486"
+  digest_blocks: "88"
+  batch_digest_sha256: "1886f67c7816a4b2c59c0b9a4d8ec9d408d0d742ffee60a6d7a32db85728d055"
+  cost_estimate_usd: "0.774999"
+  cpu_launches: "10"
+  rtx_launches: "22"

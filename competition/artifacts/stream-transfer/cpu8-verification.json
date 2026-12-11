@@ -1,0 +1,66 @@
+{
+  "model": "nemotron",
+  "row": "nemotron-3.5-lightning-data-processing-cpu16",
+  "stage": "cpu8",
+  "valid": true,
+  "eligible": true,
+  "by_revision": {
+    "head": 5,
+    "mask": 5
+  },
+  "launches": 10,
+  "content": "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+  "batch_hash": "1886f67c7816a4b2c59c0b9a4d8ec9d408d0d742ffee60a6d7a32db85728d055",
+  "signature": "b1e7f687ad8e366be4963c844af5d250a69b9139851100279f9ba8016d6c16bc",
+  "rows": 22345,
+  "tokens": 91192683,
+  "blocks": 88,
+  "reports": {
+    "mask": {
+      "base": {
+        "rate": 492.81300893157106,
+        "median_prep": 202.91750000000002,
+        "median_whole": 233.30026049350272,
+        "prep": [
+          200.16,
+          202.52,
+          203.315,
+          217.183
+        ],
+        "whole": [
+          232.47875933800242,
+          232.8850334000017,
+          233.71548758700374,
+          247.81254901600187
+        ]
+      },
+      "head": {
+        "rate": 9489.151932817069,
+        "median_prep": 10.7195,
+        "median_whole": 43.23964388000604,
+        "prep": [
+          12.113,
+          9.182,
+          12.947,
+          9.326
+        ],
+        "whole": [
+          44.59824915800709,
+          41.85400869700243,
+          45.54377194002154,
+          41.88103860200499
+        ]
+      },
+      "gain": 19.255075983870128,
+      "repeatable_gain": true,
+      "outside_noise": true,
+      "order_medians": [
+        16.11401659309824,
+        22.672050844660454
+      ],
+      "pairs_won": 4
+    }
+  },
+  "reproductions": {},
+  "archive_sha256": "42cd729b34c63bbf259374dbae8896bfe78f4db2adb90970eb8a4d0df6c28637"
+}

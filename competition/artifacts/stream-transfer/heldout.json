@@ -1,0 +1,33 @@
+{
+  "model": "nemotron",
+  "valid": true,
+  "results": {
+    "boundary-eos": {
+      "equal": true,
+      "source_rows": 2307,
+      "packed_rows": 219,
+      "token_ids": 27839,
+      "ordered_sha256": "3878994fa8cb232ee18b60fe5c8efa997aa0772d2a8e81eca29ba9168d52b4b6",
+      "mask_sha256": "3878994fa8cb232ee18b60fe5c8efa997aa0772d2a8e81eca29ba9168d52b4b6",
+      "source_sha256": "2d5b079d16d6f7317bd3ddb11e0ed356b86d7df5e9691eccd9234bb35ef315e7"
+    },
+    "boundary-no-eos": {
+      "equal": true,
+      "source_rows": 2307,
+      "packed_rows": 205,
+      "token_ids": 25943,
+      "ordered_sha256": "5b45ea6e9be549e4158308d142569c80988f4d6bba86f1968e7b8769509ebc23",
+      "mask_sha256": "5b45ea6e9be549e4158308d142569c80988f4d6bba86f1968e7b8769509ebc23",
+      "source_sha256": "2d5b079d16d6f7317bd3ddb11e0ed356b86d7df5e9691eccd9234bb35ef315e7"
+    },
+    "wikitext-2-raw-test": {
+      "equal": true,
+      "source_rows": 4358,
+      "packed_rows": 76,
+      "token_ids": 304367,
+      "ordered_sha256": "78feab2343ccc068cbb6afed3d4ee7ae18008dc662f1a70e14d63d28770d9ac8",
+      "mask_sha256": "78feab2343ccc068cbb6afed3d4ee7ae18008dc662f1a70e14d63d28770d9ac8",
+      "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+    }
+  }
+}
