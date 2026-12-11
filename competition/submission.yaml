@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Omit temporary attention masks during packed text preparation"
+title: "Stream packed Parquet text through a verified native encoder"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "During packed raw-text preparation, the dataset map receives batches, tokenizes each document separately and sends only retained token IDs to the packer."
+description: "Private pilot comparing the packed text mask with overlapped Parquet reading, native encoding and ordered packing."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16"       # ONE command that reproduces your result
+  command: ""       # ONE command that reproduces your result
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""
-  minutes: 1.07     # how long the command takes on that hardware
+  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,24 +68,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
-  unit: rows/s
-  repeats: 3
-  baseline: 3926.0
-  value: 5436.6
-  conditions: 'reference row inkling2-small-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
-    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
-    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.3847 (+38.47%): the geometric mean of the speedups
-    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
-    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 40.7/33.8, 34.8. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 7.1/6.9. The head''s warm-up launch in the clock over its measured median: whole sample 1.05. CPU seconds
-    in the clock per pinned CPU and second, the median base/head: whole sample 0.73/0.68 by process tree, -/- by cgroup.'
-  points:
-  - label: whole sample
-    baseline: 3926.0
-    value: 5436.6
+  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: ""
+  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
+  value: null       # the same WITH it
+  repeats: null     # how many times you measured each side. At least 3.
   seed: null
+  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  # Every point you measured, slowdowns included, and every point your category requires. A submission that
+  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
+  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
+  # and 128k.
+  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -156,6 +150,8 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on:
+  - "James Begin, streaming local Parquet and native batch encoding with one Arrow write https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md"
+  - "Gigatoken 0.9.0 https://github.com/marcelroed/gigatoken"
   - "https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86"       # anyone else's published work you reused. You only get credit for what you add on top.
   - "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"
   - "https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c"
@@ -166,27 +162,15 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts:
-  - "competition/artifacts/inkling-packed-text/result.json"
-  - "competition/artifacts/inkling-packed-text/"
+artifacts: []
 agents:
-  - {name: "Codex", model: "GPT-6"}          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Median preparation for 100,000 documents fell from 25.471 s to 18.394 s (27.78% less time). All eight FineWeb-Edu reference launches produced identical document boundaries and the same 23,469 packed rows and 95,781,865 token IDs. One reproduction per revision with fresh Hugging Face and reference caches took 71 s on the base and 64 s on the measured commit."
-limitations: "The benchmark covers cold packed raw-text preparation for the Inkling tokenizer. It times the combined effect of batched dataset mapping, filtering during encoding and mask removal. Training-step time and peak GPU memory remain unmeasured."
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
+  - {name: "Codex", model: "GPT-6"}
+notes: "Private experiment. The existing mask on feat/opt-inkling is the candidate."
+limitations: "Opt-in for a single Parquet train split. The native encoder must agree with the reference tokenizer."
 extra:
   model: "thinkingmachines/Inkling-2-Small"
-  reference_row: "inkling2-small-data-processing-cpu16"           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
-  measured_commit: "972c1d054310ca56e91c6976ac21d061ab8294b2"
+  reference_row: "inkling2-small-data-processing-cpu16"
+  mask_commit: "7b57c03dbf4f9ae2f076158a7e5c199a6b733c03"
   model_revision: "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
   dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
-  output_sha256: "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed"
-  image: "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
-  benchmark_job: "https://huggingface.co/jobs/mdegoll/6b10f42a219d723235d5ca9b"
-  benchmark_runtime: "484.617 seconds total from job start to finish on one RTX PRO 6000 Blackwell Server Edition host, including setup, comparison and both clean reproductions. Preparation used 16 map workers pinned to host CPUs 0-15."
-  filter_control: "The base filter stage took a median 4.829 s and rejected 0 of 100,000 FineWeb-Edu documents. Median process-tree CPU time during preparation fell from 296.397 to 202.129 CPU-seconds (31.8%)."
-  heldout_control: "All three generated corpora and the full WikiText-2 raw test split had identical packed output and lower median preparation times across three pairs each on a separate eight-vCPU host. The change was slower in one short-document pair. WikiText-2 contained 1,467 empty rows out of 4,358. Both revisions retained the same 2,891 documents and produced identical packed output. Median time fell from 7.841 to 7.430 s."
-  validation: "competition/artifacts/inkling-packed-text/validation.txt"
-  validation_summary: "All 13 packed-data regression tests passed. A GPT-OSS pinned-routing gradient assertion failed in the wider suite on the change and in a control on the base."
+  stream_flag: "HALO_STREAM_PACKED_TEXT=1"

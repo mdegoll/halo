@@ -1,0 +1,133 @@
+"""Stream one Parquet text column into the packed train split of a local dataset."""
+
+import json
+import logging
+from collections import deque
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+from datasets import Dataset
+from datasets import config as datasets_config
+from datasets.fingerprint import generate_fingerprint
+
+from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, pack_document_batch, resolve_map_num_proc
+from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.preparation import build_bake_metadata
+from halo.data.preprocessed.shard_index import write_stamped_sidecar
+from halo.data.preprocessed.tokenization import report_tokenization_rejections
+from halo.data.sources.paths import METADATA_FILE
+from halo.model_loading.tokenizer_backend import build_document_encoder
+
+logger = logging.getLogger(__name__)
+
+# Bound the queued work by text bytes as well as row count. A single long document stays intact.
+_WINDOW_BYTES = 8 << 20
+
+
+def _windows(batch: pa.RecordBatch) -> Iterator[pa.Array]:
+    if batch.nbytes > _WINDOW_BYTES and len(batch) > 1:
+        middle = len(batch) // 2
+        yield from _windows(batch.slice(0, middle))
+        yield from _windows(batch.slice(middle))
+    else:
+        yield batch.column(0)
+
+
+def _encode(text: pa.Array, encoder, eos_id: int | None) -> pa.ListArray:
+    documents = [value for value in text.to_pylist() if value]
+    if not documents:
+        return pa.array([], type=pa.list_(pa.int32()))
+    encoded = encoder.encode_batch(documents, parallel=False).layout
+    offsets = np.asarray(encoded.offsets)
+    tokens = np.asarray(encoded.content.data)
+    if len(offsets) != len(documents) + 1 or offsets[-1] != len(tokens):
+        raise ValueError("The native encoder returned inconsistent document offsets.")
+    if eos_id is not None:
+        tokens = np.insert(tokens, offsets[1:], eos_id)
+        offsets = offsets + np.arange(len(offsets))
+    else:
+        offsets = np.unique(offsets)
+    return pa.ListArray.from_arrays(pa.array(offsets, type=pa.int32()), pa.array(tokens, type=pa.int32()))
+
+
+def _encoded_windows(source: pq.ParquetFile, config: PreprocessingConfig, encoder, eos_id: int | None):
+    workers = resolve_map_num_proc(config.num_proc)
+    batches = source.iter_batches(batch_size=PACK_BATCH_ROWS, columns=[config.text_field], use_threads=False)
+    pending = deque()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for batch in batches:
+            for window in _windows(batch):
+                pending.append(pool.submit(_encode, window, encoder, eos_id))
+                if len(pending) >= workers * 2:
+                    yield pending.popleft().result()
+        for future in pending:
+            yield future.result()
+
+
+def _pack_windows(windows: Iterator[pa.ListArray], config: PreprocessingConfig, count: int) -> Iterator[pa.Table]:
+    # TRL cuts batches after filtering. A rejected row changes every later batch boundary.
+    kept = 0
+    pieces = []
+    for window in windows:
+        while len(window):
+            size = min(len(window), PACK_BATCH_ROWS - kept % PACK_BATCH_ROWS)
+            pieces.append(window.slice(0, size))
+            window = window.slice(size)
+            kept += size
+            if kept % PACK_BATCH_ROWS == 0:
+                yield pack_document_batch(
+                    pa.table({"input_ids": pa.chunked_array(pieces)}), config.max_length, config.packing_strategy
+                )
+                pieces.clear()
+    report_tokenization_rejections(count, kept, config, "train")
+    if not kept:
+        raise ValueError("Cannot pack the train split: it has no rows.")
+    if pieces:
+        yield pack_document_batch(
+            pa.table({"input_ids": pa.chunked_array(pieces)}), config.max_length, config.packing_strategy
+        )
+
+
+def _save_train(tables: Iterator[pa.Table], output: Path) -> Dataset:
+    train = output / "train"
+    train.mkdir(parents=True)
+    path = train / "data-00000-of-00001.arrow"
+    first = next(tables)
+    with pa.ipc.new_stream(str(path), first.schema) as writer:
+        writer.write_table(first)
+        for table in tables:
+            writer.write_table(table)
+    # save_to_disk would copy every token again. Describe the finished Arrow stream in datasets' on-disk format.
+    dataset = Dataset.from_file(str(path))
+    dataset.info.write_to_directory(str(train))
+    state = {
+        "_data_files": [{"filename": path.name}],
+        "_fingerprint": generate_fingerprint(dataset),
+        "_split": None,
+        "_format_type": None,
+        "_format_columns": None,
+        "_format_kwargs": {},
+        "_output_all_columns": False,
+    }
+    (train / datasets_config.DATASET_STATE_JSON_FILENAME).write_text(json.dumps(state))
+    (output / datasets_config.DATASETDICT_JSON_FILENAME).write_text(json.dumps({"splits": ["train"]}))
+    return dataset
+
+
+def bake_packed_parquet(source: pq.ParquetFile, tokenizer, config: PreprocessingConfig, output_dir: str) -> None:
+    """Write a staged, unsharded train split and its standard preprocessing metadata."""
+    field_type = source.schema_arrow.field(config.text_field).type
+    if not (pa.types.is_string(field_type) or pa.types.is_large_string(field_type)):
+        raise ValueError(f"Streaming requires a string text column, got {field_type} for {config.text_field!r}.")
+    encoder = build_document_encoder(tokenizer)
+    eos_id = tokenizer.eos_token_id if config.append_eos else None
+    windows = _encoded_windows(source, config, encoder, eos_id)
+    tables = _pack_windows(windows, config, source.metadata.num_rows)
+    train = _save_train(tables, Path(output_dir))
+    stamp = build_bake_metadata({"train": train}, tokenizer, config, None)
+    write_stamped_sidecar(str(Path(output_dir) / METADATA_FILE), stamp)
+    logger.info("Streamed %d Parquet records into %d packed training rows.", source.metadata.num_rows, len(train))
