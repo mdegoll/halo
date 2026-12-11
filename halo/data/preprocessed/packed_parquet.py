@@ -83,7 +83,7 @@ def _encoded_windows(source: pq.ParquetFile, config: PreprocessingConfig, encode
             yield future.result()
 
 
-def _pack_windows(windows: Iterator[pa.ListArray], config: PreprocessingConfig, count: int) -> Iterator[pa.Table]:
+def _document_batches(windows: Iterator[pa.ListArray], config: PreprocessingConfig, count: int) -> Iterator[pa.Table]:
     # TRL cuts batches after filtering. A rejected row changes every later batch boundary.
     kept = 0
     pieces = []
@@ -94,17 +94,30 @@ def _pack_windows(windows: Iterator[pa.ListArray], config: PreprocessingConfig, 
             window = window.slice(size)
             kept += size
             if kept % PACK_BATCH_ROWS == 0:
-                yield pack_document_batch(
-                    pa.table({"input_ids": pa.chunked_array(pieces)}), config.max_length, config.packing_strategy
-                )
+                yield pa.table({"input_ids": pa.chunked_array(pieces)})
                 pieces.clear()
     report_tokenization_rejections(count, kept, config, "train")
     if not kept:
         raise ValueError("Cannot pack the train split: it has no rows.")
     if pieces:
-        yield pack_document_batch(
-            pa.table({"input_ids": pa.chunked_array(pieces)}), config.max_length, config.packing_strategy
-        )
+        yield pa.table({"input_ids": pa.chunked_array(pieces)})
+
+
+def _pack_windows(windows: Iterator[pa.ListArray], config: PreprocessingConfig, count: int) -> Iterator[pa.Table]:
+    batches = _document_batches(windows, config, count)
+    if resolve_map_num_proc(config.num_proc) == 1:
+        for batch in batches:
+            yield pack_document_batch(batch, config.max_length, config.packing_strategy)
+        return
+    # Each TRL map batch is independent. Drain futures in source order and hold at most two batches.
+    pending = deque()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for batch in batches:
+            pending.append(pool.submit(pack_document_batch, batch, config.max_length, config.packing_strategy))
+            if len(pending) == 2:
+                yield pending.popleft().result()
+        for future in pending:
+            yield future.result()
 
 
 def _save_train(tables: Iterator[pa.Table], output: Path) -> Dataset:

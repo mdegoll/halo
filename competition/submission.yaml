@@ -31,10 +31,10 @@ track: "opt-meta"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Stream packed text for Muse Glimmer"
+title: "Pack independent streaming batches in order on Muse Glimmer"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Compare the same bounded Parquet stream and native encoder used for Inkling with this model's mask."
+description: "Run two independent document batches through the unmodified TRL packer, then write them in source order."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -158,7 +158,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private experiment. The original mask remains the candidate. No streaming results are claimed on this branch yet."
+notes: "Private CPU comparison against the measured streaming source. The mask remains the candidate."
 limitations: "Single local Parquet text split. A CPU data preparation row measures no training steps."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
