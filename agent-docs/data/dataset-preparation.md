@@ -102,7 +102,9 @@ the model's tokenizer and checks its raw document IDs against that tokenizer on 
 added tokens. A mismatch stops the bake. The probes cover a sample of inputs. Check the packed output on
 your corpus before switching encoders.
 
-The worker count bounds the pool of encoding threads. Results enter the existing packer in source order,
+Set `RAYON_NUM_THREADS` to the worker count before launch to share the native thread pool between
+two encoding windows. A pool larger than the worker budget stays off. The encoder then uses one
+calling thread per worker. Results enter the existing packer in source order,
 with batch boundaries counted after empty documents drop. Each packed batch goes directly to the staged
 Arrow file. The tool publishes the dataset after the stream closes and the metadata is written.
 

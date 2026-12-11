@@ -9,6 +9,7 @@ import pytest
 from datasets import load_from_disk
 
 from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS
+from halo.data.preprocessed import packed_parquet
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.prepare_dataset_tool import PrepareDatasetArguments, run_dataset_preparation
 from halo.model_loading import tokenizer_backend
@@ -24,6 +25,7 @@ def bake(tmp_path, monkeypatch):
     tokenizer.save_pretrained(model)
     load_cached_config(QWEN3_0_6B).save_pretrained(model)
     monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("RAYON_NUM_THREADS", "2")
     source = tmp_path / "source.parquet"
     config = PreprocessingConfig(
         model_name_or_path=str(model), mode="text", text_field="body", pack_sequences=True, max_length=32, num_proc=2
@@ -43,9 +45,11 @@ def bake(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize(("strategy", "append_eos"), [("bfd", True), ("bfd_split", False), ("wrapped", True)])
-def test_stream_preserves_filtered_pack_boundaries(bake, strategy, append_eos):
+def test_stream_preserves_filtered_pack_boundaries(bake, strategy, append_eos, monkeypatch):
+    monkeypatch.setattr(packed_parquet, "_WINDOW_BYTES", 32 << 10)
     rows = ["", None, "  ", "a" * 500, "文🌞", "a<|endoftext|>b", "abc\n", "hello"] * (PACK_BATCH_ROWS // 2)
-    table = pa.table({"body": rows, "discard": range(len(rows))})
+    column_type = pa.large_string() if strategy == "wrapped" else pa.string()
+    table = pa.table({"body": pa.array(rows, type=column_type), "discard": range(len(rows))})
     settings = {"packing_strategy": strategy, "append_eos": append_eos}
     reference, stamp = bake(table, stream=False, **settings)
     actual, actual_stamp = bake(table, **settings)
@@ -79,3 +83,7 @@ def test_stream_rejects_an_incompatible_encoder(bake, monkeypatch):
     monkeypatch.setattr(tokenizer_backend.gigatoken, "Tokenizer", WrongEncoder)
     with pytest.raises(ValueError, match="Native encoding disagrees"):
         bake(pa.table({"body": ["must fail the probes"]}))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

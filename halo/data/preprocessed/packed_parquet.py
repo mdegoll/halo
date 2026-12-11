@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 from collections import deque
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -9,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from datasets import Dataset
 from datasets import config as datasets_config
@@ -20,7 +22,13 @@ from halo.data.preprocessed.preparation import build_bake_metadata
 from halo.data.preprocessed.shard_index import write_stamped_sidecar
 from halo.data.preprocessed.tokenization import report_tokenization_rejections
 from halo.data.sources.paths import METADATA_FILE
+from halo.hardware import available_cpu_count
 from halo.model_loading.tokenizer_backend import build_document_encoder
+
+try:
+    import awkward as ak
+except ImportError:  # Installed with the optional Gigatoken backend.
+    ak = None
 
 logger = logging.getLogger(__name__)
 
@@ -37,11 +45,14 @@ def _windows(batch: pa.RecordBatch) -> Iterator[pa.Array]:
         yield batch.column(0)
 
 
-def _encode(text: pa.Array, encoder, eos_id: int | None) -> pa.ListArray:
-    documents = [value for value in text.to_pylist() if value]
-    if not documents:
+def _encode(text: pa.Array, encoder, eos_id: int | None, parallel: bool | None) -> pa.ListArray:
+    if text.null_count or pc.any(pc.equal(text, "")).as_py():
+        text = text.filter(pc.not_equal(text, ""))
+    if not len(text):
         return pa.array([], type=pa.list_(pa.int32()))
-    encoded = encoder.encode_batch(documents, parallel=False).layout
+    # Gigatoken expects 64-bit offsets. The cast keeps the UTF-8 buffer and widens only the offsets.
+    documents = ak.drop_none(ak.from_arrow(text.cast(pa.large_string())))
+    encoded = encoder.encode_batch(documents, parallel=parallel).layout
     offsets = np.asarray(encoded.offsets)
     tokens = np.asarray(encoded.content.data)
     if len(offsets) != len(documents) + 1 or offsets[-1] != len(tokens):
@@ -56,13 +67,17 @@ def _encode(text: pa.Array, encoder, eos_id: int | None) -> pa.ListArray:
 
 def _encoded_windows(source: pq.ParquetFile, config: PreprocessingConfig, encoder, eos_id: int | None):
     workers = resolve_map_num_proc(config.num_proc)
+    # Rayon shares one pool across calls. Let Gigatoken disable it in a forked child.
+    native_threads = int(os.environ.get("RAYON_NUM_THREADS") or 0) or available_cpu_count()
+    parallel = None if 1 < native_threads <= workers else False
+    readers = min(2, workers) if parallel is None else workers
     batches = source.iter_batches(batch_size=PACK_BATCH_ROWS, columns=[config.text_field], use_threads=False)
     pending = deque()
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with ThreadPoolExecutor(max_workers=readers) as pool:
         for batch in batches:
             for window in _windows(batch):
-                pending.append(pool.submit(_encode, window, encoder, eos_id))
-                if len(pending) >= workers * 2:
+                pending.append(pool.submit(_encode, window, encoder, eos_id, parallel))
+                if len(pending) >= readers * 2:
                     yield pending.popleft().result()
         for future in pending:
             yield future.result()
