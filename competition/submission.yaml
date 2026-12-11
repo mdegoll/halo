@@ -185,3 +185,6 @@ extra:
   rtx_prep_ratio: "5.70"
   rtx_billed_usd: "0.412497"
   rtx_launches: "12"
+  local_mask_observed_scratch_min_bytes: "1245059355"
+  local_mask_observed_scratch_max_bytes: "1599049696"
+  local_stream_observed_scratch_max_bytes: "354013273"

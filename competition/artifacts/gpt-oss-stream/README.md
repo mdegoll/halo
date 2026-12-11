@@ -45,3 +45,29 @@ export HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 4 --root "$scratch"
 ```
+
+## Scratch space
+
+Across four local pairs, the mask used 1.245–1.599 GB of scratch space at its sampled peak. Streaming used 0.354 GB at its highest sampled peak. These figures include the published training data. A sampler counted the logical lengths of regular files in a new scratch directory about ten times per second. It counted each inode once. The public input and tokenizer were mounted outside scratch. These numbers measure disk space. RAM usage and cumulative I/O require different measurements. The training token IDs, row order, all digest blocks, feature types and metadata matched.
+
+| Repetition | Run | Version | Largest observed scratch (bytes) | Final output (bytes) | Longest sampling interval (s) |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 1 | 1 | mask | 1,523,011,864 | 353,990,341 | 0.111 |
+| 1 | 2 | stream | 354,013,273 | 354,013,273 | 0.111 |
+| 1 | 3 | stream | 354,013,273 | 354,013,273 | 0.110 |
+| 1 | 4 | mask | 1,289,099,568 | 353,990,341 | 0.111 |
+| 2 | 1 | mask | 1,599,049,696 | 353,990,341 | 0.111 |
+| 2 | 2 | stream | 354,013,273 | 354,013,273 | 0.111 |
+| 2 | 3 | stream | 354,013,273 | 354,013,273 | 0.111 |
+| 2 | 4 | mask | 1,245,059,355 | 353,990,341 | 0.111 |
+
+[Raw sizes and output hash](scratch-space.json) · [Sampling program](scratch_space.py)
+
+To reproduce, create a writable `/study` directory in the public Hopper 1.3.0 image. Mount the mask and streaming checkouts named in `verification.json` at `/study/gpt-mask` and `/study/gpt-stream`. Mount the same input and sidecar as the CPU replay at `/study/fineweb.parquet` and `/study/fineweb.parquet.sha256`, and its tokenizer at `/study/public-models/gpt-oss`. Mount `verification.json` at `/study/gpt-local-audit.json` and the sampling program at `/study/scratch_space.py`.
+
+```bash
+export HALO_STREAM_PACKED_TEXT=1 HALO_DATASET_NUM_PROC=4 RAYON_NUM_THREADS=4
+export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+python /study/scratch_space.py
+```

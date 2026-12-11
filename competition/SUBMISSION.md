@@ -12,6 +12,8 @@ Streaming won all four pairs, two in each order. Both versions wrote the same 21
 
 Streaming reads one Parquet text column, encodes bounded windows with Gigatoken and sends the retained documents to Halo’s packer in order. [Complete local measurements and replay](artifacts/gpt-oss-stream/README.md)
 
+Across four local pairs, the mask used 1.245–1.599 GB of scratch space at its sampled peak. Streaming used 0.354 GB at its highest sampled peak. These figures include the published training data. [Scratch sizes](artifacts/gpt-oss-stream/scratch-space.json)
+
 ## Reproduce
 
 Run this from original Halo and the streaming revision in the public Blackwell 1.3.0 image.
