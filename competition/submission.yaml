@@ -57,7 +57,7 @@ run:
   command: ""       # ONE command that reproduces your result
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -162,11 +162,11 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []
+artifacts: ["competition/artifacts/inkling-stream/"]
 agents:
   - {name: "Codex", model: "GPT-6"}
-notes: "Private experiment. The existing mask on feat/opt-inkling is the candidate."
-limitations: "Opt-in for a single Parquet train split. The native encoder must agree with the reference tokenizer."
+notes: "Private experiment. The mask on feat/opt-inkling remains the candidate. All pilot comparisons use that mask. Official result fields stay empty."
+limitations: "Opt-in for a single Parquet train split. Results cover the reference sample and four output controls. This preparation row uses the host CPUs."
 extra:
   model: "thinkingmachines/Inkling-2-Small"
   reference_row: "inkling2-small-data-processing-cpu16"
@@ -174,3 +174,41 @@ extra:
   model_revision: "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
   dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
   stream_flag: "HALO_STREAM_PACKED_TEXT=1"
+  stream_commit: "0dc476890102a59ae1ffa4b24e06498f02f0e0fc"
+  initial_stream_commit: "f65b20ed36a7b022b23a52a7e6c2db2b706be294"
+  pilot_comparator: "feat/opt-inkling mask"
+  pilot_hardware: "16 pinned CPUs, including on the RTX 6000 PRO host"
+  pilot_input_rows: "100000"
+  pilot_packed_rows: "23469"
+  pilot_token_ids: "95781865"
+  pilot_blocks: "92"
+  pilot_content_sha256: "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed"
+  pilot_worker_count: "16"
+  pilot_timed_pairs_per_host: "4"
+  pilot_packing: "bfd, 4096"
+  pilot_gross_usd: "0.75649971"
+  pilot_controls: "Short, mixed text and code, long outliers, WikiText-2 raw test"
+  cpu_threads_mask_prep_s: "18.1725"
+  cpu_threads_stream_prep_s: "5.0685"
+  cpu_threads_prep_speedup: "3.58"
+  cpu_threads_mask_whole_s: "31.4746285"
+  cpu_threads_stream_whole_s: "18.200452"
+  cpu_threads_whole_speedup: "1.72"
+  cpu_threads_pairs_at_least_5x: "0"
+  cpu_threads_order: "MS SM SM MS"
+  cpu_mask_prep_s: "16.497"
+  cpu_stream_prep_s: "3.238"
+  cpu_prep_speedup: "5.09"
+  cpu_mask_whole_s: "27.7680535"
+  cpu_stream_whole_s: "15.259367"
+  cpu_whole_speedup: "1.81"
+  cpu_pairs_at_least_5x: "3"
+  cpu_order: "MS SM SM MS"
+  rtx_mask_prep_s: "16.4305"
+  rtx_stream_prep_s: "3.6515"
+  rtx_prep_speedup: "4.49"
+  rtx_mask_whole_s: "31.3846165"
+  rtx_stream_whole_s: "19.091742"
+  rtx_whole_speedup: "1.64"
+  rtx_pairs_at_least_5x: "0"
+  rtx_order: "SM MS MS SM"

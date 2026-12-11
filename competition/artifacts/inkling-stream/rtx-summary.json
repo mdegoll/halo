@@ -1,0 +1,185 @@
+{
+  "stage": "rtx",
+  "valid": true,
+  "input": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "file": "sample/10BT/000_00000.parquet",
+    "rows": 100000,
+    "columns": [
+      "id",
+      "text"
+    ],
+    "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+    "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+  },
+  "model": "thinkingmachines/Inkling-2-Small",
+  "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+  "model_files": {
+    "config.json": "58211cb34baf5e71ef4cc12c2f17466775a0bfb2c23d5abae9ecc3bd44f770fb",
+    "tokenizer_config.json": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
+    "tokenizer.json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "special_tokens_map.json": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0"
+  },
+  "orders": [
+    "SM",
+    "MS",
+    "MS",
+    "SM"
+  ],
+  "pairs": 4,
+  "pair_results": [
+    {
+      "order": "SM",
+      "prep_ratio": 4.32224259889966,
+      "whole_ratio": 1.6328012510768903
+    },
+    {
+      "order": "MS",
+      "prep_ratio": 4.3900348245379055,
+      "whole_ratio": 1.622783951027465
+    },
+    {
+      "order": "MS",
+      "prep_ratio": 4.622196664749856,
+      "whole_ratio": 1.6994291609618906
+    },
+    {
+      "order": "SM",
+      "prep_ratio": 4.614285714285714,
+      "whole_ratio": 1.6529485859814887
+    }
+  ],
+  "launches": [
+    {
+      "phase": "warmup",
+      "label": "00-M",
+      "side": "M",
+      "prep_s": 15.994,
+      "whole_s": 30.329051,
+      "cpu_s": 181.0,
+      "streamed": false
+    },
+    {
+      "phase": "warmup",
+      "label": "01-S",
+      "side": "S",
+      "prep_s": 3.765,
+      "whole_s": 18.955188,
+      "cpu_s": 6.44,
+      "streamed": true
+    },
+    {
+      "phase": "timed",
+      "label": "02-S",
+      "side": "S",
+      "prep_s": 3.817,
+      "whole_s": 19.292819,
+      "cpu_s": 6.42,
+      "streamed": true
+    },
+    {
+      "phase": "timed",
+      "label": "03-M",
+      "side": "M",
+      "prep_s": 16.498,
+      "whole_s": 31.501339,
+      "cpu_s": 183.44,
+      "streamed": false
+    },
+    {
+      "phase": "timed",
+      "label": "04-M",
+      "side": "M",
+      "prep_s": 16.388,
+      "whole_s": 31.552418,
+      "cpu_s": 185.19,
+      "streamed": false
+    },
+    {
+      "phase": "timed",
+      "label": "05-S",
+      "side": "S",
+      "prep_s": 3.733,
+      "whole_s": 19.443388,
+      "cpu_s": 6.98,
+      "streamed": true
+    },
+    {
+      "phase": "timed",
+      "label": "06-M",
+      "side": "M",
+      "prep_s": 16.076,
+      "whole_s": 31.267894,
+      "cpu_s": 179.84,
+      "streamed": false
+    },
+    {
+      "phase": "timed",
+      "label": "07-S",
+      "side": "S",
+      "prep_s": 3.478,
+      "whole_s": 18.399057,
+      "cpu_s": 6.08,
+      "streamed": true
+    },
+    {
+      "phase": "timed",
+      "label": "08-S",
+      "side": "S",
+      "prep_s": 3.57,
+      "whole_s": 18.890665,
+      "cpu_s": 6.03,
+      "streamed": true
+    },
+    {
+      "phase": "timed",
+      "label": "09-M",
+      "side": "M",
+      "prep_s": 16.473,
+      "whole_s": 31.225298,
+      "cpu_s": 180.6,
+      "streamed": false
+    }
+  ],
+  "medians": {
+    "prep_s": {
+      "S": 3.6515,
+      "M": 16.430500000000002
+    },
+    "whole_s": {
+      "S": 19.091742,
+      "M": 31.3846165
+    },
+    "cpu_s": {
+      "S": 6.25,
+      "M": 182.01999999999998
+    }
+  },
+  "ratios": {
+    "prep_s": 4.4996576749281125,
+    "whole_s": 1.6438843820537696,
+    "cpu_s": 29.123199999999997
+  },
+  "same_in_all_launches": [
+    "content_sha256",
+    "batch_digests",
+    "digest_columns",
+    "digest_block_rows",
+    "output_columns",
+    "input_rows",
+    "output_rows",
+    "output_tokens",
+    "tokenizer_sha256",
+    "cpus_pinned",
+    "workers",
+    "packing_strategy",
+    "max_length",
+    "versions",
+    "env",
+    "sample_sha256",
+    "metadata",
+    "types"
+  ],
+  "content_sha256": "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed"
+}

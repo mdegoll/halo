@@ -1,0 +1,30 @@
+{
+  "short": {
+    "input_rows": 4096,
+    "rows": 13,
+    "tokens": 46528,
+    "content_sha256": "c859a7c8cefc27204d5d35475b2d2622c92f4ce12aa3a0796dabc5e1e58b994c",
+    "ordered_text_sha256": "9a6448add5a3ba8364b5993e1033bb3f5f0cd1151c527ac8b88ee9545f4437de"
+  },
+  "mixed": {
+    "input_rows": 4096,
+    "rows": 85,
+    "tokens": 338203,
+    "content_sha256": "fc71a10bc853ac1d0dae3ccea63ed943556c65e305e1a6e4e0fc50d60854bf86",
+    "ordered_text_sha256": "30a1c46f58762bc03d21d3ece7e9143484c80770b09c5a88a6040b395c34858a"
+  },
+  "long-skew": {
+    "input_rows": 2048,
+    "rows": 108,
+    "tokens": 434821,
+    "content_sha256": "e94f8f79c83615357372b8257d6a77bb2371f2ef0a8a5e251bd13d285bb3413b",
+    "ordered_text_sha256": "186097a5855e5eaf1551eec95b954fca8fe6b69b4c62983dfde775f91f8c4619"
+  },
+  "wikitext-2-raw-test": {
+    "input_rows": 4358,
+    "rows": 77,
+    "tokens": 314415,
+    "content_sha256": "2d86b572c1fa57bea72fb8003237a1e7c1b6ca006ba4cea29502d35ac34e87a1",
+    "ordered_text_sha256": "63c46622b7f845402c984bf64ec7e61378603f435d60d040a15cf85b4f6fa14d"
+  }
+}

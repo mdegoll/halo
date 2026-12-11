@@ -1,0 +1,177 @@
+{
+  "overview": {
+    "prep_speedup": 5.094811612106239,
+    "launch_speedup": 1.819738230294874,
+    "prep_wins": 4,
+    "launch_wins": 4,
+    "pairs_at_least_5x": 3,
+    "within_noise": false,
+    "checks": {
+      "inputs": true,
+      "batch_digests": true,
+      "cold_launches": true,
+      "whole_launch": true
+    }
+  },
+  "comparison": "mask as base, streaming as head",
+  "point": {
+    "point": "whole sample",
+    "key": "sample",
+    "fit_problems": [],
+    "base_fits": true,
+    "head_fits": true,
+    "base_rate": 6061.830160556043,
+    "base_repeats": [
+      5592.841163310963,
+      6034.638826866211,
+      6089.021494245875,
+      6223.162611239032
+    ],
+    "base_launch_seconds": 27.7680535,
+    "base_cpu_share": 0.6805881274288827,
+    "base_cgroup_cpu_share": null,
+    "base_launches": [
+      {
+        "input_rows_per_second": 5592.841163310963,
+        "total_s": 17.88,
+        "cpu_seconds": 193.237,
+        "launch_seconds": 29.805623,
+        "cgroup_cpu_seconds": null,
+        "dir": "02-M"
+      },
+      {
+        "input_rows_per_second": 6034.638826866211,
+        "total_s": 16.571,
+        "cpu_seconds": 171.022,
+        "launch_seconds": 27.826164,
+        "cgroup_cpu_seconds": null,
+        "dir": "05-M"
+      },
+      {
+        "input_rows_per_second": 6089.021494245875,
+        "total_s": 16.423,
+        "cpu_seconds": 180.183,
+        "launch_seconds": 27.402893,
+        "cgroup_cpu_seconds": null,
+        "dir": "07-M"
+      },
+      {
+        "input_rows_per_second": 6223.162611239032,
+        "total_s": 16.069,
+        "cpu_seconds": 181.102,
+        "launch_seconds": 27.709943,
+        "cgroup_cpu_seconds": null,
+        "dir": "08-M"
+      }
+    ],
+    "head_rate": 30885.102363893086,
+    "head_repeats": [
+      30553.009471432935,
+      31123.56053532524,
+      32071.84092366902,
+      30646.644192460928
+    ],
+    "head_launch_seconds": 15.259367000000001,
+    "head_cpu_share": 0.10253826984950119,
+    "head_cgroup_cpu_share": null,
+    "head_launches": [
+      {
+        "input_rows_per_second": 30553.009471432935,
+        "total_s": 3.273,
+        "cpu_seconds": 5.503,
+        "launch_seconds": 15.435742,
+        "cgroup_cpu_seconds": null,
+        "dir": "03-S"
+      },
+      {
+        "input_rows_per_second": 31123.56053532524,
+        "total_s": 3.213,
+        "cpu_seconds": 5.209,
+        "launch_seconds": 15.082992,
+        "cgroup_cpu_seconds": null,
+        "dir": "04-S"
+      },
+      {
+        "input_rows_per_second": 32071.84092366902,
+        "total_s": 3.118,
+        "cpu_seconds": 5.153,
+        "launch_seconds": 14.625601,
+        "cgroup_cpu_seconds": null,
+        "dir": "06-S"
+      },
+      {
+        "input_rows_per_second": 30646.644192460928,
+        "total_s": 3.263,
+        "cpu_seconds": 5.314,
+        "launch_seconds": 15.447026,
+        "cgroup_cpu_seconds": null,
+        "dir": "09-S"
+      }
+    ],
+    "noise_margin": 0.036946684337968924,
+    "within_noise": false,
+    "speedup": 5.095012817228129,
+    "checks": {
+      "inputs": {
+        "pass": true,
+        "base": {
+          "tokenizer_sha256": "75ee1c960924a2b63bd7999344c715ebb58fbb596ccea66e7bb7a21844e5bd00",
+          "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+          "workers": 16,
+          "cpus_pinned": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "digest_columns": [
+            "input_ids",
+            "seq_lengths"
+          ]
+        },
+        "repeats": {}
+      },
+      "batch_digests": {
+        "pass": true,
+        "problems": []
+      },
+      "cold_launches": {
+        "limit": 4.0,
+        "base": {
+          "warm_up_s": 18.437,
+          "measured_median_s": 16.497,
+          "ratio": 1.118,
+          "warm_up_launch_s": 30.284224
+        },
+        "head": {
+          "warm_up_s": 3.658,
+          "measured_median_s": 3.238,
+          "ratio": 1.13,
+          "warm_up_launch_s": 16.695972
+        },
+        "problems": [],
+        "pass": true
+      },
+      "whole_launch": {
+        "clock_saved_s": 13.26,
+        "launch_saved_s": 12.51,
+        "needed_s": -0.06,
+        "margin_s": 12.56,
+        "problems": [],
+        "pass": true
+      }
+    }
+  }
+}
