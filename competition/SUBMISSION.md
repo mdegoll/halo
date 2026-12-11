@@ -2,29 +2,35 @@
 
 Team lead: @mdegoll
 
-Private `opt-inkling` data-processing pilot on `thinkingmachines/Inkling-2-Small`. The mask on `feat/opt-inkling` remains the candidate.
+Private `opt-inkling` data-processing comparison on `feat/opt-inkling-stream`. The mask on `feat/opt-inkling` remains the candidate. No public branch has been selected.
 
-## Full FineWeb-Edu preparation
+## Result
 
-The mask writes every tokenized document to an intermediate dataset. Streaming sends Parquet text buffers through Gigatoken and feeds the resulting IDs to Halo's packer in source order. It writes each packed batch once. The second version shares the native thread pool across two windows.
+Halo prepared 100,000 FineWeb-Edu documents for `thinkingmachines/Inkling-2-Small` at 22,571.1 rows/s, up from 4,014.1 on the original baseline. Median preparation time fell from 24.946 to 4.4305 seconds. The reference kit alternated the order across four pairs after one warm-up per side. The clock includes writing and reopening the dataset.
 
-| Host and version | Mask (s) | Stream (s) | Prep ratio | Whole launch ratio |
-| --- | ---: | ---: | ---: | ---: |
-| CPU, first stream | 18.1725 | 5.0685 | 3.58 | 1.72 |
-| CPU, native pool | 16.497 | 3.238 | 5.09 | 1.81 |
-| RTX PRO 6000 host, native pool | 16.4305 | 3.6515 | 4.49 | 1.64 |
+On the same host, the mask reached 1.29× its own baseline. Streaming reached 5.62×. Both comparisons and two clean reproductions matched all 95,781,865 token IDs and the document boundaries of all 23,469 packed rows. [Every measurement](artifacts/inkling-reference/README.md)
 
-Each row compares medians from four pairs, twice in each order. The native pool reached 5× in three CPU-only pairs. All four RTX pairs fell short of 5×. Both used 16 pinned CPUs. Prep includes writing and reopening the dataset. Whole launches also include startup and hashing. Ratios truncate to two decimals.
+## Method and limits
 
-Both methods turned 100,000 inputs into the same 23,469 packed rows. All 95,781,865 token IDs and their document boundaries matched in order. Short text, multilingual text and code, long outliers and WikiText also matched. This path accepts one local Parquet train split with packed raw text.
+The mask change skips temporary attention masks filled with ones for unpadded text. Streaming also removes the intermediate dataset of tokenized documents. At startup it checks Gigatoken against the model tokenizer on a set of probes. It then sends Parquet text buffers to Gigatoken and feeds the token IDs to Halo's packer in source order. Counting retained documents keeps empty rows from shifting later packing batches.
 
-## Platforms used
+This path handles one local Parquet train split with packed raw text. The [organizer FAQ](https://whitecircle.notion.site/Discord-FAQ-42bc3dbe979081feb05fee9b655d328c#42bc3dbe9790818a997de49d5503c669) asks for a blank `run.hardware` on CPU rows. Preparation used 16 host CPUs. We measured no training steps.
 
-Modal ran the comparisons for $0.75649971 before credits, including the initial packaging failure. Hugging Face supplied the pinned model and data. [Commands and every pair](artifacts/inkling-stream/README.md) · [Versions](submission.yaml)
+## Reproduce
+
+Run from separate clean checkouts of `db5cca3f2f52` and `ba5b21ec6eea` in `public.ecr.aws/whitecircle/halo:blackwell-1.3.0`, each with fresh scratch and Hub caches.
+
+```bash
+HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
+```
 
 ## Prior work
 
-James Begin described streaming Parquet through Gigatoken and writing packed Arrow once. This implementation uses Halo's own packers for all three strategies. The mask started from tinygrad's handling of uniform tensors. The fixed comparison follows Karpathy's autoresearch protocol. [Public study](https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md)
+[James Begin](https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md) described the Parquet stream, parallel Gigatoken encoding and ordered Arrow writes. Our version keeps Halo's packers and publication checks. The mask drew on tinygrad. Karpathy's autoresearch informed the fixed comparisons. [Sources and revisions](submission.yaml)
+
+## Platforms used
+
+Modal supplied one RTX PRO 6000 host for the two comparisons and both reproductions at $1.24469091 before credits. Hugging Face served the pinned tokenizer and data.
 
 ## Acknowledgment
 
