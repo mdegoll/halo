@@ -1,0 +1,124 @@
+{
+  "model": "gemma",
+  "row": "gemma4-26b-a4b-data-processing-cpu16",
+  "stage": "rtx",
+  "valid": true,
+  "eligible": true,
+  "by_revision": {
+    "head": 11,
+    "base": 6,
+    "mask": 5
+  },
+  "launches": 22,
+  "content": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1",
+  "batch_hash": "909344254774501d91573536a06a43a582ce095db1e918a077a9af6fe4166b25",
+  "signature": "b1fec49e6812d4dc68607069d2588471456ceefa1e8d2852e3e16fcc7ab97dfb",
+  "rows": 22159,
+  "tokens": 90458604,
+  "blocks": 87,
+  "reports": {
+    "official": {
+      "base": {
+        "rate": 3392.994809183587,
+        "prep": [
+          29.231,
+          29.718,
+          29.739,
+          29.231
+        ],
+        "whole": [
+          45.4,
+          46.1,
+          45.9,
+          45.3
+        ],
+        "median_prep": 29.4745,
+        "median_whole": 45.65
+      },
+      "head": {
+        "rate": 18246.905384110592,
+        "prep": [
+          5.455,
+          5.506,
+          5.335,
+          5.673
+        ],
+        "whole": [
+          22.3,
+          22.3,
+          21.9,
+          22.4
+        ],
+        "median_prep": 5.4805,
+        "median_whole": 22.3
+      },
+      "gain": 5.377817064359468,
+      "outside_noise": true,
+      "repeatable_gain": true,
+      "order_medians": [
+        5.466445321996363,
+        5.275018794297701
+      ],
+      "pairs_won": 4,
+      "seconds": 358.36625318398
+    },
+    "mask": {
+      "base": {
+        "rate": 4173.884809441135,
+        "prep": [
+          23.886,
+          23.948,
+          23.969,
+          24.299
+        ],
+        "whole": [
+          39.8,
+          39.9,
+          40.0,
+          40.2
+        ],
+        "median_prep": 23.9585,
+        "median_whole": 39.95
+      },
+      "head": {
+        "rate": 18756.62717742577,
+        "prep": [
+          5.315,
+          5.289,
+          5.395,
+          5.348
+        ],
+        "whole": [
+          21.7,
+          21.6,
+          21.7,
+          21.8
+        ],
+        "median_prep": 5.3315,
+        "median_whole": 21.7
+      },
+      "gain": 4.493805659178505,
+      "outside_noise": true,
+      "repeatable_gain": true,
+      "order_medians": [
+        4.468445400387279,
+        4.535727879217008
+      ],
+      "pairs_won": 4,
+      "seconds": 324.20246731699444
+    }
+  },
+  "reproductions": {
+    "repro-base": {
+      "seconds": 82.40556563198334,
+      "batch_hash": "909344254774501d91573536a06a43a582ce095db1e918a077a9af6fe4166b25",
+      "rate": 3418.6865406310894
+    },
+    "repro-stream": {
+      "seconds": 50.02198653598316,
+      "batch_hash": "909344254774501d91573536a06a43a582ce095db1e918a077a9af6fe4166b25",
+      "rate": 18800.526414739612
+    }
+  },
+  "archive_sha256": "72bcf5b400386186c32ed4159fc4ee454e4ca08a7250648e2519f88e3b54cf37"
+}
