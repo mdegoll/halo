@@ -1,0 +1,78 @@
+{
+  "model": "gpt-oss",
+  "row": "gpt-oss-20b-data-processing-cpu16",
+  "stage": "rtx",
+  "valid": true,
+  "eligible": true,
+  "by_revision": {
+    "head": 6,
+    "base": 6
+  },
+  "launches": 12,
+  "content": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+  "batch_hash": "aeed7cb143e29f471ef3492b9010e191226e37217f7b7a1b68e18ee13740e306",
+  "signature": "9d8c96bb2dea33b5c6f0d7ebe1dc936059844e39d45e153aacb645c99693ff14",
+  "rows": 21652,
+  "tokens": 88351955,
+  "blocks": 85,
+  "reports": {
+    "official": {
+      "base": {
+        "rate": 4094.6699015263075,
+        "prep": [
+          24.435,
+          24.024,
+          24.409,
+          24.439
+        ],
+        "whole": [
+          39.4,
+          38.9,
+          39.1,
+          39.2
+        ],
+        "median_prep": 24.421999999999997,
+        "median_whole": 39.150000000000006
+      },
+      "head": {
+        "rate": 23353.618949220225,
+        "prep": [
+          4.276,
+          4.288,
+          4.267,
+          4.305
+        ],
+        "whole": [
+          19.4,
+          19.5,
+          19.5,
+          19.5
+        ],
+        "median_prep": 4.282,
+        "median_whole": 19.5
+      },
+      "gain": 5.703419203710426,
+      "outside_noise": true,
+      "repeatable_gain": true,
+      "order_medians": [
+        5.717432613682178,
+        5.639749640300241
+      ],
+      "pairs_won": 4,
+      "seconds": 311.24796866596444
+    }
+  },
+  "reproductions": {
+    "repro-base": {
+      "seconds": 80.76052604999859,
+      "batch_hash": "aeed7cb143e29f471ef3492b9010e191226e37217f7b7a1b68e18ee13740e306",
+      "rate": 4299.965600275198
+    },
+    "repro-stream": {
+      "seconds": 55.29676927597029,
+      "batch_hash": "aeed7cb143e29f471ef3492b9010e191226e37217f7b7a1b68e18ee13740e306",
+      "rate": 23540.489642184555
+    }
+  },
+  "archive_sha256": "e0bca8b600170baaee0e13cc08d0bfc103bb1fd60484f38740571595dd8af84d"
+}

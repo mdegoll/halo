@@ -24,3 +24,24 @@ python competition/artifacts/gpt-oss-stream/cpu_replay.py --row gpt-oss-20b-data
 ```
 
 The [raw launches](launches.tar.gz) include both warm-ups, each rendered config, the kit’s recordings and logs, the training schema, and the measured duration of every process. [Independent verification](verification.json) · [All paired timings](pairs.json)
+
+## RTX PRO 6000 host comparison
+
+On 16 pinned CPUs of one RTX PRO 6000 host, the stock kit measured 5.70× the preparation throughput of original Halo. Median preparation time went from 24.422 to 4.282 s. Whole launches took 39.15 and 19.50 s. The comparison ran four timed pairs in alternating order after one warm-up per side. Clean checkouts of original Halo and the experiment also produced matching results from the one-command reproduction.
+
+| Pair | Order | Comparator prep (s) | Change prep (s) | Comparator launch (s) | Change launch (s) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Halo first | 24.435 | 4.276 | 39.4 | 19.4 |
+| 2 | stream first | 24.024 | 4.288 | 38.9 | 19.5 |
+| 3 | Halo first | 24.409 | 4.267 | 39.1 | 19.5 |
+| 4 | stream first | 24.439 | 4.305 | 39.2 | 19.5 |
+
+Hugging Face billed 9 minutes and $0.412497 before credits. [Job and hardware](rtx-job.json) · [Reference result](rtx-result.json) · [All raw launches](rtx-launches.tar.gz) · [Ordered output audit](rtx-verification.json)
+
+Run the comparison from `df09bd0d2cd46518a1a7ce29313594eced5d871a` in the public Blackwell 1.3.0 image with fresh scratch and Hub cache. Export the environment shown below.
+
+```bash
+export HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 4 --root "$scratch"
+```
