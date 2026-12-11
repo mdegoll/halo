@@ -225,6 +225,23 @@ def _packed_text_batch(batch: dict, *, text_field: str, tokenizer: PreTrainedTok
     return {"input_ids": documents}
 
 
+def report_tokenization_rejections(
+    original_len: int, filtered_len: int, config: PreprocessingConfig, split_name: str
+) -> None:
+    _report_bake_rejections(
+        original_len,
+        filtered_len,
+        config,
+        split_name,
+        stage="tokenization",
+        cause=(
+            "a wrong field name (check conversation_field / text_field) or an "
+            "assistant_message_template that does not match the rendered assistant turn"
+        ),
+        context=f"tokenization of '{split_name}' (rows over max_length={config.max_length})",
+    )
+
+
 def tokenize_dataset(
     dataset: Dataset,
     tokenizer: PreTrainedTokenizer,
@@ -265,18 +282,7 @@ def tokenize_dataset(
     )
     if not packed_text:
         tokenized = _drop_rejected_rows(tokenized, config, split_name)
-    _report_bake_rejections(
-        len(dataset),
-        len(tokenized),
-        config,
-        split_name,
-        stage="tokenization",
-        cause=(
-            "a wrong field name (check conversation_field / text_field) or an "
-            "assistant_message_template that does not match the rendered assistant turn"
-        ),
-        context=f"tokenization of '{split_name}' (rows over max_length={config.max_length})",
-    )
+    report_tokenization_rejections(len(dataset), len(tokenized), config, split_name)
     tokenized = _bake_labels(tokenized, tokenizer, config, split_name, eos_token_ids)
     _reject_fully_masked_labels(tokenized, split_name)
     return tokenized
