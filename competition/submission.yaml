@@ -156,9 +156,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/gpt-oss-stream/"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private experiment. The original mask remains the candidate. No streaming results are claimed on this branch yet."
+notes: "Local four-CPU pilot. The mask is the submission candidate on feat/opt-gpt-oss."
 limitations: "Single local Parquet text split. A CPU data preparation row measures no training steps."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -169,3 +169,6 @@ extra:
   model_revision: "6cee5e81ee83917806bbde320786a8fb61efebee"
   mask_commit: "e4e8027a9fbdc5c49fe08207906d60f6c3f60c3b"
   stream_source: "ba5b21ec6eea515b2a80df71cb1bf4465e2e7c63"
+  local_prep_ratio: "12.42"
+  local_output_sha256: "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f"
+  local_launches: "10"

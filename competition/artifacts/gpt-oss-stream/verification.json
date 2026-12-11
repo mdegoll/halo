@@ -1,0 +1,33 @@
+{
+  "revisions": {
+    "mask": "e4e8027a9fbdc5c49fe08207906d60f6c3f60c3b",
+    "stream": "df09bd0d2cd46518a1a7ce29313594eced5d871a"
+  },
+  "launches": 10,
+  "shape": [
+    21652,
+    88351955
+  ],
+  "medians": {
+    "mask": {
+      "prep": 59.383,
+      "seconds": 77.62688257749983,
+      "rate": 1683.9929915979355
+    },
+    "stream": {
+      "prep": 4.779,
+      "seconds": 22.363449301999935,
+      "rate": 20925.05925811273
+    }
+  },
+  "gain": 12.42585887382881,
+  "within_noise": false,
+  "wins": 4,
+  "order_medians": [
+    12.179955229884438,
+    12.613276201809558
+  ],
+  "output_sha256": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+  "ordered_blocks": 85,
+  "signature_sha256": "82186f66ea1b6a9c9db66ba07f87edf35de0c94d566918b00774ea908421113a"
+}
