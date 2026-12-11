@@ -100,6 +100,27 @@ def _equivalence_probes(tokenizer: PreTrainedTokenizer) -> list[str]:
     return probes
 
 
+def build_document_encoder(tokenizer: PreTrainedTokenizer):
+    """Verify the native unpadded batch call against each raw-text probe before streaming."""
+    if gigatoken is None:
+        raise ImportError(
+            "HALO_STREAM_PACKED_TEXT needs the gigatoken extra. Install halo[gigatoken] or unset the flag."
+        )
+    encoder = gigatoken.Tokenizer(tokenizer)
+    probes = _equivalence_probes(tokenizer)
+    probes.extend(f"a{token}b" for token in tokenizer.get_added_vocab())
+    encoded = encoder.encode_batch(probes, parallel=False).to_list()
+    for text, ids in zip(probes, encoded, strict=True):
+        expected = tokenizer(text, add_special_tokens=False, truncation=False, return_attention_mask=False)[
+            "input_ids"
+        ]
+        if ids != expected:
+            raise ValueError(
+                f"Native encoding disagrees with the tokenizer on {text[:60]!r}. Unset HALO_STREAM_PACKED_TEXT."
+            )
+    return encoder
+
+
 def _verify_backend_equivalence(tokenizer: PreTrainedTokenizer, proxy: GigatokenTokenizerProxy) -> None:
     """Raise if the proxy and the HF tokenizer disagree on any probe's token IDs, untruncated or truncated."""
     for text in _equivalence_probes(tokenizer):
