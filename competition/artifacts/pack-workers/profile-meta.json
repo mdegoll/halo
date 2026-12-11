@@ -1,0 +1,932 @@
+{
+  "model": "meta",
+  "diagnostic": true,
+  "wall_s": 6.229806877999863,
+  "output": {
+    "content_sha256": "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8",
+    "batch_digests": {
+      "0": [
+        "89929e4a93d3f57c",
+        "b5c6b6e743a61b2f",
+        "0da6339236776761",
+        "753f96495b980200",
+        "1b276a475152096c",
+        "71421ba9c279e5a5",
+        "6533891a39514d46",
+        "3d1315ae73e52c59",
+        "bc92e82392d75ec8",
+        "5f3ee3f27849d3a9",
+        "a27e1eb1b2958a7a",
+        "b512a19f3586b5a6",
+        "dd1e8e4c38f0313c",
+        "0b844c60cbd1f061",
+        "a7f44043b5543653",
+        "a2c590725c2100f3",
+        "da292dc381240ec5",
+        "37db60261c111651",
+        "4f58cf7f52861ccc",
+        "79314d30ca716878",
+        "0d2d615484512f76",
+        "9c1eb4edfd9892ae",
+        "0b28d8876384c1ca",
+        "0b92a3f133325d20",
+        "923aea7edd39d521",
+        "adcce6040a9a49f8",
+        "81e94b06d0283438",
+        "b7d88e6e2c2084d7",
+        "942326d13930df41",
+        "8f7cbd001190262f",
+        "9b3209d171b7021c",
+        "dae8e3865f061e7f",
+        "e2b423820193d684",
+        "b39b135ed5d7741f",
+        "125d2172589219b7",
+        "64e46f55bb52bd30",
+        "19fa4675e5f38748",
+        "4a3c02d5d76139c6",
+        "2ed08812b703c6f6",
+        "7cf8cbc85caae969",
+        "e583d68d9c5dcfa3",
+        "dcac79ec47d8abea",
+        "a960ceb01559b008",
+        "0c76dd1741514d7c",
+        "5792fb66fadcc50f",
+        "6bffdce2253a764c",
+        "e31ba66765faa909",
+        "704a37d3d780b08e",
+        "c823a2504f5397c8",
+        "fa54dd8e88a01356",
+        "d31b94f47f7dc04f",
+        "0c6a496803383315",
+        "eca6d3045afda0b3",
+        "e3cf507b41c10858",
+        "d94f322a0ce29a25",
+        "b9b495e1ce32d620",
+        "707f55b62a758452",
+        "7d0cffcb4992161f",
+        "40c4bdf628585bea",
+        "d0f55cc22ba705b8",
+        "384232a5a8f8b462",
+        "eb0b0868bef7343a",
+        "3a1319c4eb53783b",
+        "f20156cd7b74b640",
+        "3dd329ff34ba0667",
+        "fedbfb20faab12ce",
+        "b675f67bf03177ce",
+        "f97257ae6293e150",
+        "9befa457f40342d5",
+        "d1ace36fa8814926",
+        "ed11c072058fc1b6",
+        "c82d7de6a7157fc7",
+        "d721c447af8a42d5",
+        "a6e6695e609e7c15",
+        "db908796e51c7b90",
+        "f351df3cfa784111",
+        "dc5a31f1b85fa72a",
+        "2b99fc3e46ad585e",
+        "e6d57d56adcf1d1b",
+        "5a7fb45972f910b0",
+        "11a37ee24fa9c043",
+        "b59017ddeff1077e",
+        "51df962adbfd8c1b",
+        "870b289dff1d043d",
+        "71d688f1138c4668"
+      ]
+    },
+    "digest_columns": [
+      "input_ids",
+      "seq_lengths"
+    ],
+    "digest_block_rows": 256,
+    "rows": 21713,
+    "tokens": 88599483
+  },
+  "calls": [
+    {
+      "file": "packed_parquet.py",
+      "function": "_pack_windows",
+      "calls": 101,
+      "self_s": 0.006130029,
+      "inclusive_s": 7.25387171
+    },
+    {
+      "file": "prepare_dataset_tool.py",
+      "function": "run_dataset_preparation",
+      "calls": 1,
+      "self_s": 0.0006768330000000001,
+      "inclusive_s": 6.221371211
+    },
+    {
+      "file": "prepare_dataset_tool.py",
+      "function": "_stream_text",
+      "calls": 1,
+      "self_s": 0.043198665000000004,
+      "inclusive_s": 6.194532794000001
+    },
+    {
+      "file": "packed_parquet.py",
+      "function": "bake_packed_parquet",
+      "calls": 1,
+      "self_s": 0.0007334580000000001,
+      "inclusive_s": 4.912821836
+    },
+    {
+      "file": "packed_parquet.py",
+      "function": "_encoded_windows",
+      "calls": 101,
+      "self_s": 0.8348335100000001,
+      "inclusive_s": 4.857802382
+    },
+    {
+      "file": "packed_parquet.py",
+      "function": "_save_train",
+      "calls": 1,
+      "self_s": 0.00045791900000000005,
+      "inclusive_s": 3.9494315020000004
+    },
+    {
+      "file": "_base.py",
+      "function": "__exit__",
+      "calls": 2,
+      "self_s": 0.34580925100000004,
+      "inclusive_s": 3.93711496
+    },
+    {
+      "file": "thread.py",
+      "function": "shutdown",
+      "calls": 2,
+      "self_s": 3.6956e-05,
+      "inclusive_s": 3.589685626
+    },
+    {
+      "file": "threading.py",
+      "function": "join",
+      "calls": 3,
+      "self_s": 3.3416e-05,
+      "inclusive_s": 3.589586462
+    },
+    {
+      "file": "threading.py",
+      "function": "_wait_for_tstate_lock",
+      "calls": 3,
+      "self_s": 2.9333000000000002e-05,
+      "inclusive_s": 3.589366419
+    },
+    {
+      "file": "~",
+      "function": "<method 'acquire' of '_thread.lock' objects>",
+      "calls": 152,
+      "self_s": 0.0020520860000000003,
+      "inclusive_s": 3.58743646
+    },
+    {
+      "file": "threading.py",
+      "function": "_bootstrap",
+      "calls": 3,
+      "self_s": 1.1873000000000001e-05,
+      "inclusive_s": 3.5854755020000004
+    },
+    {
+      "file": "threading.py",
+      "function": "_bootstrap_inner",
+      "calls": 3,
+      "self_s": 0.000368459,
+      "inclusive_s": 3.5854668770000004
+    },
+    {
+      "file": "thread.py",
+      "function": "run",
+      "calls": 101,
+      "self_s": 0.045738673,
+      "inclusive_s": 3.022881833
+    },
+    {
+      "file": "coordinated_map.py",
+      "function": "pack_document_batch",
+      "calls": 100,
+      "self_s": 0.023540172,
+      "inclusive_s": 2.617561582
+    },
+    {
+      "file": "threading.py",
+      "function": "run",
+      "calls": 3,
+      "self_s": 0.088279625,
+      "inclusive_s": 2.547694668
+    },
+    {
+      "file": "data_utils.py",
+      "function": "_pack_bfd",
+      "calls": 100,
+      "self_s": 0.052154370000000005,
+      "inclusive_s": 2.518825076
+    },
+    {
+      "file": "_tokenizer.py",
+      "function": "encode_batch",
+      "calls": 101,
+      "self_s": 0.14799847800000002,
+      "inclusive_s": 1.7412011260000002
+    },
+    {
+      "file": "packed_parquet.py",
+      "function": "_encode",
+      "calls": 100,
+      "self_s": 0.090295762,
+      "inclusive_s": 1.610657452
+    },
+    {
+      "file": "prepare_dataset_tool.py",
+      "function": "load_tokenizer",
+      "calls": 1,
+      "self_s": 7.5665e-05,
+      "inclusive_s": 1.209475667
+    },
+    {
+      "file": "tokenization_auto.py",
+      "function": "from_pretrained",
+      "calls": 1,
+      "self_s": 0.000119043,
+      "inclusive_s": 1.171112168
+    },
+    {
+      "file": "tokenization_utils_base.py",
+      "function": "from_pretrained",
+      "calls": 1,
+      "self_s": 0.022654126,
+      "inclusive_s": 1.1493267090000001
+    },
+    {
+      "file": "tokenization_utils_base.py",
+      "function": "_from_pretrained",
+      "calls": 1,
+      "self_s": 0.004235535,
+      "inclusive_s": 1.125643334
+    },
+    {
+      "file": "tokenizer_backend.py",
+      "function": "build_document_encoder",
+      "calls": 1,
+      "self_s": 0.0028182990000000002,
+      "inclusive_s": 0.910731417
+    },
+    {
+      "file": "tokenization_utils_tokenizers.py",
+      "function": "__init__",
+      "calls": 1,
+      "self_s": 0.02140099,
+      "inclusive_s": 0.8098449590000001
+    },
+    {
+      "file": "_tokenizer.py",
+      "function": "__init__",
+      "calls": 1,
+      "self_s": 5.1168e-05,
+      "inclusive_s": 0.733048542
+    },
+    {
+      "file": "~",
+      "function": "<built-in method from_file>",
+      "calls": 1,
+      "self_s": 0.642590167,
+      "inclusive_s": 0.642590167
+    },
+    {
+      "file": "~",
+      "function": "<built-in method gigatoken.gigatoken_rs.load_hf_json>",
+      "calls": 1,
+      "self_s": 0.567562,
+      "inclusive_s": 0.567562
+    },
+    {
+      "file": "compute.py",
+      "function": "wrapper",
+      "calls": 600,
+      "self_s": 0.476304714,
+      "inclusive_s": 0.5374286380000001
+    },
+    {
+      "file": "~",
+      "function": "<method 'encode_batch' of 'builtins.BPETokenizer' objects>",
+      "calls": 101,
+      "self_s": 0.23534283400000003,
+      "inclusive_s": 0.485641129
+    },
+    {
+      "file": "data_utils.py",
+      "function": "add",
+      "calls": 90024,
+      "self_s": 0.391703142,
+      "inclusive_s": 0.39218368600000003
+    },
+    {
+      "file": "compute.py",
+      "function": "take",
+      "calls": 200,
+      "self_s": 0.327780999,
+      "inclusive_s": 0.327973
+    },
+    {
+      "file": "data_utils.py",
+      "function": "remove",
+      "calls": 77434,
+      "self_s": 0.310224628,
+      "inclusive_s": 0.310697793
+    },
+    {
+      "file": "__init__.py",
+      "function": "load",
+      "calls": 9,
+      "self_s": 0.00032745500000000004,
+      "inclusive_s": 0.310439206
+    },
+    {
+      "file": "~",
+      "function": "<built-in method builtins.next>",
+      "calls": 5018,
+      "self_s": 0.002130261,
+      "inclusive_s": 0.257385072
+    },
+    {
+      "file": "_function_base_impl.py",
+      "function": "insert",
+      "calls": 100,
+      "self_s": 0.08716543900000001,
+      "inclusive_s": 0.23576807700000002
+    },
+    {
+      "file": "__init__.py",
+      "function": "loads",
+      "calls": 11,
+      "self_s": 3.2832e-05,
+      "inclusive_s": 0.220930168
+    },
+    {
+      "file": "decoder.py",
+      "function": "decode",
+      "calls": 11,
+      "self_s": 5.3545e-05,
+      "inclusive_s": 0.22088183600000003
+    },
+    {
+      "file": "decoder.py",
+      "function": "raw_decode",
+      "calls": 11,
+      "self_s": 0.21995245700000002,
+      "inclusive_s": 0.21995245700000002
+    },
+    {
+      "file": "_dispatch.py",
+      "function": "dispatch",
+      "calls": 1203,
+      "self_s": 0.008469218,
+      "inclusive_s": 0.200137264
+    },
+    {
+      "file": "hf.py",
+      "function": "to_tokenizer_json",
+      "calls": 1,
+      "self_s": 1.6168000000000002e-05,
+      "inclusive_s": 0.16531675
+    },
+    {
+      "file": "~",
+      "function": "<method 'to_str' of 'tokenizers.Tokenizer' objects>",
+      "calls": 1,
+      "self_s": 0.16527875,
+      "inclusive_s": 0.16527875
+    },
+    {
+      "file": "data_utils.py",
+      "function": "search",
+      "calls": 100000,
+      "self_s": 0.13549944900000002,
+      "inclusive_s": 0.13560186300000002
+    },
+    {
+      "file": "~",
+      "function": "<method 'get_vocab_size' of 'tokenizers.Tokenizer' objects>",
+      "calls": 3,
+      "self_s": 0.120435209,
+      "inclusive_s": 0.120435209
+    },
+    {
+      "file": "copy.py",
+      "function": "deepcopy",
+      "calls": 39008,
+      "self_s": 0.028327133,
+      "inclusive_s": 0.10213596000000001
+    },
+    {
+      "file": "copy.py",
+      "function": "_deepcopy_dict",
+      "calls": 2200,
+      "self_s": 0.007073103000000001,
+      "inclusive_s": 0.101554209
+    },
+    {
+      "file": "tokenization_utils_base.py",
+      "function": "__init__",
+      "calls": 1,
+      "self_s": 0.0007048310000000001,
+      "inclusive_s": 0.097420166
+    },
+    {
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "calls": 38508,
+      "self_s": 0.005149995,
+      "inclusive_s": 0.089994237
+    },
+    {
+      "file": "~",
+      "function": "<method 'read' of '_io.TextIOWrapper' objects>",
+      "calls": 13,
+      "self_s": 0.059740377000000004,
+      "inclusive_s": 0.089578666
+    },
+    {
+      "file": "tokenization_utils_tokenizers.py",
+      "function": "__len__",
+      "calls": 2,
+      "self_s": 2.6208e-05,
+      "inclusive_s": 0.084237292
+    },
+    {
+      "file": "copy.py",
+      "function": "_reconstruct",
+      "calls": 2075,
+      "self_s": 0.0037332930000000004,
+      "inclusive_s": 0.079072877
+    },
+    {
+      "file": "tokenization_utils_base.py",
+      "function": "__call__",
+      "calls": 2053,
+      "self_s": 0.008568997,
+      "inclusive_s": 0.07447123500000001
+    },
+    {
+      "file": "tokenizer_backend.py",
+      "function": "_equivalence_probes",
+      "calls": 1,
+      "self_s": 0.00022005900000000002,
+      "inclusive_s": 0.073182459
+    },
+    {
+      "file": "tokenization_utils_base.py",
+      "function": "apply_chat_template",
+      "calls": 1,
+      "self_s": 3.8498e-05,
+      "inclusive_s": 0.065027334
+    },
+    {
+      "file": "chat_template_utils.py",
+      "function": "render_jinja_template",
+      "calls": 1,
+      "self_s": 2.3374e-05,
+      "inclusive_s": 0.064693709
+    },
+    {
+      "file": "chat_template_utils.py",
+      "function": "_compile_jinja_template",
+      "calls": 1,
+      "self_s": 2.542e-06,
+      "inclusive_s": 0.063681125
+    },
+    {
+      "file": "chat_template_utils.py",
+      "function": "_cached_compile_jinja_template",
+      "calls": 1,
+      "self_s": 2.8375000000000002e-05,
+      "inclusive_s": 0.06367858300000001
+    },
+    {
+      "file": "environment.py",
+      "function": "from_string",
+      "calls": 1,
+      "self_s": 1.1584000000000001e-05,
+      "inclusive_s": 0.06341175
+    },
+    {
+      "file": "environment.py",
+      "function": "compile",
+      "calls": 1,
+      "self_s": 6.546e-05,
+      "inclusive_s": 0.063353792
+    },
+    {
+      "file": "tokenization_utils_tokenizers.py",
+      "function": "_encode_plus",
+      "calls": 2053,
+      "self_s": 0.010621700000000001,
+      "inclusive_s": 0.057168411
+    },
+    {
+      "file": "ak_unflatten.py",
+      "function": "unflatten",
+      "calls": 202,
+      "self_s": 0.00046024700000000005,
+      "inclusive_s": 0.056043913
+    },
+    {
+      "file": "ak_unflatten.py",
+      "function": "_impl",
+      "calls": 101,
+      "self_s": 0.003099535,
+      "inclusive_s": 0.055293498
+    },
+    {
+      "file": "preparation.py",
+      "function": "build_bake_metadata",
+      "calls": 1,
+      "self_s": 4.5335000000000006e-05,
+      "inclusive_s": 0.046528459
+    },
+    {
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "calls": 167777,
+      "self_s": 0.022858463000000002,
+      "inclusive_s": 0.045526250000000004
+    },
+    {
+      "file": "_do.py",
+      "function": "recursively_apply",
+      "calls": 400,
+      "self_s": 0.0011873040000000001,
+      "inclusive_s": 0.043119962000000005
+    },
+    {
+      "file": "listoffsetarray.py",
+      "function": "_recursively_apply",
+      "calls": 400,
+      "self_s": 0.006294514,
+      "inclusive_s": 0.041307251
+    },
+    {
+      "file": "~",
+      "function": "<built-in method builtins.id>",
+      "calls": 48685,
+      "self_s": 0.039928748,
+      "inclusive_s": 0.039928748
+    },
+    {
+      "file": "configuration_auto.py",
+      "function": "from_pretrained",
+      "calls": 2,
+      "self_s": 5.5124e-05,
+      "inclusive_s": 0.038919083
+    },
+    {
+      "file": "ak_from_arrow.py",
+      "function": "from_arrow",
+      "calls": 100,
+      "self_s": 0.00017246200000000002,
+      "inclusive_s": 0.038894794
+    },
+    {
+      "file": "ak_from_arrow.py",
+      "function": "_impl",
+      "calls": 100,
+      "self_s": 0.001606175,
+      "inclusive_s": 0.038722332000000005
+    },
+    {
+      "file": "configuration_utils.py",
+      "function": "from_dict",
+      "calls": 2,
+      "self_s": 4.0498000000000004e-05,
+      "inclusive_s": 0.036572751
+    },
+    {
+      "file": "environment.py",
+      "function": "_generate",
+      "calls": 1,
+      "self_s": 1.1332000000000001e-05,
+      "inclusive_s": 0.034878791
+    },
+    {
+      "file": "compiler.py",
+      "function": "generate",
+      "calls": 1,
+      "self_s": 7.001e-06,
+      "inclusive_s": 0.034867459
+    },
+    {
+      "file": "visitor.py",
+      "function": "visit",
+      "calls": 4483,
+      "self_s": 0.002811482,
+      "inclusive_s": 0.034850333000000004
+    },
+    {
+      "file": "compiler.py",
+      "function": "visit_Template",
+      "calls": 1,
+      "self_s": 5.5165000000000005e-05,
+      "inclusive_s": 0.03483625
+    },
+    {
+      "file": "<frozen codecs>",
+      "function": "decode",
+      "calls": 13,
+      "self_s": 4.8789e-05,
+      "inclusive_s": 0.029831664
+    },
+    {
+      "file": "~",
+      "function": "<built-in method _codecs.utf_8_decode>",
+      "calls": 13,
+      "self_s": 0.029782875,
+      "inclusive_s": 0.029782875
+    },
+    {
+      "file": "copy.py",
+      "function": "<genexpr>",
+      "calls": 4163,
+      "self_s": 0.000797183,
+      "inclusive_s": 0.029495627000000003
+    },
+    {
+      "file": "dataclasses.py",
+      "function": "init_with_validate",
+      "calls": 20,
+      "self_s": 7.8458e-05,
+      "inclusive_s": 0.028518416
+    },
+    {
+      "file": "configuration_utils.py",
+      "function": "__repr__",
+      "calls": 10,
+      "self_s": 2.4709e-05,
+      "inclusive_s": 0.027500793000000003
+    },
+    {
+      "file": "configuration_utils.py",
+      "function": "to_json_string",
+      "calls": 10,
+      "self_s": 6.5413e-05,
+      "inclusive_s": 0.027422626000000002
+    },
+    {
+      "file": "configuration_utils.py",
+      "function": "__init__",
+      "calls": 10,
+      "self_s": 0.00018541100000000002,
+      "inclusive_s": 0.026299000000000003
+    },
+    {
+      "file": "_layout.py",
+      "function": "wrap_layout",
+      "calls": 904,
+      "self_s": 0.0038306470000000004,
+      "inclusive_s": 0.025204887000000002
+    },
+    {
+      "file": "_layout.py",
+      "function": "wrap",
+      "calls": 702,
+      "self_s": 0.0006108180000000001,
+      "inclusive_s": 0.025045077000000002
+    },
+    {
+      "file": "~",
+      "function": "<method 'encode_batch' of 'tokenizers.Tokenizer' objects>",
+      "calls": 2053,
+      "self_s": 0.024855986,
+      "inclusive_s": 0.024855986
+    },
+    {
+      "file": "environment.py",
+      "function": "_parse",
+      "calls": 1,
+      "self_s": 6.373000000000001e-06,
+      "inclusive_s": 0.024282166
+    },
+    {
+      "file": "configuration_utils.py",
+      "function": "to_diff_dict",
+      "calls": 10,
+      "self_s": 0.000325339,
+      "inclusive_s": 0.023688504000000003
+    },
+    {
+      "file": "compiler.py",
+      "function": "blockvisit",
+      "calls": 58,
+      "self_s": 6.883200000000001e-05,
+      "inclusive_s": 0.023383584000000002
+    },
+    {
+      "file": "dataclasses.py",
+      "function": "__strict_setattr__",
+      "calls": 1072,
+      "self_s": 0.0008901450000000001,
+      "inclusive_s": 0.023277384
+    },
+    {
+      "file": "parser.py",
+      "function": "parse",
+      "calls": 1,
+      "self_s": 6.875e-06,
+      "inclusive_s": 0.022275834
+    },
+    {
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "calls": 141051,
+      "self_s": 0.022231132,
+      "inclusive_s": 0.022231132
+    },
+    {
+      "file": "arrow_dataset.py",
+      "function": "__init__",
+      "calls": 3,
+      "self_s": 0.0007806680000000001,
+      "inclusive_s": 0.020576459000000002
+    },
+    {
+      "file": "parser.py",
+      "function": "subparse",
+      "calls": 58,
+      "self_s": 0.000384792,
+      "inclusive_s": 0.020280375
+    },
+    {
+      "file": "highlevel.py",
+      "function": "__init__",
+      "calls": 702,
+      "self_s": 0.00269134,
+      "inclusive_s": 0.020205886000000003
+    },
+    {
+      "file": "_errors.py",
+      "function": "__init__",
+      "calls": 1203,
+      "self_s": 0.0061892940000000006,
+      "inclusive_s": 0.020150373000000003
+    },
+    {
+      "file": "parser.py",
+      "function": "parse_statement",
+      "calls": 72,
+      "self_s": 0.000111917,
+      "inclusive_s": 0.019944459
+    },
+    {
+      "file": "_layout.py",
+      "function": "unwrap",
+      "calls": 703,
+      "self_s": 0.0014232530000000002,
+      "inclusive_s": 0.019636286000000003
+    },
+    {
+      "file": "configuration_utils.py",
+      "function": "__post_init__",
+      "calls": 20,
+      "self_s": 0.00034349500000000003,
+      "inclusive_s": 0.019527373
+    },
+    {
+      "file": "parser.py",
+      "function": "parse_statements",
+      "calls": 57,
+      "self_s": 6.7284e-05,
+      "inclusive_s": 0.019133125
+    },
+    {
+      "file": "index.py",
+      "function": "__init__",
+      "calls": 905,
+      "self_s": 0.006693297000000001,
+      "inclusive_s": 0.018640004
+    },
+    {
+      "file": "dataclasses.py",
+      "function": "validator",
+      "calls": 780,
+      "self_s": 0.00023053100000000002,
+      "inclusive_s": 0.018621932
+    },
+    {
+      "file": "ak_num.py",
+      "function": "num",
+      "calls": 200,
+      "self_s": 0.00017675000000000001,
+      "inclusive_s": 0.018495710000000002
+    },
+    {
+      "file": "dataclasses.py",
+      "function": "type_validator",
+      "calls": 2772,
+      "self_s": 0.002375462,
+      "inclusive_s": 0.018420194
+    },
+    {
+      "file": "ak_num.py",
+      "function": "_impl",
+      "calls": 100,
+      "self_s": 0.0007302620000000001,
+      "inclusive_s": 0.018318960000000002
+    },
+    {
+      "file": "~",
+      "function": "<built-in method builtins.setattr>",
+      "calls": 4506,
+      "self_s": 0.000665455,
+      "inclusive_s": 0.01814933
+    },
+    {
+      "file": "fromnumeric.py",
+      "function": "_wrapfunc",
+      "calls": 409,
+      "self_s": 0.0012525400000000001,
+      "inclusive_s": 0.017530998000000002
+    },
+    {
+      "file": "conversions.py",
+      "function": "handle_arrow",
+      "calls": 100,
+      "self_s": 0.0008348390000000001,
+      "inclusive_s": 0.01737083
+    },
+    {
+      "file": "compute.py",
+      "function": "wrapper",
+      "calls": 400,
+      "self_s": 0.027934195000000002,
+      "inclusive_s": 0.01676509
+    },
+    {
+      "file": "ak_flatten.py",
+      "function": "flatten",
+      "calls": 200,
+      "self_s": 0.00014612200000000002,
+      "inclusive_s": 0.016639628
+    },
+    {
+      "file": "compiler.py",
+      "function": "visit_For",
+      "calls": 12,
+      "self_s": 0.00014375800000000002,
+      "inclusive_s": 0.016571625
+    },
+    {
+      "file": "ak_drop_none.py",
+      "function": "drop_none",
+      "calls": 200,
+      "self_s": 0.00018632900000000002,
+      "inclusive_s": 0.016512666000000002
+    },
+    {
+      "file": "ak_to_layout.py",
+      "function": "_impl",
+      "calls": 903,
+      "self_s": 0.001690876,
+      "inclusive_s": 0.016506992
+    },
+    {
+      "file": "ak_flatten.py",
+      "function": "_impl",
+      "calls": 100,
+      "self_s": 0.001010765,
+      "inclusive_s": 0.016493506
+    },
+    {
+      "file": "fromnumeric.py",
+      "function": "cumsum",
+      "calls": 307,
+      "self_s": 0.000718416,
+      "inclusive_s": 0.016485080000000003
+    },
+    {
+      "file": "dataclasses.py",
+      "function": "_validate_union",
+      "calls": 572,
+      "self_s": 0.000341924,
+      "inclusive_s": 0.016443834
+    },
+    {
+      "file": "conversions.py",
+      "function": "popbuffers",
+      "calls": 100,
+      "self_s": 0.003452235,
+      "inclusive_s": 0.016393331
+    },
+    {
+      "file": "ak_drop_none.py",
+      "function": "_impl",
+      "calls": 100,
+      "self_s": 0.000842177,
+      "inclusive_s": 0.016326337
+    },
+    {
+      "file": "~",
+      "function": "<method 'append' of 'collections.deque' objects>",
+      "calls": 100130,
+      "self_s": 0.015964494000000003,
+      "inclusive_s": 0.015964494000000003
+    }
+  ]
+}

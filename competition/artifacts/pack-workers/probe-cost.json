@@ -1,0 +1,238 @@
+{
+  "gemma": {
+    "model": "gemma",
+    "probes": 29,
+    "probe_sha256": "8b4ed06848398a6c42ac592136b52c37adeaeddfcee79c353c911021075e88ca",
+    "observations": [
+      {
+        "pair": 0,
+        "batched": true,
+        "seconds": 0.006891624999980195
+      },
+      {
+        "pair": 0,
+        "batched": false,
+        "seconds": 0.0006591250000838045
+      },
+      {
+        "pair": 1,
+        "batched": false,
+        "seconds": 0.001735625000037544
+      },
+      {
+        "pair": 1,
+        "batched": true,
+        "seconds": 0.0002647080000315327
+      },
+      {
+        "pair": 2,
+        "batched": true,
+        "seconds": 0.0002357910000228003
+      },
+      {
+        "pair": 2,
+        "batched": false,
+        "seconds": 0.0005065829998329718
+      },
+      {
+        "pair": 3,
+        "batched": false,
+        "seconds": 0.0004966249998687999
+      },
+      {
+        "pair": 3,
+        "batched": true,
+        "seconds": 0.0002270410000164702
+      },
+      {
+        "pair": 4,
+        "batched": true,
+        "seconds": 0.00023291600018637837
+      },
+      {
+        "pair": 4,
+        "batched": false,
+        "seconds": 0.0005034590001287143
+      }
+    ],
+    "scalar_seconds": 0.000505020999980843,
+    "batched_seconds": 0.00023435350010458933
+  },
+  "mistral": {
+    "model": "mistral",
+    "probes": 1005,
+    "probe_sha256": "2002754e81c6e8baf4aaf125b7a6d2c9c5f463468df0bd66d8e5622773c7779d",
+    "observations": [
+      {
+        "pair": 0,
+        "batched": true,
+        "seconds": 0.00867675000017698
+      },
+      {
+        "pair": 0,
+        "batched": false,
+        "seconds": 0.015972124999962034
+      },
+      {
+        "pair": 1,
+        "batched": false,
+        "seconds": 0.01667416699979185
+      },
+      {
+        "pair": 1,
+        "batched": true,
+        "seconds": 0.008030207999809136
+      },
+      {
+        "pair": 2,
+        "batched": true,
+        "seconds": 0.0075301659999240655
+      },
+      {
+        "pair": 2,
+        "batched": false,
+        "seconds": 0.016496125000003303
+      },
+      {
+        "pair": 3,
+        "batched": false,
+        "seconds": 0.016552291999914814
+      },
+      {
+        "pair": 3,
+        "batched": true,
+        "seconds": 0.008030749999988984
+      },
+      {
+        "pair": 4,
+        "batched": true,
+        "seconds": 0.007116666999991139
+      },
+      {
+        "pair": 4,
+        "batched": false,
+        "seconds": 0.01819562500008942
+      }
+    ],
+    "scalar_seconds": 0.016613229499853333,
+    "batched_seconds": 0.007780186999866601
+  },
+  "meta": {
+    "model": "meta",
+    "probes": 2053,
+    "probe_sha256": "a5c73df93a5b7e1cc7f2d1d6730a935b8dfc1cbfb3b4134138c3156395b9d9cd",
+    "observations": [
+      {
+        "pair": 0,
+        "batched": true,
+        "seconds": 0.0201857919998929
+      },
+      {
+        "pair": 0,
+        "batched": false,
+        "seconds": 0.03609950000009121
+      },
+      {
+        "pair": 1,
+        "batched": false,
+        "seconds": 0.0354554170000938
+      },
+      {
+        "pair": 1,
+        "batched": true,
+        "seconds": 0.01974704200006272
+      },
+      {
+        "pair": 2,
+        "batched": true,
+        "seconds": 0.019984792000059315
+      },
+      {
+        "pair": 2,
+        "batched": false,
+        "seconds": 0.035347499999943466
+      },
+      {
+        "pair": 3,
+        "batched": false,
+        "seconds": 0.03488425000000461
+      },
+      {
+        "pair": 3,
+        "batched": true,
+        "seconds": 0.019731207999939215
+      },
+      {
+        "pair": 4,
+        "batched": true,
+        "seconds": 0.019545124999922336
+      },
+      {
+        "pair": 4,
+        "batched": false,
+        "seconds": 0.03503200000000106
+      }
+    ],
+    "scalar_seconds": 0.035189749999972264,
+    "batched_seconds": 0.019739125000000968
+  },
+  "nemotron": {
+    "model": "nemotron",
+    "probes": 1005,
+    "probe_sha256": "86795dc513a4e4446e18e47044145c9af896167d92fdb17578ec46f3c267f3f1",
+    "observations": [
+      {
+        "pair": 0,
+        "batched": true,
+        "seconds": 0.006953040999860605
+      },
+      {
+        "pair": 0,
+        "batched": false,
+        "seconds": 0.015570165999861274
+      },
+      {
+        "pair": 1,
+        "batched": false,
+        "seconds": 0.015289916000028825
+      },
+      {
+        "pair": 1,
+        "batched": true,
+        "seconds": 0.007290041000032943
+      },
+      {
+        "pair": 2,
+        "batched": true,
+        "seconds": 0.0070408340000085445
+      },
+      {
+        "pair": 2,
+        "batched": false,
+        "seconds": 0.01594333299999562
+      },
+      {
+        "pair": 3,
+        "batched": false,
+        "seconds": 0.014657416000090961
+      },
+      {
+        "pair": 3,
+        "batched": true,
+        "seconds": 0.007415290999915669
+      },
+      {
+        "pair": 4,
+        "batched": true,
+        "seconds": 0.006731082999976934
+      },
+      {
+        "pair": 4,
+        "batched": false,
+        "seconds": 0.014928166000117926
+      }
+    ],
+    "scalar_seconds": 0.015109041000073375,
+    "batched_seconds": 0.007165437500020744
+  }
+}

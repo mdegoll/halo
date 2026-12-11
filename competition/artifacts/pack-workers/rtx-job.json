@@ -1,0 +1,11 @@
+{
+  "id": "6b1c706fcc12545d65630715",
+  "flavor": "rtx-pro-6000",
+  "minutes": 13,
+  "usd": "0.595829",
+  "url": "https://huggingface.co/jobs/mdegoll/6b1c706fcc12545d65630715",
+  "hardware": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887, 97312"
+  ],
+  "stage": "official"
+}
