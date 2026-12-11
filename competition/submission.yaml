@@ -156,9 +156,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/pack-workers/"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private CPU comparison against the measured streaming source. The mask remains the candidate."
+notes: "Local four-CPU pilot. The mask is the submission candidate on feat/opt-meta."
 limitations: "Single local Parquet text split. A CPU data preparation row measures no training steps."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -169,3 +169,6 @@ extra:
   model_revision: "1297fd7dfeac4598948a5d15886968435c81c2b7"
   mask_commit: "0d442c9b3b1af2a379ece066933ab522c07cb3cc"
   stream_source: "ba5b21ec6eea515b2a80df71cb1bf4465e2e7c63"
+  local_prep_ratio: "1.21"
+  local_output_sha256: "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8"
+  local_launches: "10"

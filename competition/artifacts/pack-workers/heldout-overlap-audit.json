@@ -1,0 +1,23 @@
+{
+  "valid": true,
+  "cases": {
+    "boundary-eos": {
+      "source_rows": 2307,
+      "output_rows": 211,
+      "tokens": 26751,
+      "sha256": "ce77dbf9b97860d57640549346e4c2aadb240ca0be54d211573fe386014cbee0"
+    },
+    "boundary-no-eos": {
+      "source_rows": 2307,
+      "output_rows": 196,
+      "tokens": 24855,
+      "sha256": "39867ab3d7de40141e51e018a3c94d8dac00ae0bbe6610b2113d2b044233ae4d"
+    },
+    "wikitext-2-raw-test": {
+      "source_rows": 4358,
+      "output_rows": 73,
+      "tokens": 291262,
+      "sha256": "33d77c9ee3fa6e283c5470d07e19e92eae87560f1987e3b774e6dd7a7e7e6355"
+    }
+  }
+}

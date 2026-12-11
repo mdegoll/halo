@@ -1,0 +1,97 @@
+{
+  "clock": {
+    "serial": [
+      {
+        "pair": 1,
+        "order": [
+          "serial",
+          "overlap"
+        ],
+        "seconds": 23.42199600999993,
+        "prep": 5.505,
+        "rate": 18165.304268846503
+      },
+      {
+        "pair": 2,
+        "order": [
+          "overlap",
+          "serial"
+        ],
+        "seconds": 23.289676550999957,
+        "prep": 5.249,
+        "rate": 19051.24785673462
+      },
+      {
+        "pair": 3,
+        "order": [
+          "serial",
+          "overlap"
+        ],
+        "seconds": 22.94109701000025,
+        "prep": 5.199,
+        "rate": 19234.468166955183
+      },
+      {
+        "pair": 4,
+        "order": [
+          "overlap",
+          "serial"
+        ],
+        "seconds": 24.000591968999743,
+        "prep": 5.45,
+        "rate": 18348.623853211007
+      }
+    ],
+    "overlap": [
+      {
+        "pair": 1,
+        "order": [
+          "serial",
+          "overlap"
+        ],
+        "seconds": 22.762798051000118,
+        "prep": 4.52,
+        "rate": 22123.893805309737
+      },
+      {
+        "pair": 2,
+        "order": [
+          "overlap",
+          "serial"
+        ],
+        "seconds": 22.41673909400015,
+        "prep": 4.286,
+        "rate": 23331.77788147457
+      },
+      {
+        "pair": 3,
+        "order": [
+          "serial",
+          "overlap"
+        ],
+        "seconds": 21.92151592600021,
+        "prep": 4.229,
+        "rate": 23646.252069047056
+      },
+      {
+        "pair": 4,
+        "order": [
+          "overlap",
+          "serial"
+        ],
+        "seconds": 23.083214635999866,
+        "prep": 4.673,
+        "rate": 21399.52921035737
+      }
+    ]
+  },
+  "gain": 1.2153964601620926,
+  "noise": false,
+  "by_first": [
+    1.2236444995260287,
+    1.1954796814815385
+  ],
+  "output": "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8",
+  "rows": 21713,
+  "tokens": 88599483
+}

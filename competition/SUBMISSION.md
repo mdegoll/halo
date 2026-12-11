@@ -2,9 +2,21 @@
 
 Team lead: @mdegoll
 
-Private `opt-meta` experiment on `meta-models/Muse-Glimmer-30B`. Two workers pack independent groups of retained documents. Each group uses Halo’s existing TRL packer. The writer consumes groups in source order and the queue holds at most two.
+Private `opt-meta` experiment on `meta-models/Muse-Glimmer-30B`. The mask on `feat/opt-meta` remains the candidate.
 
-The control is the serial packer on streaming revision `4428d924377ccc59120f9d7ad9b70a56f3e9c181`. The CPU test uses four alternating pairs on the full 100,000-row FineWeb-Edu sample, with the ordered content from the mask as the correctness check. The mask on `feat/opt-meta` remains the candidate. [Pinned sources and credits](submission.yaml)
+On four pinned CPUs in the local x86-64 Halo Hopper 1.3.0 image, serial packing took a median 5.349 s to prepare 100,000 FineWeb-Edu records. Two packing workers took 4.403 s. The throughput ratio was 1.21×. Whole-process medians were 23.36 and 22.59 s.
+
+Two workers won 4 of four pairs. The throughput difference was outside the reference noise margin. All ten bakes agreed on 88,599,483 tokens and every document boundary. The mask, the serial stream and the two-worker stream also matched on WikiText-2 and both EOS boundary fixtures.
+
+Two worker threads run Halo’s packer on independent document batches. The writer takes completed batches in source order. At most two batches wait for the writer. [Complete local measurements and replay](artifacts/pack-workers/README.md)
+
+## Platforms used
+
+Local Docker ran the public Halo image on four CPUs.
+
+## Prior work
+
+The streaming method credits James Begin’s published Parquet/Gigatoken approach. The mask credits tinygrad. The manifest pins the upstream releases and experiment sources. [Pinned sources](submission.yaml)
 
 ## Acknowledgment
 
