@@ -1,0 +1,89 @@
+"""Regression cases for the streamed Parquet bake and atomic publication."""
+
+import json
+from dataclasses import replace
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+import pytest
+from datasets import load_from_disk
+
+from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS
+from halo.data.preprocessed import packed_parquet
+from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.prepare_dataset_tool import PrepareDatasetArguments, run_dataset_preparation
+from halo.model_loading import tokenizer_backend
+from tests.common.models import QWEN3_0_6B
+from tests.common.tokenizers import load_cached_config, load_cached_tokenizer
+
+
+@pytest.fixture
+def bake(tmp_path, monkeypatch):
+    pytest.importorskip("gigatoken")
+    tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+    model = tmp_path / "model"
+    tokenizer.save_pretrained(model)
+    load_cached_config(QWEN3_0_6B).save_pretrained(model)
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("RAYON_NUM_THREADS", "2")
+    source = tmp_path / "source.parquet"
+    config = PreprocessingConfig(
+        model_name_or_path=str(model), mode="text", text_field="body", pack_sequences=True, max_length=32, num_proc=2
+    )
+
+    def run(table, stream=True, **settings):
+        monkeypatch.setenv("HALO_STREAM_PACKED_TEXT", str(int(stream)))
+        pq.write_table(table, source, row_group_size=91)
+        output = tmp_path / ("stream" if stream else "mask")
+        args = PrepareDatasetArguments(input=str(source), output=str(output), overwrite=True)
+        run_dataset_preparation(args, replace(config, **settings))
+        stamp = json.loads((output / "metadata.json").read_text())
+        del stamp["created_at"]
+        return load_from_disk(str(output))["train"], stamp
+
+    return run
+
+
+@pytest.mark.parametrize(("strategy", "append_eos"), [("bfd", True), ("bfd_split", False), ("wrapped", True)])
+def test_stream_preserves_filtered_pack_boundaries(bake, strategy, append_eos, monkeypatch):
+    monkeypatch.setattr(packed_parquet, "_WINDOW_BYTES", 32 << 10)
+    rows = ["", None, "  ", "a" * 500, "文🌞", "a<|endoftext|>b", "abc\n", "hello"] * (PACK_BATCH_ROWS // 2)
+    column_type = pa.large_string() if strategy == "wrapped" else pa.string()
+    table = pa.table({"body": pa.array(rows, type=column_type), "discard": range(len(rows))})
+    settings = {"packing_strategy": strategy, "append_eos": append_eos}
+    reference, stamp = bake(table, stream=False, **settings)
+    actual, actual_stamp = bake(table, **settings)
+    assert actual_stamp == stamp
+    assert actual.features == reference.features
+    assert actual.data.table.equals(reference.data.table)
+
+
+def test_rejected_input_keeps_previous_output(bake, tmp_path):
+    previous, _ = bake(pa.table({"body": ["keep me"]}))
+    with pytest.raises(ValueError, match="Every example"):
+        bake(pa.table({"body": ["", None]}))
+    with pytest.raises(ValueError, match="image"):
+        bake(pa.table({"body": ["hello"], "image": ["unclaimed"]}))
+    with pytest.raises(ValueError, match="HALO_STREAM_PACKED_TEXT"):
+        bake(pa.table({"body": ["unpacked"]}), pack_sequences=False)
+    assert load_from_disk(str(tmp_path / "stream"))["train"].to_dict() == previous.to_dict()
+
+
+def test_stream_rejects_an_incompatible_encoder(bake, monkeypatch):
+    class WrongEncoder:
+        def __init__(self, tokenizer):
+            pass
+
+        def encode_batch(self, texts, *, parallel):
+            return self
+
+        def to_list(self):
+            return [[-1]]
+
+    monkeypatch.setattr(tokenizer_backend.gigatoken, "Tokenizer", WrongEncoder)
+    with pytest.raises(ValueError, match="Native encoding disagrees"):
+        bake(pa.table({"body": ["must fail the probes"]}))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
