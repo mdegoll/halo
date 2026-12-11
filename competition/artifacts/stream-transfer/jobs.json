@@ -1,0 +1,29 @@
+{
+  "cpu": {
+    "job": "6b1c625c83f78225c49e69b1",
+    "flavor": "cpu-xl",
+    "status": "ERROR",
+    "running": 707,
+    "estimated_usd": "0.200004",
+    "billed_usd": "0.233338",
+    "billed_minutes": 14
+  },
+  "cpu8": {
+    "job": "6b1c65d083f78225c49e818f",
+    "flavor": "cpu-upgrade",
+    "status": "COMPLETED",
+    "running": 1305,
+    "estimated_usd": "0.0110",
+    "billed_usd": "0.0115",
+    "billed_minutes": 23
+  },
+  "rtx": {
+    "job": "6b1c6b0d83f78225c49e9ac8",
+    "flavor": "rtx-pro-6000",
+    "status": "COMPLETED",
+    "running": 728,
+    "estimated_usd": "0.595829",
+    "billed_usd": "0.595829",
+    "billed_minutes": 13
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mistral": {
+    "model": {
+      "id": "mistralai/Mistral-Small-4-119B-2603",
+      "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d"
+    }
+  }
+}
