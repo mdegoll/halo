@@ -9,6 +9,7 @@ import shutil
 import sys
 from dataclasses import dataclass, field
 
+import pyarrow.parquet as pq
 from accelerate import PartialState
 from datasets import Dataset, DatasetDict
 from filelock import FileLock, Timeout
@@ -21,12 +22,20 @@ from halo.data.collators.collator_rules import reject_unpackable_family
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS
 from halo.data.pipeline.coordinated_map import dataset_num_proc_override, ensure_cache_dir, scratch_dataset_maps
 from halo.data.preprocessed.metadata import PreprocessingConfig
-from halo.data.preprocessed.preparation import preprocess_dataset
+from halo.data.preprocessed.packed_parquet import bake_packed_parquet
+from halo.data.preprocessed.preparation import preprocess_dataset, reject_unconsumed_image_columns
 from halo.data.render_columns import reject_missing_render_column
 from halo.data.sources.loading import load_dataset_from_source, split_train_test
-from halo.data.sources.paths import EVAL_SPLIT_NAMES, METADATA_FILE, parse_dataset_destination, parse_s3_uri
+from halo.data.sources.paths import (
+    EVAL_SPLIT_NAMES,
+    METADATA_FILE,
+    parse_dataset_destination,
+    parse_dataset_source,
+    parse_s3_uri,
+)
 from halo.data.sources.s3_client import S3Client
 from halo.data.vlm_render import apply_image_pixel_bounds
+from halo.env import env_flag
 from halo.hardware import available_cpu_count
 from halo.model_loading.tokenizer_setup import adopt_tokenizer_chat_template, resolve_tokenizer, set_run_chat_template
 
@@ -283,6 +292,29 @@ def bake(
     logger.info("=" * 60)
 
 
+def _stream_text(args: PrepareDatasetArguments, config: PreprocessingConfig, staged: str) -> None:
+    source_type, _, path = parse_dataset_source(args.input)
+    if (
+        source_type != "local"
+        or not path.endswith(".parquet")
+        or not os.path.isfile(path)
+        or args.test_size is not None
+        or config.num_shards != 1
+        or config.mode != "text"
+        or not config.pack_sequences
+        or config.train_on_completions_only
+    ):
+        raise ValueError(
+            "HALO_STREAM_PACKED_TEXT needs one local Parquet file, packed raw text and a single train split. "
+            "Unset the flag for other inputs, splits or sharding."
+        )
+    with pq.ParquetFile(path) as source:
+        schema = DatasetDict({"train": Dataset(source.schema_arrow.empty_table())})
+        require_declared_columns(schema, config, args.input)
+        reject_unconsumed_image_columns(schema, config)
+        bake_packed_parquet(source, load_tokenizer(config), config, staged)
+
+
 def run_dataset_preparation(args: PrepareDatasetArguments, config: PreprocessingConfig) -> None:
     """Refused under a multi-process launch and while another run bakes the same output; a dry run stops after the
     summary. The destination is checked before the input loads; a local output is baked beside it and swapped in."""
@@ -344,11 +376,14 @@ def run_dataset_preparation(args: PrepareDatasetArguments, config: Preprocessing
             staged = stage_local_output(destination, args.overwrite)
         else:
             staged = stage_remote_output(output_type, output_key, scratch, args)
-        tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
-        dataset = load_input_dataset(args)
-        require_declared_columns(dataset, config, args.input)
         try:
-            bake(dataset, tokenizer_or_processor, config, staged, scratch)
+            if env_flag("HALO_STREAM_PACKED_TEXT"):
+                _stream_text(args, config, staged)
+            else:
+                tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
+                dataset = load_input_dataset(args)
+                require_declared_columns(dataset, config, args.input)
+                bake(dataset, tokenizer_or_processor, config, staged, scratch)
             if output_type == "local":
                 publish_local_output(staged, destination)
         except BaseException:
