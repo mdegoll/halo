@@ -1,0 +1,18 @@
+{
+  "cpu8-nemotron": {
+    "id": "6b1cc747cc12545d65641fba",
+    "flavor": "cpu-upgrade",
+    "minutes": 9,
+    "usd": "0.0045",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cc747cc12545d65641fba",
+    "status": "COMPLETED"
+  },
+  "rtx-nemotron": {
+    "id": "6b1cca05cc12545d65642630",
+    "flavor": "rtx-pro-6000",
+    "minutes": 11,
+    "usd": "0.504163",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cca05cc12545d65642630",
+    "status": "COMPLETED"
+  }
+}
