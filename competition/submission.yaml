@@ -55,11 +55,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 0.78
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 4
+  baseline: 4430.5
+  value: 33934.2
+  conditions: 'reference row mistral-small-4-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16
+    map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 4 interleaved
+    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 7.6592 (+665.92%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 37.5/18.5, 18.6. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 19.6/19.1. The head''s warm-up launch in the clock over its measured median: whole sample 0.98. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.71/0.13 by process tree, 0.71/0.13
+    by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 4430.5
+    value: 33934.2
   seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -156,9 +163,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/packing-workers/"]
 agents: [{"name": "Codex", "model": "GPT-6"}, {"name": "Codex", "model": "GPT-6.3 Astra"}]
-notes: "Private comparison with serial streaming. The mask on feat/opt-mistral remains the candidate."
+notes: "Private two-worker comparison on feat/opt-mistral-pack-overlap. The mask remains the selected candidate on feat/opt-mistral."
 limitations: "CPU preparation of one local Parquet text split. This row measures the bake through write and readback."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -170,3 +177,18 @@ extra:
   serial_commit: "2e2edc88dc21b07bcebddb3e062237a3406a1eab"
   mask_commit: "6375a4eb29ffedee9c276fb1f4fd8f770085d71f"
   packing_source: "f17cefe33e5eeb9c49565c4a893a26c7b7c39da3"
+  measured_head: "ca4cc287c735ed445eeba7956db8d3553fd2fe0e"
+  input_records: "100000"
+  ordered_tokens: "91192682"
+  packed_rows: "22345"
+  ordered_content_sha256: "89efddbd0d516ae1ad15d18e00bcb2a882e80af2f522a72263dbad0a57e27fc6"
+  cpu8_throughput_ratio: "1.084"
+  cpu8_wins: "3"
+  gross_compute_usd: "0.554996"
+  cpu4_throughput_ratio: "1.272"
+  cpu4_wins: "4"
+  host_hardware: "RTX 6000 PRO"
+  rtx_serial_gain: "1.458"
+  rtx_original_gain: "7.659"
+  rtx_serial_pairs_won: "3"
+  rtx_launches: "22"

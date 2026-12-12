@@ -1,0 +1,66 @@
+{
+  "model": "mistral",
+  "row": "mistral-small-4-data-processing-cpu16",
+  "stage": "cpu8",
+  "valid": true,
+  "eligible": false,
+  "by_revision": {
+    "head": 5,
+    "serial": 5
+  },
+  "launches": 10,
+  "content": "89efddbd0d516ae1ad15d18e00bcb2a882e80af2f522a72263dbad0a57e27fc6",
+  "batch_hash": "d3ff5e013d17733f17fa7857e9d5b786303d4af0665f0ace9ef23801cd9d92ae",
+  "signature": "7ec377082502eff80be668e0a8594374a52c781867551a3ca090606c90a353ed",
+  "rows": 22345,
+  "tokens": 91192682,
+  "blocks": 88,
+  "reports": {
+    "serial": {
+      "base": {
+        "rate": 8820.839450924515,
+        "median_prep": 11.344000000000001,
+        "median_whole": 48.30007043396472,
+        "prep": [
+          11.058,
+          11.017,
+          11.898,
+          11.63
+        ],
+        "whole": [
+          47.096569503017236,
+          48.150064313958865,
+          48.893794503994286,
+          48.450076553970575
+        ]
+      },
+      "head": {
+        "rate": 9563.453258570753,
+        "median_prep": 10.4565,
+        "median_whole": 46.75297265200061,
+        "prep": [
+          11.638,
+          10.473,
+          10.44,
+          10.202
+        ],
+        "whole": [
+          46.7866800740012,
+          46.71926523000002,
+          46.22183204302564,
+          47.29249729402363
+        ]
+      },
+      "gain": 1.0841885641131812,
+      "repeatable_gain": false,
+      "outside_noise": false,
+      "order_medians": [
+        1.044909215352798,
+        1.0959578230804303
+      ],
+      "pairs_won": 3
+    }
+  },
+  "reproductions": {},
+  "archive_sha256": "99e3cb95cf55034f24a80ca329525b6a541a7102c710cbfb5b71d90df04a7e43"
+}

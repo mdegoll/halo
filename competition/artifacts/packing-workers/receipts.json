@@ -1,0 +1,18 @@
+{
+  "cpu8-mistral": {
+    "id": "6b1cc74783f78225c49fcde9",
+    "flavor": "cpu-upgrade",
+    "minutes": 10,
+    "usd": "0.005",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cc74783f78225c49fcde9",
+    "status": "COMPLETED"
+  },
+  "rtx-mistral": {
+    "id": "6b1ccb7dcc12545d65642d78",
+    "flavor": "rtx-pro-6000",
+    "minutes": 12,
+    "usd": "0.549996",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1ccb7dcc12545d65642d78",
+    "status": "COMPLETED"
+  }
+}
