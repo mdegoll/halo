@@ -1,0 +1,66 @@
+{
+  "model": "gpt-oss",
+  "row": "gpt-oss-20b-data-processing-cpu16",
+  "stage": "cpu8",
+  "valid": true,
+  "eligible": false,
+  "by_revision": {
+    "head": 5,
+    "serial": 5
+  },
+  "launches": 10,
+  "content": "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+  "batch_hash": "aeed7cb143e29f471ef3492b9010e191226e37217f7b7a1b68e18ee13740e306",
+  "signature": "48607d90733128369fe8900fc48e86512daca475eb76fa4bd77f5c94a63e3137",
+  "rows": 21652,
+  "tokens": 88351955,
+  "blocks": 85,
+  "reports": {
+    "serial": {
+      "base": {
+        "rate": 9074.029723494776,
+        "median_prep": 11.021,
+        "median_whole": 43.138844721994246,
+        "prep": [
+          11.361,
+          10.944,
+          11.098,
+          10.674
+        ],
+        "whole": [
+          43.89170503598871,
+          42.385984407999786,
+          44.250313577998895,
+          42.001965431991266
+        ]
+      },
+      "head": {
+        "rate": 9704.34366290595,
+        "median_prep": 10.311499999999999,
+        "median_whole": 42.88557711949397,
+        "prep": [
+          10.577,
+          10.042,
+          11.018,
+          10.046
+        ],
+        "whole": [
+          43.73345769298612,
+          42.037696546001825,
+          44.10233197797788,
+          42.02888182600145
+        ]
+      },
+      "gain": 1.0694635083439439,
+      "repeatable_gain": false,
+      "outside_noise": false,
+      "order_medians": [
+        1.0406919715875556,
+        1.0761675936182509
+      ],
+      "pairs_won": 4
+    }
+  },
+  "reproductions": {},
+  "archive_sha256": "5345601c15c6b73dc797900aedbc7a92dcb4428a3a43f7daec47305479253f34"
+}

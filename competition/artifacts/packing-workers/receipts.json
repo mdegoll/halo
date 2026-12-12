@@ -1,0 +1,18 @@
+{
+  "cpu8-gpt-oss": {
+    "id": "6b1cc74783f78225c49fcde8",
+    "flavor": "cpu-upgrade",
+    "minutes": 9,
+    "usd": "0.0045",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cc74783f78225c49fcde8",
+    "status": "COMPLETED"
+  },
+  "rtx-gpt-oss": {
+    "id": "6b1ccc41cc12545d6564310c",
+    "flavor": "rtx-pro-6000",
+    "minutes": 12,
+    "usd": "0.549996",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1ccc41cc12545d6564310c",
+    "status": "COMPLETED"
+  }
+}
