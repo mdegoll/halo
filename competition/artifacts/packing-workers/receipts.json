@@ -1,0 +1,18 @@
+{
+  "cpu8-inkling": {
+    "id": "6b1cc747cc12545d65641fbc",
+    "flavor": "cpu-upgrade",
+    "minutes": 9,
+    "usd": "0.0045",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cc747cc12545d65641fbc",
+    "status": "COMPLETED"
+  },
+  "rtx-inkling": {
+    "id": "6b1cccf7cc12545d656433dc",
+    "flavor": "rtx-pro-6000",
+    "minutes": 12,
+    "usd": "0.549996",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cccf7cc12545d656433dc",
+    "status": "COMPLETED"
+  }
+}

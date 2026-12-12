@@ -1,0 +1,66 @@
+{
+  "model": "inkling",
+  "row": "inkling2-small-data-processing-cpu16",
+  "stage": "cpu8",
+  "valid": true,
+  "eligible": false,
+  "by_revision": {
+    "head": 5,
+    "serial": 5
+  },
+  "launches": 10,
+  "content": "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed",
+  "batch_hash": "2876d98e55328484cd9777fbfa6d312017c6d5415e7bc39a44509c4afdd28d01",
+  "signature": "4ae52854a40d24f501b4b38b275d8c2dc591f1d1d25cee2b351bfbc70a15f1b7",
+  "rows": 23469,
+  "tokens": 95781865,
+  "blocks": 92,
+  "reports": {
+    "serial": {
+      "base": {
+        "rate": 8892.697472124039,
+        "median_prep": 11.247,
+        "median_whole": 45.83323037000082,
+        "prep": [
+          11.858,
+          11.104,
+          11.39,
+          11.041
+        ],
+        "whole": [
+          46.164263093000045,
+          45.56136064900784,
+          46.1051000909938,
+          44.768706309987465
+        ]
+      },
+      "head": {
+        "rate": 9133.347507581288,
+        "median_prep": 10.949,
+        "median_whole": 44.19648320799752,
+        "prep": [
+          10.984,
+          10.914,
+          11.212,
+          10.705
+        ],
+        "whole": [
+          44.7383895519888,
+          43.65457686400623,
+          45.42394229801721,
+          43.01662217397825
+        ]
+      },
+      "gain": 1.0270615340521383,
+      "repeatable_gain": false,
+      "outside_noise": false,
+      "order_medians": [
+        1.0477230656779921,
+        1.0243980174669491
+      ],
+      "pairs_won": 4
+    }
+  },
+  "reproductions": {},
+  "archive_sha256": "c9a1d907ebc7c79486344c2a931a8f88e0c74fffbaeb9c344477a897428c3f88"
+}
