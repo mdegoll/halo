@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import replace
+from threading import Event
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -83,6 +84,25 @@ def test_stream_rejects_an_incompatible_encoder(bake, monkeypatch):
     monkeypatch.setattr(tokenizer_backend.gigatoken, "Tokenizer", WrongEncoder)
     with pytest.raises(ValueError, match="Native encoding disagrees"):
         bake(pa.table({"body": ["must fail the probes"]}))
+
+
+def test_pack_keeps_source_order_when_second_batch_finishes_first(monkeypatch):
+    second_done = Event()
+    monkeypatch.setattr(packed_parquet, "PACK_BATCH_ROWS", 2)
+    monkeypatch.setattr(packed_parquet, "resolve_map_num_proc", lambda requested: requested)
+    config = PreprocessingConfig(model_name_or_path="unused", mode="text", pack_sequences=True, num_proc=2)
+
+    def pack(table, length, strategy):
+        if table["input_ids"][0].as_py() == [1]:
+            assert second_done.wait(timeout=10)
+        else:
+            second_done.set()
+        return table
+
+    monkeypatch.setattr(packed_parquet, "pack_document_batch", pack)
+    documents = pa.array([[1], [2], [3], [4]], type=pa.list_(pa.int32()))
+    packed = list(packed_parquet._pack_windows(iter([documents]), config, count=4))
+    assert pa.concat_tables(packed)["input_ids"].to_pylist() == documents.to_pylist()
 
 
 if __name__ == "__main__":
