@@ -97,16 +97,18 @@ Offline-packed data (`--pack_sequences`) still needs per-document position IDs a
 ### Streaming packed text
 
 With `HALO_STREAM_PACKED_TEXT=1`, the preparation tool reads the text column of one local Parquet file.
-Use `--mode text --pack_sequences` with one unsharded train split. The optional Gigatoken encoder reads
-the model's tokenizer and checks its raw document IDs against that tokenizer on startup probes, including
-added tokens. A mismatch stops the bake. The probes cover a sample of inputs. Check the packed output on
-your corpus before switching encoders.
+Use `--mode text --pack_sequences` with one unsharded train split. The stream uses Gigatoken even
+when `tokenizer_backend` records `hf`. Startup probes compare raw token IDs with the model tokenizer,
+including its added tokens. A mismatch stops the bake. Verify the packed rows on your own corpus
+because the probes cover only a sample.
 
-Set `RAYON_NUM_THREADS` to the worker count before launch to share the native thread pool between
-two encoding windows. A pool larger than the worker budget stays off. The encoder then uses one
-calling thread per worker. Results enter the existing packer in source order,
-with batch boundaries counted after empty documents drop. Each packed batch goes directly to the staged
-Arrow file. The tool publishes the dataset after the stream closes and the metadata is written.
+Set `RAYON_NUM_THREADS` to the worker count before launch to share the native pool between encoding
+windows. A pool larger than the worker budget stays off. The encoder then uses one calling thread per
+worker. The stream counts batches of 1,000 documents after it filters empty rows.
+Two threads pack independent batches with at most two outstanding calls.
+With one worker, the stream packs each batch in sequence.
+One writer saves the packed batches in input order. The tool publishes the dataset after it closes
+the Arrow stream and writes the metadata.
 
 ## Usage
 
@@ -289,8 +291,9 @@ width of `input_ids` (`int32`).
 A map's callable is pickled once per map, not per worker task (`_PickledOnceCallable`,
 `halo/data/pipeline/coordinated_map.py`), so a 190-worker chat bake of `HuggingFaceH4/ultrachat_200k` takes 69 s.
 
-The pack runs on the `--num_proc` workers too. TRL packs each 1000-row batch on its own, so every worker
-packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
+Outside [streaming packed text](#streaming-packed-text), packing runs on the `--num_proc` workers.
+TRL packs each batch of 1,000 rows on its own. Each worker packs whole batches, so the artifact
+holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact
 holds `input_ids` and `seq_lengths` alone, about 4 bytes per token.
 
