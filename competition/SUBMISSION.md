@@ -2,9 +2,9 @@
 
 Team lead: @mdegoll
 
-[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-nemotron)
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-nemotron) · [Code](https://github.com/mdegoll/halo/tree/feat/opt-nemotron-astra-sprint)
 
-`opt-nemotron` · Data processing · Intended public branch `feat/opt-nemotron-astra-sprint`
+`opt-nemotron` · Data processing · Public fork branch `feat/opt-nemotron-astra-sprint`
 
 Halo prepared 100,000 FineWeb-Edu documents in 2.0455 seconds, down from 22.7385 seconds on stock Halo. The [reference benchmark](artifacts/nemotron-sprint/official-report.txt) measured **11.116× the throughput** on 16 pinned CPUs. Median process time went from 37.45 to 17.35 seconds. All 22 launches produced the same ordered tokens and document boundaries. This measures data preparation only.
 
