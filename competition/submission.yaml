@@ -31,10 +31,10 @@ track: "opt-meta"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Pack independent streaming batches in order on Muse Glimmer"
+title: "Ordered packing for Muse Glimmer 30B"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Run two independent document batches through the unmodified TRL packer, then write them in source order."
+description: "Stream the local Parquet text column through Gigatoken, count retained documents before packing and write Arrow once. Two workers call the existing TRL packer on independent batches. One writer drains them in source order. The stream uses Gigatoken behind tokenizer_backend: hf."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -157,16 +157,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86", "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md", "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT", "https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet", "https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml", "James Begin, streaming local Parquet and native batch encoding with one Arrow write https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md", "Gigatoken 0.9.0 https://github.com/marcelroed/gigatoken", "Awkward Array 2.12.0 https://github.com/scikit-hep/awkward"]
+builds_on: ["https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86", "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md", "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT", "https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet", "https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml", "James Begin, streaming local Parquet and native batch encoding with one Arrow write https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md", "Gigatoken 0.9.0 https://github.com/marcelroed/gigatoken", "Awkward Array 2.12.0 https://github.com/scikit-hep/awkward", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/blob/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet", "Hugging Face TRL 1.14.2 https://github.com/huggingface/trl/tree/v1.14.2", "PyArrow 24.0.0 https://arrow.apache.org/docs/24.0/python/", "Hugging Face Datasets 5.0.1 https://github.com/huggingface/datasets/tree/5.0.1", "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca", "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/tree/66285546d2b821cf421d4f5eb2576359d3770cd3"]
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/artifacts/pack-workers/"]
-agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private RTX host comparison against original Halo. The mask remains the candidate."
-limitations: "Single local Parquet text split. A CPU data preparation row measures no training steps."
+artifacts: ["competition/artifacts/pack-workers/", "competition/reproduction/"]
+agents: [{"name": "Codex", "model": "GPT-6"}, {"name": "Codex", "model": "GPT-6.2 Astra"}, {"name": "Codex", "model": "GPT-6.3 Astra"}]
+notes: "CPU preparation on one RTX PRO 6000 host. The organizer FAQ specifies empty run.hardware. All six entries share the streaming implementation. See competition/reproduction/README.md for the logs and alternatives. The convention test recorded in checks.json failed on both the original and selected source."
+limitations: "One local Parquet train split with packed raw text. The opt-in path uses Gigatoken 0.9.0 behind tokenizer_backend: hf. Startup probes cover only a sample. We checked ordered tokens and lengths on the measured inputs. No training step or GPU kernel was timed."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
@@ -186,3 +186,28 @@ extra:
   rtx_billed_usd: "0.595829"
   rtx_launches: "22"
   rtx_serial_ratio: "1.29"
+  public_branch: "feat/opt-meta"
+  source_revision: "f17cefe33e5eeb9c49565c4a893a26c7b7c39da3"
+  control_revision: "4428d924377ccc59120f9d7ad9b70a56f3e9c181"
+  fineweb_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+  fineweb_file: "sample/10BT/000_00000.parquet"
+  wikitext_revision: "b08601e04326c79dfdd32d625aee71d232d685c3"
+  reference_image: "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
+  encoder: "Gigatoken 0.9.0 with HF probes"
+  input_records: "100000"
+  packed_rows: "21713"
+  ordered_tokens: "88599483"
+  batch_digest_sha256: "4fbb7debba25ae51c0c5d9f2b4941abe477cfd6fdad78e35920e55b300e569d2"
+  ordered_content_sha256: "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8"
+  digest_blocks: "85"
+  prep_base_seconds: "25.564"
+  prep_entry_seconds: "4.2495"
+  whole_base_seconds: "41.2"
+  whole_entry_seconds: "20.3"
+  throughput_ratio: "6.015"
+  control_ratio: "1.293"
+  control_wins: "4"
+  cpu_guidance: "https://whitecircle.notion.site/Discord-FAQ-42bc3dbe979081feb05fee9b655d328c#42bc3dbe9790818a997de49d5503c669"
+  control_prep_seconds: "5.055, 5.069, 5.12, 5.12"
+  entry_in_control_seconds: "3.92, 3.993, 3.89, 3.955"
+  policy: "Two TRL workers with in-order writes"
