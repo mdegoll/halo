@@ -2,7 +2,7 @@
 
 Team lead: @mdegoll
 
-[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-inkling)
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-inkling) · [Code](https://github.com/mdegoll/halo/tree/feat/opt-inkling)
 
 Track `opt-inkling` · Data processing · Public fork branch `feat/opt-inkling` in `mdegoll/halo`
 
