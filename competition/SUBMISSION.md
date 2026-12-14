@@ -2,7 +2,7 @@
 
 Team lead: @mdegoll
 
-[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-gemma)
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-gemma) · [Code](https://github.com/mdegoll/halo/tree/feat/opt-gemma)
 
 Track `opt-gemma` · Data processing · Public fork branch `feat/opt-gemma` in `mdegoll/halo`
 
