@@ -17,6 +17,7 @@ from datasets import config as datasets_config
 from datasets.fingerprint import generate_fingerprint
 
 from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, pack_document_batch, resolve_map_num_proc
+from halo.data.preprocessed.document_packing import pack_bfd
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.preparation import build_bake_metadata
 from halo.data.preprocessed.shard_index import write_stamped_sidecar
@@ -45,7 +46,9 @@ def _windows(batch: pa.RecordBatch) -> Iterator[pa.Array]:
         yield batch.column(0)
 
 
-def _encode(text: pa.Array, encoder, eos_id: int | None, parallel: bool | None) -> pa.ListArray:
+def _encode(
+    text: pa.Array, encoder, eos_id: int | None, parallel: bool | None, *, defer_eos: bool = False
+) -> pa.ListArray:
     if text.null_count or pc.any(pc.equal(text, "")).as_py():
         text = text.filter(pc.not_equal(text, ""))
     if not len(text):
@@ -57,11 +60,11 @@ def _encode(text: pa.Array, encoder, eos_id: int | None, parallel: bool | None) 
     tokens = np.asarray(encoded.content.data)
     if len(offsets) != len(documents) + 1 or offsets[-1] != len(tokens):
         raise ValueError("The native encoder returned inconsistent document offsets.")
-    if eos_id is not None:
+    if eos_id is None:
+        offsets = np.unique(offsets)
+    elif not defer_eos:
         tokens = np.insert(tokens, offsets[1:], eos_id)
         offsets = offsets + np.arange(len(offsets))
-    else:
-        offsets = np.unique(offsets)
     return pa.ListArray.from_arrays(pa.array(offsets, type=pa.int32()), pa.array(tokens, type=pa.int32()))
 
 
@@ -76,7 +79,9 @@ def _encoded_windows(source: pq.ParquetFile, config: PreprocessingConfig, encode
     with ThreadPoolExecutor(max_workers=readers) as pool:
         for batch in batches:
             for window in _windows(batch):
-                pending.append(pool.submit(_encode, window, encoder, eos_id, parallel))
+                pending.append(
+                    pool.submit(_encode, window, encoder, eos_id, parallel, defer_eos=config.packing_strategy == "bfd")
+                )
                 if len(pending) >= readers * 2:
                     yield pending.popleft().result()
         for future in pending:
@@ -103,17 +108,24 @@ def _document_batches(windows: Iterator[pa.ListArray], config: PreprocessingConf
         yield pa.table({"input_ids": pa.chunked_array(pieces)})
 
 
-def _pack_windows(windows: Iterator[pa.ListArray], config: PreprocessingConfig, count: int) -> Iterator[pa.Table]:
+def _pack_windows(
+    windows: Iterator[pa.ListArray], config: PreprocessingConfig, count: int, eos_id: int | None = None
+) -> Iterator[pa.Table]:
+    def pack(batch: pa.Table) -> pa.Table:
+        if config.packing_strategy == "bfd":
+            return pack_bfd(batch, config.max_length, eos_id)
+        return pack_document_batch(batch, config.max_length, config.packing_strategy)
+
     batches = _document_batches(windows, config, count)
     if resolve_map_num_proc(config.num_proc) == 1:
         for batch in batches:
-            yield pack_document_batch(batch, config.max_length, config.packing_strategy)
+            yield pack(batch)
         return
-    # Each TRL map batch is independent. Drain futures in source order and hold at most two batches.
+    # Each map batch is independent. Drain futures in source order and hold at most two batches.
     pending = deque()
     with ThreadPoolExecutor(max_workers=2) as pool:
         for batch in batches:
-            pending.append(pool.submit(pack_document_batch, batch, config.max_length, config.packing_strategy))
+            pending.append(pool.submit(pack, batch))
             if len(pending) == 2:
                 yield pending.popleft().result()
         for future in pending:
@@ -154,7 +166,7 @@ def bake_packed_parquet(source: pq.ParquetFile, tokenizer, config: Preprocessing
     encoder = build_document_encoder(tokenizer)
     eos_id = tokenizer.eos_token_id if config.append_eos else None
     windows = _encoded_windows(source, config, encoder, eos_id)
-    tables = _pack_windows(windows, config, source.metadata.num_rows)
+    tables = _pack_windows(windows, config, source.metadata.num_rows, eos_id)
     train = _save_train(tables, Path(output_dir))
     stamp = build_bake_metadata({"train": train}, tokenizer, config, None)
     write_stamped_sidecar(str(Path(output_dir) / METADATA_FILE), stamp)

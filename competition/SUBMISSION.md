@@ -1,34 +1,30 @@
-# Preserving document order for Nemotron Lightning
+# Pack streamed Nemotron documents in a single token copy
 
 Team lead: @mdegoll
 
-Track `opt-nemotron` · Data processing · Public fork branch `feat/opt-nemotron` in `mdegoll/halo`
+Experimental branch `feat/opt-nemotron-astra-sprint` for `opt-nemotron`, data processing. The private draft has no official score. The release candidate and its writeup remain at `909fefd1d6ce0038ca9473764b9e9965b6b234b9`.
 
-The nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 tokenizer produced 22,345 packed rows from 100,000 FineWeb-Edu documents. Median preparation fell from 22.7775 to 2.706 seconds. Throughput rose from 4,390.3 to 36,954.9 input rows per second (8.417×). The reference kit timed four alternating pairs after a warm-up on each side. It used 16 pinned CPUs on one RTX PRO 6000 host. All 91,192,683 token IDs matched in order. Every document length matched too. We measured preparation through readback. We did not time training.
+## Method
 
-We stream the Parquet text column through Gigatoken, count documents after filtering and write one Arrow file. Two workers call the existing TRL packer on independent batches. One writer drains them in source order. With `HALO_STREAM_PACKED_TEXT=1` the encoder is Gigatoken even when the configuration records `tokenizer_backend: hf`. The stream requires one local raw-text train split. A probe mismatch stops preparation.
+We stream a local Parquet file through Gigatoken and verify sample token IDs against nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. The writer drains completed batches in order. Split and wrapped packing still use TRL.
 
-Two workers delivered 1.425× the throughput of serial packing on the same stream. They finished first in 4 of four pairs.
-
-[Original comparison](artifacts/packing-workers/official-report.txt) · [Control](artifacts/packing-workers/serial-report.txt) · [Raw logs](artifacts/packing-workers/rtx-launches.tar.gz) · [Checks](artifacts/packing-workers/rtx-verification.json) · [Article](writeup/index.html)
+The [CPU pilot](artifacts/packed-bfd/README.md) covers data preparation and readback. It establishes neither training throughput nor a reference score. The logs and writeup for earlier experiments describe their original commits.
 
 ## Reproduce
 
-Run this in separate clean checkouts of `db5cca3f2f529557a50dc9c76d116469dfbbdb32` and the submission with the Blackwell 1.3.0 image. Use a fresh `REF_ROOT` and `HF_HOME` outside the checkout on each side. Compare `batch_digests_sha256` in the two results.
+Use the pinned Halo image, a clean checkout and fresh scratch space. Run this command at `db5cca3f2f529557a50dc9c76d116469dfbbdb32` and on the experimental branch. The [manifest](submission.yaml) names the reference row, model revision and FineWeb-Edu input.
 
 ~~~bash
 HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16
 ~~~
 
-[Row and configuration](submission.yaml) · [Additional checks](reproduction/README.md)
-
 ## Prior work
 
-[James Begin](https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md) described streaming Parquet, parallel encoding and ordered Arrow output. We kept Halo's TRL packer and its batch boundaries after filtering. [tinygrad](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86) informed the earlier mask change. [autoresearch](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md) informed the fixed comparisons. The six model entries share the streaming code.
+We studied the public streaming and packing approaches of [James Begin](https://github.com/James-Begin/halo/blob/769d5bddb991584923c17a6575df0773af824ec8/competition/submission.yaml), [DevMortimer](https://github.com/DevMortimer/halo/blob/eaa39ccb022c04d4ccadc05562f5cba1f38be35a/competition/submission.yaml), [zhangys2](https://github.com/zhangys2/halo/blob/488effc90fa9e34ff884cdebca11df631b409b00/competition/submission.yaml). We tested a Python queue and a NumPy gather against TRL. [tinygrad](https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86) informed the earlier mask change. [autoresearch](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md) informed the experiment loop.
 
 ## Platforms used
 
-Hugging Face Jobs ran the reference comparison. Local Docker ran CPU checks. GitHub hosts the code and Hugging Face hosts the model files and data. Codex assisted with implementation and review.
+Codex helped implement the changes. Local Docker ran the CPU checks. The earlier Hugging Face Jobs results belong to the release candidate.
 
 ## Acknowledgment
 

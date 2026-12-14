@@ -105,6 +105,10 @@ because the probes cover only a sample.
 Set `RAYON_NUM_THREADS` to the worker count before launch to share the native pool between encoding
 windows. A pool larger than the worker budget stays off. The encoder then uses one calling thread per
 worker. The stream counts batches of 1,000 documents after it filters empty rows.
+For `bfd`, the packer sorts by decreasing length and breaks ties by input order. It fills the
+tightest bin that fits, taking the first bin in the queue when several have the same space.
+It appends EOS during the final copy when the token fits inside the length limit.
+The `bfd_split` and `wrapped` strategies still use TRL.
 Two threads pack independent batches with at most two outstanding calls.
 With one worker, the stream packs each batch in sequence.
 One writer saves the packed batches in input order. The tool publishes the dataset after it closes

@@ -45,7 +45,10 @@ def bake(tmp_path, monkeypatch):
     return run
 
 
-@pytest.mark.parametrize(("strategy", "append_eos"), [("bfd", True), ("bfd_split", False), ("wrapped", True)])
+@pytest.mark.parametrize(
+    ("strategy", "append_eos"),
+    [("bfd", True), ("bfd", False), ("bfd_split", False), ("bfd_split", True), ("wrapped", True), ("wrapped", False)],
+)
 def test_stream_preserves_filtered_pack_boundaries(bake, strategy, append_eos, monkeypatch):
     monkeypatch.setattr(packed_parquet, "_WINDOW_BYTES", 32 << 10)
     rows = ["", None, "  ", "a" * 500, "文🌞", "a<|endoftext|>b", "abc\n", "hello"] * (PACK_BATCH_ROWS // 2)
@@ -86,11 +89,14 @@ def test_stream_rejects_an_incompatible_encoder(bake, monkeypatch):
         bake(pa.table({"body": ["must fail the probes"]}))
 
 
-def test_pack_keeps_source_order_when_second_batch_finishes_first(monkeypatch):
+@pytest.mark.parametrize("strategy", ["bfd", "bfd_split", "wrapped"])
+def test_pack_keeps_source_order_when_second_batch_finishes_first(monkeypatch, strategy):
     second_done = Event()
     monkeypatch.setattr(packed_parquet, "PACK_BATCH_ROWS", 2)
     monkeypatch.setattr(packed_parquet, "resolve_map_num_proc", lambda requested: requested)
-    config = PreprocessingConfig(model_name_or_path="unused", mode="text", pack_sequences=True, num_proc=2)
+    config = PreprocessingConfig(
+        model_name_or_path="unused", mode="text", pack_sequences=True, packing_strategy=strategy, num_proc=2
+    )
 
     def pack(table, length, strategy):
         if table["input_ids"][0].as_py() == [1]:
@@ -99,7 +105,7 @@ def test_pack_keeps_source_order_when_second_batch_finishes_first(monkeypatch):
             second_done.set()
         return table
 
-    monkeypatch.setattr(packed_parquet, "pack_document_batch", pack)
+    monkeypatch.setattr(packed_parquet, "pack_bfd" if strategy == "bfd" else "pack_document_batch", pack)
     documents = pa.array([[1], [2], [3], [4]], type=pa.list_(pa.int32()))
     packed = list(packed_parquet._pack_windows(iter([documents]), config, count=4))
     assert pa.concat_tables(packed)["input_ids"].to_pylist() == documents.to_pylist()
