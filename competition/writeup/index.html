@@ -52,7 +52,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary
 <div class="row"><span>Original Halo</span><b aria-hidden="true" class="" style="width:100.000%"></b><span>37.45 s</span></div>
 <div class="row"><span>New reader</span><b aria-hidden="true" class="entry" style="width:46.328%"></b><span>17.35 s</span></div></div>
 </figure>
-<p class="small">The reference row measures CPU data preparation on 16 pinned cores. The complete process took 53.6% less time. The run included no training steps.</p>
+<p class="small">The reference row measures CPU data preparation on 16 pinned CPUs. The complete process took 53.6% less time. The run included no training steps.</p>
 <nav><a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/halo/data/preprocessed/packed_parquet.py">Source</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/halo/data/preprocessed/document_packing.py">Packer</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/submission.yaml">Manifest</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/nemotron-sprint/official-result.json">Raw measurements</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/reproduction/README.md">Reproduce</a></nav>
 <section>
 <h2>Where the extra copy went</h2>
@@ -62,7 +62,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary
 </section>
 <section>
 <h2>How much came from packing and read-ahead?</h2>
-<p>We also measured the <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/packing-workers/README.md">previous two-worker stream</a> in the same job. Median prep went from 2.6295 to 2.006 seconds. The new code won 4 of 4 pairs. Process time went from 17.6 to 16.9 seconds. The prep difference fell outside the kit's noise band.</p>
+<p>We also measured the <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/packing-workers/README.md">previous two-worker stream</a> in the same job. Median prep went from 2.6295 to 2.006 seconds. The new code won all four pairs. Process time went from 17.6 to 16.9 seconds. The prep difference fell outside the kit's noise band.</p>
 <p>The larger figure at the top includes our earlier work on streaming and batch encoding. The direct comparison measures the packer and reader together. <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/packed-bfd/README.md">Local tests</a> examined them separately.</p>
 <div class="scroll" role="region" tabindex="0" aria-label="Halo comparison"><table>
 <caption>Halo and the new reader, seconds</caption>
@@ -78,12 +78,13 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary
 <section>
 <h2>Which outputs matched?</h2>
 <p>Each run produced 22,345 packed rows holding 91,192,683 tokens. We compared ordered token IDs, sequence lengths, all 88 digest blocks, the tokenizer fingerprint, Arrow types and training metadata. We allowed the creation time and local path to the pinned tokenizer to differ.</p>
-<p>The opt-in path handles one local Parquet train split of raw text. We tested the full sample, WikiText and two end-token cases with six tokenizers. The startup probes sample only a few strings. We have no timing result for this change on other models. Split and wrapped packing still use TRL.</p>
+<p>The opt-in path handles one local Parquet train split of raw text. We tested the full sample, WikiText and two end-token cases with six tokenizers. With <code>HALO_STREAM_PACKED_TEXT=1</code>, Gigatoken 0.9.0 encodes the text even though the configuration says <code>tokenizer_backend: hf</code>. A mismatch with the Hugging Face tokenizer on any startup probe stops the run. The probes cover a sample of strings. We have no timing result for this change on other models. Split and wrapped packing still use TRL.</p>
 <p><a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/nemotron-sprint/verification.json">Output verification</a> · <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/packed-bfd/outputs.json">Cross-model checks</a> · <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/reproduction/check_output.py">Boundary inputs</a></p>
+<p>All 75 <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/reproduction/nemotron-tests.json">focused CPU tests</a> passed. One GPT-OSS gradient assertion failed on both the original and the changed code. It tests expert routing, outside the data path measured here.</p>
 </section>
 <section>
 <h2>Reproduce the measurement</h2>
-<p>Run the command on <a href="https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32">stock Halo</a> and the <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/SUBMISSION.md">new branch</a> in <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code> with fresh scratch space. The job used the kit's checksum-verified input file. An empty cache adds a download. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/reproduction/README.md">full comparison</a> runs both revisions in one job.</p>
+<p>Run the command on <a href="https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32">stock Halo</a> and the <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/SUBMISSION.md">new branch</a> in <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code> with fresh scratch space. The paired comparisons used a copy of the sample that the kit verified by checksum. Each single <code>measure</code> command started with empty scratch space and a fresh Hugging Face cache. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/reproduction/README.md">full comparison</a> runs both revisions in one job.</p>
 <pre><code>HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16</code></pre>
 <p>We used the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</a> tokenizer and the first 100,000 documents of the pinned <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/blob/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet">FineWeb-Edu sample-10BT shard</a>. Additional checks used the <a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2 raw test split</a>. Each link fixes a revision.</p>
 </section>
@@ -94,7 +95,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary
 </section>
 <section>
 <h2>Platforms used</h2>
-<p>Codex helped write and test the code. Docker ran the local CPU comparisons. One Hugging Face Jobs run on an NVIDIA RTX PRO 6000 host took 11 billed minutes. Both comparisons and two single-launch checks ran on that host.</p>
+<p>Codex helped write and test the code. Docker ran the local CPU comparisons. Hugging Face Jobs ran both comparisons and the two single launches on one NVIDIA RTX PRO 6000 host. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/nemotron-sprint/billing.json">11 billed minutes</a> cost an estimated $0.504163 before credits. GitHub hosts the code and logs. Hugging Face hosts this writeup, the tokenizer and the datasets.</p>
 </section>
 </main>
 <footer><span>Team lead: @mdegoll</span><a href="https://github.com/mdegoll/halo/blob/feat/opt-nemotron-astra-sprint/competition/artifacts/nemotron-sprint/SHA256SUMS">Checksums</a></footer>

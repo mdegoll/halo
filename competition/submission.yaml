@@ -59,7 +59,7 @@ run:
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 1.07
+  minutes: 0.75
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -158,14 +158,14 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86", "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT", "https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet", "https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml", "James Begin, streaming local Parquet and native batch encoding with one Arrow write https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md", "Gigatoken 0.9.0 https://github.com/marcelroed/gigatoken", "Awkward Array 2.12.0 https://github.com/scikit-hep/awkward", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/blob/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet", "Hugging Face TRL 1.14.2 https://github.com/huggingface/trl/tree/v1.14.2", "PyArrow 24.0.0 https://arrow.apache.org/docs/24.0/python/", "Hugging Face Datasets 5.0.1 https://github.com/huggingface/datasets/tree/5.0.1", "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca", "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/tree/66285546d2b821cf421d4f5eb2576359d3770cd3", "https://github.com/James-Begin/halo/blob/769d5bddb991584923c17a6575df0773af824ec8/competition/submission.yaml", "https://github.com/DevMortimer/halo/blob/eaa39ccb022c04d4ccadc05562f5cba1f38be35a/competition/submission.yaml", "https://github.com/zhangys2/halo/blob/488effc90fa9e34ff884cdebca11df631b409b00/competition/submission.yaml"]
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/mdegoll/halo-opt-nemotron"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts/packing-workers/", "competition/artifacts/packed-bfd/", "competition/artifacts/nemotron-sprint/", "competition/reproduction/"]
 agents: [{"name": "Codex", "model": "GPT-6"}, {"name": "Codex", "model": "GPT-6.3 Astra"}, {"name": "Codex", "model": "GPT-6.2 Astra"}]
-notes: "CPU preparation on one RTX PRO 6000 host. The organizer FAQ specifies empty run.hardware. All six entries share the streaming implementation. See competition/reproduction/README.md for the logs and alternatives. The convention test recorded in checks.json failed on both the original and selected source."
+notes: "CPU preparation on one RTX PRO 6000 host. The organizer FAQ specifies empty run.hardware. All six entries share the streaming implementation. See competition/reproduction/README.md for the logs and alternatives. See competition/reproduction/nemotron-tests.json for the 75 focused checks and the GPT-OSS gradient assertion that also failed on stock Halo."
 limitations: "One local Parquet train split with packed raw text. The opt-in path uses Gigatoken 0.9.0 behind tokenizer_backend: hf. Startup probes cover only a sample. We checked ordered tokens and lengths on the measured inputs. No training step or GPU kernel was timed."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -200,6 +200,8 @@ extra:
   control_rate_gain: "1.310"
   control_within_noise: "false"
   cpu_probes: "24"
+  measure_seconds_base: "63.73663751001004"
+  measure_seconds_entry: "44.62270253000315"
   job_minutes: "11"
   job_estimated_usd: "0.504163"
   public_branch: "feat/opt-nemotron-astra-sprint"

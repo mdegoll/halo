@@ -2,15 +2,17 @@
 
 Team lead: @mdegoll
 
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-nemotron)
+
 `opt-nemotron` · Data processing · Intended public branch `feat/opt-nemotron-astra-sprint`
 
 Halo prepared 100,000 FineWeb-Edu documents in 2.0455 seconds, down from 22.7385 seconds on stock Halo. The [reference benchmark](artifacts/nemotron-sprint/official-report.txt) measured **11.116× the throughput** on 16 pinned CPUs. Median process time went from 37.45 to 17.35 seconds. All 22 launches produced the same ordered tokens and document boundaries. This measures data preparation only.
 
 ## Method
 
-We stream a local Parquet file through Gigatoken and check sample token IDs against the [nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9) tokenizer. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. One reader decodes the next Parquet batch while two workers pack. The writer drains completed batches in order. The reader stops before the file closes, including on errors. Split and wrapped packing still use TRL.
+The opt-in path uses Gigatoken 0.9.0 even when the configuration says `tokenizer_backend: hf`. It checks sample token IDs against the [nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9) tokenizer and stops on any mismatch. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. One reader decodes the next Parquet batch while two workers pack. The writer drains completed batches in order. The reader stops before the file closes, including on errors. Split and wrapped packing still use TRL.
 
-In a [second comparison](artifacts/nemotron-sprint/README.md) on the same host, the previous two-worker stream took 2.6295 seconds and the new version took 2.006 seconds. The difference was outside the kit's noise band.
+In a [second comparison](artifacts/nemotron-sprint/README.md) on the same host, the previous two-worker stream took 2.6295 seconds and the new version took 2.006 seconds. The difference was outside the kit's noise band. [CPU tests](reproduction/nemotron-tests.json) found one GPT-OSS gradient assertion that also fails on stock Halo.
 
 ## Reproduce
 

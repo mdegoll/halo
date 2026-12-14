@@ -11,7 +11,7 @@ export HF_HOME="$(mktemp -d)" REF_ROOT="$(mktemp -d)"
 HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py run nemotron-3.5-lightning-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 4 --root "$(mktemp -d)"
 ~~~
 
-For the direct comparison with the earlier two-worker stream, use `--base 909fefd1d6ce0038ca9473764b9e9965b6b234b9` and a new root. To check one launch, use the command in [the submission](../SUBMISSION.md) at both the original Halo revision and this branch. Each side needs fresh scratch space. The job used the kit's verified input Parquet file and checksum sidecar. Leave the input directory empty to let the kit fetch the public input on first use. The measured source is `1e5a121f5faef02fe0bddd366527183085c49d28`. Changes after the measurement cover documentation, the manifest and benchmark records.
+For the direct comparison with the earlier two-worker stream, use `--base 909fefd1d6ce0038ca9473764b9e9965b6b234b9` and a new root. To check one launch, use the command in [the submission](../SUBMISSION.md) at both the original Halo revision and this branch. Each side needs fresh scratch space. Only the paired `run` comparisons used the prepared input Parquet file and checksum. Each `measure` command used a new scratch directory and a fresh Hugging Face cache. Leave both empty for a cold run. The measured source is `1e5a121f5faef02fe0bddd366527183085c49d28`. Changes after the measurement cover documentation, the manifest and benchmark records.
 
 The two clean launches agreed on the packed batch digest `1886f67c7816a4b2c59c0b9a4d8ec9d408d0d742ffee60a6d7a32db85728d055`. The ordered content digest was `5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486`. The [audit](../artifacts/nemotron-sprint/verification.json) covers all 22 launches. It compares the ordered token IDs, lengths, Arrow field types and training metadata. Creation time and the local path to the same tokenizer snapshot can differ.
 
@@ -31,7 +31,9 @@ To run on the original Halo checkout, keep a copy of this release at `$release`,
 PYTHONPATH=. HALO_STREAM_PACKED_TEXT=0 RAYON_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false python "$release/competition/reproduction/check_output.py"
 ~~~
 
-[Generated input code](check_output.py) · [Earlier reference comparisons](../artifacts/packing-workers/heldout-audit.json) · [Previous release tests](checks.json)
+[Generated input code](check_output.py) · [Earlier reference comparisons](../artifacts/packing-workers/heldout-audit.json) · [Earlier tests](checks.json) · [Tests of this version](nemotron-tests.json)
+
+Ruff and all 75 focused CPU tests passed on the combined reader and packer. The first conventions run on the packer passed 757 tests and failed 13. After restoring the offline fixtures, we reran those 13 on the combined code. Twelve passed. The GPT-OSS routing test still failed on `model.layers.0.self_attn.k_proj.bias`. It failed on the same parameter on stock Halo.
 
 ## Limits and licenses
 

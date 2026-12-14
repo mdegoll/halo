@@ -20,7 +20,7 @@ The control was `db5cca3f2f529557a50dc9c76d116469dfbbdb32`. The kit reported 11.
 
 ## Previous two-worker stream against this branch
 
-The control was `909fefd1d6ce0038ca9473764b9e9965b6b234b9`. Both versions used the same tokenizer and streaming option. This test isolates the combined effect of changing packing and reading one batch ahead. This branch won 4 of 4 prep pairs. The kit reported 1.310×. The result was outside the noise band.
+The control was `909fefd1d6ce0038ca9473764b9e9965b6b234b9`. Both versions used the same tokenizer and streaming option. This test isolates the combined effect of changing packing and reading one batch ahead. This branch won all four prep pairs. The kit reported 1.310×. The result was outside the noise band.
 
 | Pair | First | Control prep | New prep | Control process | New process |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -34,7 +34,7 @@ The control was `909fefd1d6ce0038ca9473764b9e9965b6b234b9`. Both versions used t
 
 ## Matching output
 
-The additional [base](repro-base.json) and [branch](repro-sprint.json) launches ran the single command in the [manifest](../../submission.yaml) in 63.736 and 44.623 seconds respectively. The job staged the kit's checksum-verified input file before each command. A first download on a new machine can take longer.
+The additional [base](repro-base.json) and [branch](repro-sprint.json) launches ran the single command in the [manifest](../../submission.yaml) in 63.737 and 44.623 seconds respectively. Only the paired `run` comparisons used the staged input and checksum. Each `measure` command ran with a fresh scratch directory and an empty Hugging Face cache, including the time to download and prepare the input.
 
 All 22 launches matched the stock recording on the tokenizer, ordered input IDs, sequence lengths, 88 digest blocks, 22,345 packed rows and 91,192,683 tokens. The Arrow field types and training metadata matched after accounting for creation time and the local directory of the same tokenizer snapshot. The ordered content SHA-256 was `5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486`.
 
