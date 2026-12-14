@@ -2,7 +2,7 @@
 
 Team lead: @mdegoll
 
-[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-meta)
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-meta) · [Code](https://github.com/mdegoll/halo/tree/feat/opt-meta)
 
 Track `opt-meta` · Data processing · Public fork branch `feat/opt-meta` in `mdegoll/halo`
 
