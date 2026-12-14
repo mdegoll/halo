@@ -2,7 +2,7 @@
 
 Team lead: @mdegoll
 
-[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-mistral)
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-mistral) · [Code](https://github.com/mdegoll/halo/tree/feat/opt-mistral)
 
 Track `opt-mistral` · Data processing · Public fork branch `feat/opt-mistral` in `mdegoll/halo`
 
