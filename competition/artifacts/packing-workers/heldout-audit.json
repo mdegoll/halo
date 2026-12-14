@@ -1,0 +1,33 @@
+{
+  "model": "gemma",
+  "valid": true,
+  "results": {
+    "boundary-eos": {
+      "equal": true,
+      "source_rows": 2307,
+      "packed_rows": 213,
+      "token_ids": 27023,
+      "ordered_sha256": "cea5335d1437986e42f6551c707e7b0cf5eeb372ae064e9fcd9b023cb139f072",
+      "serial_sha256": "cea5335d1437986e42f6551c707e7b0cf5eeb372ae064e9fcd9b023cb139f072",
+      "source_sha256": "054377047d32cd7dd32c0b9908e81c237ce129ed5dc882f885c5fa1a93ae7193"
+    },
+    "boundary-no-eos": {
+      "equal": true,
+      "source_rows": 2307,
+      "packed_rows": 198,
+      "token_ids": 25127,
+      "ordered_sha256": "60556a9ce1cea037fcd611aaf5ca982be2d13a6eca7f1500c2257051ed1ae530",
+      "serial_sha256": "60556a9ce1cea037fcd611aaf5ca982be2d13a6eca7f1500c2257051ed1ae530",
+      "source_sha256": "054377047d32cd7dd32c0b9908e81c237ce129ed5dc882f885c5fa1a93ae7193"
+    },
+    "wikitext-2-raw-test": {
+      "equal": true,
+      "source_rows": 4358,
+      "packed_rows": 73,
+      "token_ids": 295172,
+      "ordered_sha256": "5c48513a1f0d246fa5a0a1427ad791fbbed2ac3e9b67e292dbaf340956188c05",
+      "serial_sha256": "5c48513a1f0d246fa5a0a1427ad791fbbed2ac3e9b67e292dbaf340956188c05",
+      "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+    }
+  }
+}

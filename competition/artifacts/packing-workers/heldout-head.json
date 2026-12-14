@@ -1,0 +1,253 @@
+{
+  "revision_role": "head",
+  "model": "gemma",
+  "cases": {
+    "boundary-eos": {
+      "output": {
+        "content_sha256": "cea5335d1437986e42f6551c707e7b0cf5eeb372ae064e9fcd9b023cb139f072",
+        "batch_digests": {
+          "0": [
+            "cea5335d1437986e"
+          ]
+        },
+        "digest_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "digest_block_rows": 256,
+        "rows": 213,
+        "tokens": 27023
+      },
+      "rows": 2307,
+      "source_sha256": "054377047d32cd7dd32c0b9908e81c237ce129ed5dc882f885c5fa1a93ae7193",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "metadata": {
+        "version": "1.0",
+        "preprocessed": true,
+        "model_name": "/study/public-models/gemma",
+        "tokenizer_vocab_size": 262144,
+        "rendered_chat_template": null,
+        "eos_token_ids": null,
+        "final_turn_closer_ids": null,
+        "max_length": 128,
+        "packed": true,
+        "packing_strategy": "bfd",
+        "train_on_completions_only": false,
+        "is_vlm": false,
+        "has_pixel_values": false,
+        "num_shards": 1,
+        "total_train_examples": 213,
+        "total_test_examples": 0,
+        "config": {
+          "model_name_or_path": "/study/public-models/gemma",
+          "max_length": 128,
+          "conversation_field": "prompt",
+          "system_prompt": null,
+          "model_supports_system_role": true,
+          "tools_field": null,
+          "reasoning_effort_field": null,
+          "interleaved_thinking": false,
+          "images_field": null,
+          "mode": "text",
+          "text_field": "text",
+          "append_eos": true,
+          "train_on_completions_only": false,
+          "assistant_message_template": null,
+          "pack_sequences": true,
+          "packing_strategy": "bfd",
+          "pad_token": null,
+          "eos_token": null,
+          "bos_token": null,
+          "chat_template": null,
+          "num_shards": 1,
+          "num_proc": 2,
+          "tokenizer_backend": "hf",
+          "trust_remote_code": false,
+          "is_vlm": false,
+          "min_pixels": null,
+          "max_pixels": null
+        }
+      }
+    },
+    "boundary-no-eos": {
+      "output": {
+        "content_sha256": "60556a9ce1cea037fcd611aaf5ca982be2d13a6eca7f1500c2257051ed1ae530",
+        "batch_digests": {
+          "0": [
+            "60556a9ce1cea037"
+          ]
+        },
+        "digest_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "digest_block_rows": 256,
+        "rows": 198,
+        "tokens": 25127
+      },
+      "rows": 2307,
+      "source_sha256": "054377047d32cd7dd32c0b9908e81c237ce129ed5dc882f885c5fa1a93ae7193",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "metadata": {
+        "version": "1.0",
+        "preprocessed": true,
+        "model_name": "/study/public-models/gemma",
+        "tokenizer_vocab_size": 262144,
+        "rendered_chat_template": null,
+        "eos_token_ids": null,
+        "final_turn_closer_ids": null,
+        "max_length": 128,
+        "packed": true,
+        "packing_strategy": "bfd",
+        "train_on_completions_only": false,
+        "is_vlm": false,
+        "has_pixel_values": false,
+        "num_shards": 1,
+        "total_train_examples": 198,
+        "total_test_examples": 0,
+        "config": {
+          "model_name_or_path": "/study/public-models/gemma",
+          "max_length": 128,
+          "conversation_field": "prompt",
+          "system_prompt": null,
+          "model_supports_system_role": true,
+          "tools_field": null,
+          "reasoning_effort_field": null,
+          "interleaved_thinking": false,
+          "images_field": null,
+          "mode": "text",
+          "text_field": "text",
+          "append_eos": false,
+          "train_on_completions_only": false,
+          "assistant_message_template": null,
+          "pack_sequences": true,
+          "packing_strategy": "bfd",
+          "pad_token": null,
+          "eos_token": null,
+          "bos_token": null,
+          "chat_template": null,
+          "num_shards": 1,
+          "num_proc": 2,
+          "tokenizer_backend": "hf",
+          "trust_remote_code": false,
+          "is_vlm": false,
+          "min_pixels": null,
+          "max_pixels": null
+        }
+      }
+    },
+    "wikitext-2-raw-test": {
+      "output": {
+        "content_sha256": "5c48513a1f0d246fa5a0a1427ad791fbbed2ac3e9b67e292dbaf340956188c05",
+        "batch_digests": {
+          "0": [
+            "5c48513a1f0d246f"
+          ]
+        },
+        "digest_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "digest_block_rows": 256,
+        "rows": 73,
+        "tokens": 295172
+      },
+      "rows": 4358,
+      "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "features": {
+        "input_ids": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "seq_lengths": {
+          "feature": {
+            "dtype": "int32",
+            "_type": "Value"
+          },
+          "_type": "List"
+        }
+      },
+      "metadata": {
+        "version": "1.0",
+        "preprocessed": true,
+        "model_name": "/study/public-models/gemma",
+        "tokenizer_vocab_size": 262144,
+        "rendered_chat_template": null,
+        "eos_token_ids": null,
+        "final_turn_closer_ids": null,
+        "max_length": 4096,
+        "packed": true,
+        "packing_strategy": "bfd",
+        "train_on_completions_only": false,
+        "is_vlm": false,
+        "has_pixel_values": false,
+        "num_shards": 1,
+        "total_train_examples": 73,
+        "total_test_examples": 0,
+        "config": {
+          "model_name_or_path": "/study/public-models/gemma",
+          "max_length": 4096,
+          "conversation_field": "prompt",
+          "system_prompt": null,
+          "model_supports_system_role": true,
+          "tools_field": null,
+          "reasoning_effort_field": null,
+          "interleaved_thinking": false,
+          "images_field": null,
+          "mode": "text",
+          "text_field": "text",
+          "append_eos": true,
+          "train_on_completions_only": false,
+          "assistant_message_template": null,
+          "pack_sequences": true,
+          "packing_strategy": "bfd",
+          "pad_token": null,
+          "eos_token": null,
+          "bos_token": null,
+          "chat_template": null,
+          "num_shards": 1,
+          "num_proc": 2,
+          "tokenizer_backend": "hf",
+          "trust_remote_code": false,
+          "is_vlm": false,
+          "min_pixels": null,
+          "max_pixels": null
+        }
+      }
+    }
+  },
+  "valid": true
+}

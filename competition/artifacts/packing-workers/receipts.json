@@ -1,0 +1,10 @@
+{
+  "cpu8-gemma": {
+    "id": "6b1cc747cc12545d65641fb8",
+    "flavor": "cpu-upgrade",
+    "minutes": 12,
+    "usd": "0.006",
+    "url": "https://huggingface.co/jobs/mdegoll/6b1cc747cc12545d65641fb8",
+    "status": "COMPLETED"
+  }
+}
