@@ -2,7 +2,7 @@
 
 Team lead: @mdegoll
 
-[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-gpt-oss)
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-gpt-oss) · [Code](https://github.com/mdegoll/halo/tree/feat/opt-gpt-oss)
 
 Track `opt-gpt-oss` · Data processing · Public fork branch `feat/opt-gpt-oss` in `mdegoll/halo`
 
