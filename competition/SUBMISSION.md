@@ -2,6 +2,8 @@
 
 Team lead: @mdegoll
 
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-gemma)
+
 Track `opt-gemma` · Data processing · Public fork branch `feat/opt-gemma` in `mdegoll/halo`
 
 The google/gemma-4-26B-A4B-it tokenizer produced 22,159 packed rows from 100,000 FineWeb-Edu documents. Median preparation fell from 29.4745 to 5.4805 seconds. Throughput rose from 3,393.0 to 18,246.9 input rows per second (5.377×). The reference kit timed four alternating pairs after a warm-up on each side. It used 16 pinned CPUs on one RTX PRO 6000 host. All 90,458,604 token IDs matched in order. Every document length matched too. We measured preparation through readback. We did not time training.
