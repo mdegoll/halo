@@ -1,0 +1,18 @@
+{
+  "frozen": {
+    "prep": "16.6945",
+    "child": "115.100995968999995",
+    "gain": 1.0,
+    "within_noise": true,
+    "wins": 0,
+    "reduction": 0.0
+  },
+  "layer": {
+    "prep": "11.3495",
+    "child": "109.007898340999875",
+    "gain": 1.4716846288624237,
+    "within_noise": false,
+    "wins": 4,
+    "reduction": 32.01653239090718
+  }
+}

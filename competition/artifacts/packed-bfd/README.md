@@ -1,6 +1,6 @@
 # Copy tokens when their final position is known
 
-These local CPU tests compare changes to the [two-worker implementation](../packing-workers/README.md) at `909fefd1d6ce0038ca9473764b9e9965b6b234b9`. They use the Nemotron 3.5 Lightning tokenizer and 100,000 FineWeb-Edu documents. The release branch has a separate result against stock Halo. This experiment has no official score.
+These local CPU tests compare changes to the [two-worker implementation](../packing-workers/README.md) at `909fefd1d6ce0038ca9473764b9e9965b6b234b9`. They use the Nemotron 3.5 Lightning tokenizer and 100,000 FineWeb-Edu documents. The release branch has a separate result against stock Halo. The [later benchmark](../nemotron-sprint/README.md) tested the combined changes on the competition host.
 
 ## Packing
 

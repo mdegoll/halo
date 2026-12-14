@@ -2,17 +2,19 @@
 
 Team lead: @mdegoll
 
-Experimental branch `feat/opt-nemotron-astra-sprint` for `opt-nemotron`, data processing. The private draft has no official score. The release candidate and its writeup remain at `909fefd1d6ce0038ca9473764b9e9965b6b234b9`.
+`opt-nemotron` · Data processing · Intended public branch `feat/opt-nemotron-astra-sprint`
+
+Halo prepared 100,000 FineWeb-Edu documents in 2.0455 seconds, down from 22.7385 seconds on stock Halo. The [reference benchmark](artifacts/nemotron-sprint/official-report.txt) measured **11.116× the throughput** on 16 pinned CPUs. Median process time went from 37.45 to 17.35 seconds. All 22 launches produced the same ordered tokens and document boundaries. This measures data preparation only.
 
 ## Method
 
-We stream a local Parquet file through Gigatoken and verify sample token IDs against nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. One reader decodes the next Parquet batch while two workers pack. The writer drains completed batches in order. The reader stops before the file closes, including on errors. Split and wrapped packing still use TRL.
+We stream a local Parquet file through Gigatoken and check sample token IDs against the [nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9) tokenizer. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. One reader decodes the next Parquet batch while two workers pack. The writer drains completed batches in order. The reader stops before the file closes, including on errors. Split and wrapped packing still use TRL.
 
-The [CPU pilot](artifacts/packed-bfd/README.md) compared packing and read-ahead separately. This draft combines both changes and adds explicit cleanup on failure. The pilot covers data preparation and readback. The logs and writeup for earlier experiments describe their original commits.
+In a [second comparison](artifacts/nemotron-sprint/README.md) on the same host, the previous two-worker stream took 2.6295 seconds and the new version took 2.006 seconds. The difference was outside the kit's noise band.
 
 ## Reproduce
 
-Use the pinned Halo image, a clean checkout and fresh scratch space. Run this command at `db5cca3f2f529557a50dc9c76d116469dfbbdb32` and on the experimental branch. The [manifest](submission.yaml) names the reference row, model revision and FineWeb-Edu input.
+Run the following command in `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` with fresh scratch space at `db5cca3f2f529557a50dc9c76d116469dfbbdb32` and on this branch. The [reproduction notes](reproduction/README.md) link the pinned inputs and both comparisons.
 
 ~~~bash
 HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16
@@ -24,7 +26,7 @@ We studied the public streaming and packing approaches of [James Begin](https://
 
 ## Platforms used
 
-Codex helped implement the changes. Local Docker ran the CPU checks. The earlier Hugging Face Jobs results belong to the release candidate.
+Codex helped implement and test the changes. Local Docker ran the CPU checks. One Hugging Face Jobs run used an RTX PRO 6000 host for 11 billed minutes.
 
 ## Acknowledgment
 

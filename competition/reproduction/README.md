@@ -1,6 +1,6 @@
 # Reproducing Nemotron 3.5 Lightning data preparation
 
-The release branch is [`feat/opt-nemotron`](https://github.com/mdegoll/halo/tree/feat/opt-nemotron/competition) in `mdegoll/halo`. Its [manifest](../submission.yaml) names the judged workload. The [article](../writeup/index.html) explains the result. The older files in `artifacts` describe earlier experiments at their own commits, including the previous mask candidate.
+The planned public branch is [`feat/opt-nemotron-astra-sprint`](https://github.com/mdegoll/halo/tree/feat/opt-nemotron-astra-sprint/competition) in `mdegoll/halo`. Its [manifest](../submission.yaml) names the judged workload. The [article](../writeup/index.html) explains the result. The older files in `artifacts` describe earlier experiments at their own commits, including the previous mask candidate.
 
 ## Full FineWeb comparison
 
@@ -11,11 +11,11 @@ export HF_HOME="$(mktemp -d)" REF_ROOT="$(mktemp -d)"
 HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py run nemotron-3.5-lightning-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 4 --root "$(mktemp -d)"
 ~~~
 
-For the comparison with serial packing, use `--base fd4a4fa20bc23dc2bdf8ac4f2335fdfc616b93cd` and a new root. To check a single launch, use the command in [the submission](../SUBMISSION.md) at both the original Halo revision and this branch. Each side needs fresh scratch space. The measured source is `2af342899b0f32df77afebc5036f577251fce8b0`. Only documentation and reproduction materials changed after that measurement.
+For the direct comparison with the earlier two-worker stream, use `--base 909fefd1d6ce0038ca9473764b9e9965b6b234b9` and a new root. To check one launch, use the command in [the submission](../SUBMISSION.md) at both the original Halo revision and this branch. Each side needs fresh scratch space. The job used the kit's verified input Parquet file and checksum sidecar. Leave the input directory empty to let the kit fetch the public input on first use. The measured source is `1e5a121f5faef02fe0bddd366527183085c49d28`. Changes after the measurement cover documentation, the manifest and benchmark records.
 
-The two clean launches agreed on the packed batch digest `1886f67c7816a4b2c59c0b9a4d8ec9d408d0d742ffee60a6d7a32db85728d055`. The ordered content digest was `5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486`. The [audit](../artifacts/packing-workers/rtx-verification.json) covers all 22 launches. It compares the ordered token IDs, lengths, Arrow field types and training metadata. Creation time and the local path to the same tokenizer snapshot can differ.
+The two clean launches agreed on the packed batch digest `1886f67c7816a4b2c59c0b9a4d8ec9d408d0d742ffee60a6d7a32db85728d055`. The ordered content digest was `5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486`. The [audit](../artifacts/nemotron-sprint/verification.json) covers all 22 launches. It compares the ordered token IDs, lengths, Arrow field types and training metadata. Creation time and the local path to the same tokenizer snapshot can differ.
 
-[All timing pairs](../artifacts/packing-workers/README.md) · [Raw archive](../artifacts/packing-workers/rtx-launches.tar.gz) · [Original result](../artifacts/packing-workers/official-result.json) · [Control result](../artifacts/packing-workers/serial-result.json) · [Checksums](../artifacts/packing-workers/SHA256SUMS)
+[All timing pairs](../artifacts/nemotron-sprint/README.md) · [Raw archive](../artifacts/nemotron-sprint/launches.tar.gz) · [Original result](../artifacts/nemotron-sprint/official-result.json) · [Control result](../artifacts/nemotron-sprint/current-result.json) · [Checksums](../artifacts/nemotron-sprint/SHA256SUMS)
 
 ## Three more inputs
 
@@ -31,7 +31,7 @@ To run on the original Halo checkout, keep a copy of this release at `$release`,
 PYTHONPATH=. HALO_STREAM_PACKED_TEXT=0 RAYON_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false python "$release/competition/reproduction/check_output.py"
 ~~~
 
-[Generated input code](check_output.py) · [Stored comparisons](../artifacts/packing-workers/heldout-audit.json) · [Release tests](checks.json)
+[Generated input code](check_output.py) · [Earlier reference comparisons](../artifacts/packing-workers/heldout-audit.json) · [Previous release tests](checks.json)
 
 ## Limits and licenses
 

@@ -1,0 +1,119 @@
+{
+  "sha256": "5a8b584903e007d7e78268f8c2a0be594245ccc98e6c1faa0ab5078b15e2298a",
+  "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "control": "909fefd1d6ce0038ca9473764b9e9965b6b234b9",
+  "entry": "1e5a121f5faef02fe0bddd366527183085c49d28",
+  "launches": 22,
+  "counts": {
+    "control": 5,
+    "entry": 11,
+    "base": 6
+  },
+  "model": {
+    "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cpu_count": 16,
+  "all_checks": true,
+  "data": {
+    "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5",
+    "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf"
+  },
+  "content": "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+  "blocks": 88,
+  "rows": 22345,
+  "tokens": 91192683,
+  "comparisons": {
+    "official": {
+      "gain": 11.116416659517087,
+      "noise": false,
+      "noise_margin": 0.021691532897245146,
+      "seconds": 292.21873934403993,
+      "base": {
+        "prep": [
+          23.134,
+          22.648,
+          22.829,
+          22.598
+        ],
+        "whole": [
+          37.7,
+          37.3,
+          37.6,
+          37.2
+        ],
+        "median": "22.7385",
+        "child": "37.45",
+        "rate": 4397.897138863529,
+        "cores": 11.462853920624354
+      },
+      "head": {
+        "prep": [
+          2.062,
+          2.031,
+          2.055,
+          2.036
+        ],
+        "whole": [
+          17.1,
+          17.2,
+          17.5,
+          17.5
+        ],
+        "median": "2.0455",
+        "child": "17.35",
+        "rate": 48888.85702130507,
+        "cores": 2.04431494319795
+      },
+      "wins": 4
+    },
+    "current": {
+      "gain": 1.310822332770209,
+      "noise": false,
+      "noise_margin": 0.01,
+      "seconds": 188.982188864029,
+      "base": {
+        "prep": [
+          2.617,
+          2.631,
+          2.631,
+          2.628
+        ],
+        "whole": [
+          17.5,
+          17.6,
+          17.6,
+          17.6
+        ],
+        "median": "2.6295",
+        "child": "17.6",
+        "rate": 38030.05611006111,
+        "cores": 2.12789813759027
+      },
+      "head": {
+        "prep": [
+          2.023,
+          2.01,
+          1.991,
+          2.002
+        ],
+        "whole": [
+          16.9,
+          16.8,
+          17.0,
+          16.9
+        ],
+        "median": "2.006",
+        "child": "16.9",
+        "rate": 49850.64686557224,
+        "cores": 2.0725341822356746
+      },
+      "wins": 4
+    }
+  },
+  "reproductions": {
+    "repro-base": 63.73663751001004,
+    "repro-sprint": 44.62270253000315
+  }
+}
