@@ -56,7 +56,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary
 <nav><a href="https://github.com/mdegoll/halo/blob/feat/opt-gpt-oss/halo/data/preprocessed/packed_parquet.py">Source</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-gpt-oss/competition/submission.yaml">Manifest</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-gpt-oss/competition/artifacts/packing-workers/official-report.txt">Reference report</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-gpt-oss/competition/reproduction/README.md">Reproduction guide</a></nav>
 <section>
 <h2>What the clock includes</h2>
-<p>The original GPT-OSS run spent a median of a median 15.8 seconds on its tokenization map and 4.5025 seconds on the separate filter. We read the source column once and passed retained documents straight to the packer.</p>
+<p>The original GPT-OSS run spent a median of 15.8 seconds on its tokenization map and 4.5025 seconds on the separate filter. We read the source column once and passed retained documents straight to the packer.</p>
 <p>The opt-in path reads just the text column from one local Parquet train split. It divides large batches into windows of up to 8 MiB, keeping a longer document whole. Gigatoken encodes the text. We insert the end-of-sequence token at each document boundary for this row.</p>
 <p>TRL groups the first 1,000 retained documents together. Counting before filtering could move a document into another batch and change the packed rows. We count after filtering and call Halo's existing best-fit decreasing packer with a limit of 4,096 tokens. Two packing threads can work on adjacent batches. The writer waits for the older batch even if the newer one finishes first. At most two packing calls are pending. The writer saves one Arrow stream without first saving a tokenized dataset.</p>
 <details><summary>Where original Halo spent time</summary>
@@ -81,7 +81,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary
 </section>
 <section>
 <h2>The second packing worker</h2>
-<p>On the same host we compared the selected version with the same stream with one packing worker. Two workers delivered 1.337× the throughput of serial packing on the same stream. They finished first in 4 of four pairs.</p>
+<p>On the same host and input stream, two packing workers delivered 1.337× the throughput of one and won all four pairs.</p>
 
 <div class="scroll"><table>
 <caption>Preparation in seconds</caption>
