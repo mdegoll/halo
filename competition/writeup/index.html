@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Packing Inkling 2 Small in parallel · Halo</title>
+<style>
+:root{--page:#fcfaf5;--text:#202724;--second:#525e5a;--accent:#006653;--line:#cfdbd5;--soft:#e5f0e9;--base:#767d7b}
+*{box-sizing:border-box}
+html{color:var(--text);background:var(--page);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0 auto;width:min(92%,860px);overflow-wrap:anywhere;padding:1.8rem 0 4rem}
+header,footer,nav{display:flex;gap:.6rem 1.1rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+header,footer,.label{font:600 .77rem/1.5 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+header{border-bottom:2px solid var(--text);padding:0 0 .85rem}
+footer{text-transform:none;border-top:1px solid var(--line);padding-top:1rem;margin-top:2.8rem}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.35rem,6vw,4.3rem);letter-spacing:-.043em;line-height:1.02;margin:2.1rem 0 1.3rem;max-width:22ch}
+h2{font-size:clamp(1.65rem,4vw,2.1rem);line-height:1.14;letter-spacing:-.023em;margin:0 0 1.12rem}
+p,li{max-width:76ch}p+p{margin-top:.83rem}li+li{margin-top:.52rem}
+section{border-top:1px solid var(--line);padding:1.65rem 0;margin-top:.9rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover,a:focus{color:#933619;text-decoration-thickness:2px}
+nav{justify-content:start;font-size:.9rem;margin:1.2rem 0}small,figcaption,.small{display:block;line-height:1.5;font-size:.86rem;color:var(--second)}
+.label{color:var(--accent)}.lede{font:1.29rem/1.43 Georgia,serif;max-width:60ch}
+figure{display:grid;grid-template-columns:1fr 2fr;gap:1.25rem;align-items:center;margin:1.65rem 0;background:var(--soft);padding:1.35rem}
+.gain{line-height:1.08;font-size:clamp(2.6rem,6.1vw,3.65rem);font-weight:530;color:var(--accent);letter-spacing:-.058em}
+.row{display:grid;grid-template-columns:7.3em 1fr 5.5em;align-items:center;gap:.45rem;margin:.36rem 0;font-size:.86rem}
+.row b{height:.78rem;background:var(--base);display:block}.row b.entry{background:var(--accent)}.row span:last-child{text-align:right}
+.scroll{overflow-x:auto;margin:1rem 0;max-width:100%}table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:.5rem .48rem}th{font-size:.88em;font-weight:600;color:var(--second)}
+td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+caption{text-align:left;font-weight:640;padding:0 0 .5rem}.loss{color:#8e370d;background:#ffeadc;font-weight:600}
+pre{padding:1rem;background:#202724;color:#f2fbf7;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.44}
+code{font: .85em/1.5 ui-monospace,Menlo,monospace}details{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}
+summary{cursor:pointer;color:var(--accent);font-weight:600}details[open] summary{margin-bottom:.8rem}
+@media(max-width:610px){html{font-size:16px}body{padding-top:1.1rem}figure{grid-template-columns:1fr;padding:1rem}td,th{padding:.5rem .28rem}table{font-size:.84rem}.row{grid-template-columns:6.7em 1fr 5.3em;gap:.35rem}section{padding:1.3rem 0}}
+@media print{body{width:100%;padding:0}html{font-size:11pt}figure,table,pre{break-inside:avoid}a{color:inherit}pre{color:var(--text);background:transparent;padding:0}}
+</style>
+</head>
+<body>
+<header><span>Halo &nbsp;/&nbsp; Data processing</span><span>opt-inkling</span></header>
+<main>
+<h1>Packing Inkling 2 Small in parallel</h1>
+<p class="lede">Halo prepared 100,000 FineWeb-Edu documents in 3.1695 seconds, down from 25.676 seconds. The packed rows matched across all four timed pairs.</p>
+<figure>
+<figcaption><div class="gain">8.099×</div>Preparation throughput<br>relative to original Halo</figcaption>
+<div><span class="label">Median preparation</span>
+<div class="row"><span>Original Halo</span><b class="" style="width:62.93%"></b><span>25.676 s</span></div>
+<div class="row"><span>Two workers</span><b class="entry" style="width:7.77%"></b><span>3.1695 s</span></div>
+<span class="label">Median launch to exit</span>
+<div class="row"><span>Original Halo</span><b class="" style="width:100.00%"></b><span>40.8 s</span></div>
+<div class="row"><span>Two workers</span><b class="entry" style="width:46.08%"></b><span>18.8 s</span></div></div>
+</figure>
+<p>Median throughput rose from 3,895.3 to 31,551.2 input rows per second. Loading the tokenizer and data, encoding, packing, writing and reopening the output all count toward preparation. Launch time also includes startup, hashing and exit. We did not time a training step.</p>
+<nav><a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/halo/data/preprocessed/packed_parquet.py">Source</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/submission.yaml">Manifest</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/official-report.txt">Reference report</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/reproduction/README.md">Reproduction guide</a></nav>
+<section>
+<h2>What changed after streaming</h2>
+<p>The original path spent a median 16.267 seconds mapping text to tokens and 4.931 seconds filtering the resulting dataset. We moved filtering into the stream. Could two threads pack consecutive batches without changing their order?</p>
+<p>The opt-in path reads just the text column from one local Parquet train split. It divides large batches into windows of up to 8 MiB, keeping a longer document whole. Gigatoken encodes the text. We insert the end-of-sequence token at each document boundary for this row.</p>
+<p>TRL groups the first 1,000 retained documents together. Counting before filtering could move a document into another batch and change the packed rows. We count after filtering and call Halo's existing best-fit decreasing packer with a limit of 4,096 tokens. Two packing threads can work on adjacent batches. The writer waits for the older batch even if the newer one finishes first. At most two packing calls are pending. The writer saves one Arrow stream without first saving a tokenized dataset.</p>
+<details><summary>Where original Halo spent time</summary>
+<table><caption>Median seconds per stage</caption><tbody><tr><th scope="row">Input</th><td>2.966</td></tr><tr><th scope="row">Tokenization map</th><td>16.267</td></tr><tr><th scope="row">Filter</th><td>4.931</td></tr><tr><th scope="row">Packing</th><td>1.1615</td></tr><tr><th scope="row">Write</th><td>0.2445</td></tr></tbody></table>
+<p class="small">These medians come from the four measured base launches. The preparation clock also includes work outside these stages. Adding separate medians will not reconstruct that clock.</p></details>
+</section>
+<section>
+<h2>Original Halo and the stream</h2>
+<p>Halo's reference kit ran on 16 pinned CPUs on a single RTX PRO 6000 Blackwell host. The reference row measures CPU work only. Each comparison used a cold launch for each side as a warm-up, then four timed pairs in alternating order. Each launch had a fresh copy of the same input.</p>
+
+<div class="scroll"><table>
+<caption>Preparation in seconds</caption>
+<thead><tr><th scope="col">Pair and order</th><th scope="col">Original Halo</th><th scope="col">Two workers</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Original Halo first</th><td>25.053</td><td>3.193</td></tr>
+<tr><th scope="row">2 · Two workers first</th><td>25.998</td><td>3.182</td></tr>
+<tr><th scope="row">3 · Original Halo first</th><td>26.516</td><td>3.129</td></tr>
+<tr><th scope="row">4 · Two workers first</th><td>25.354</td><td>3.157</td></tr>
+<tr><th scope="row">Median</th><td><b>25.676</b></td><td><b>3.1695</b></td></tr>
+</tbody></table></div>
+<p class="small">The ratio divides median rows per second for the two versions. We truncate that ratio to three decimal places. The reference report prints the kit's own precision.</p>
+</section>
+<section>
+<h2>The second packing worker</h2>
+<p>On the same host we compared the selected version with the same stream with one packing worker. Two workers delivered 1.361× the throughput of serial packing on the same stream. They finished first in 4 of four pairs.</p>
+
+<div class="scroll"><table>
+<caption>Preparation in seconds</caption>
+<thead><tr><th scope="col">Pair and order</th><th scope="col">Serial packing</th><th scope="col">Two workers</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Serial packing first</th><td>4.176</td><td>3.073</td></tr>
+<tr><th scope="row">2 · Two workers first</th><td>4.28</td><td>3.114</td></tr>
+<tr><th scope="row">3 · Serial packing first</th><td>4.17</td><td>3.062</td></tr>
+<tr><th scope="row">4 · Two workers first</th><td>4.207</td><td>3.083</td></tr>
+<tr><th scope="row">Median</th><td><b>4.1915</b></td><td><b>3.078</b></td></tr>
+</tbody></table></div>
+<p>The second worker cut median preparation from 4.1915 to 3.078 seconds. Inkling's short convolutions make document boundaries important. We checked each stored length alongside the tokens. We did not evaluate a model forward pass.</p>
+<p>The eight-CPU comparison fell inside the noise margin at 1.027×. In the repeat on four local CPUs, two workers won all four pairs at 1.229×.</p>
+<p class="small">Each ratio uses only the times from its own comparison. <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/serial-report.txt">Control report</a> · <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/README.md">All pairs and launch times</a></p>
+</section>
+<section>
+<h2>What matched</h2>
+<p>All 22 launches, including the warm-ups and two clean reproductions, agreed on 95,781,865 ordered token IDs and the lengths of the documents in 23,469 packed rows. We checked the Arrow field types, each block of rows and the training metadata. We allowed the creation time and the local path to the same tokenizer snapshot to differ.</p>
+<p>We repeated the output checks on the WikiText-2 raw test split and on 2,307 generated inputs with end-of-sequence insertion on and off. They cover nulls, empty strings, added tokens, Unicode and a document longer than the packing limit.</p>
+<p>With <code>HALO_STREAM_PACKED_TEXT=1</code> the encoder is Gigatoken 0.9.0 even though the saved configuration says <code>tokenizer_backend: hf</code>. Startup probes check selected strings against the model tokenizer. A mismatch stops the run. These checks cannot guarantee equality for unseen inputs. The path requires an unsharded raw-text train split.</p>
+<p>53 focused CPU tests passed for this source tree. A separate GPT-OSS routing-gradient assertion failed on the original Halo checkout and on this version in the local CPU image. <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/reproduction/checks.json">Test commands and outcomes</a></p>
+<nav><a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/rtx-verification.json">FineWeb checks</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/rtx-launches.tar.gz">Raw launch logs</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/SHA256SUMS">File hashes</a> <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/heldout-audit.json">Additional inputs</a></nav>
+</section>
+<section>
+<h2>Reproduce the comparison</h2>
+<p>Use the full history of <code>mdegoll/halo</code> on <a href="https://github.com/mdegoll/halo/tree/feat/opt-inkling/competition">feat/opt-inkling</a>. Run the following command from the root of a clean checkout in <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code> at the original <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml">Halo revision</a> and again at the submission. Give each checkout fresh <code>HF_HOME</code> and <code>REF_ROOT</code> directories outside the repository.</p>
+<pre><code>HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16</code></pre>
+<p>Compare <code>batch_digests_sha256</code> for the two launches. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/reproduction/README.md">reproduction guide</a> gives the four-pair command and the controls. Run the following command on the submission to check the additional inputs.</p>
+<pre><code>PYTHONPATH=. HALO_STREAM_PACKED_TEXT=1 RAYON_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false python competition/reproduction/check_output.py</code></pre>
+<details><summary>Revisions and digests</summary>
+<p>Original Halo &nbsp; <code>db5cca3f2f529557a50dc9c76d116469dfbbdb32</code></p>
+<p>Timed source &nbsp; <a href="https://github.com/mdegoll/halo/commit/dbb39c3678a1b9eee306a732d396038754e35b1c">dbb39c3678a1b9eee306a732d396038754e35b1c</a></p>
+<p>Direct control &nbsp; <a href="https://github.com/mdegoll/halo/commit/3d1185fbfd1e09cfb42a536aaedfcdf5119e8c5f">3d1185fbfd1e09cfb42a536aaedfcdf5119e8c5f</a></p>
+<p>Input file SHA-256 &nbsp; <code>6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf</code></p>
+<p>Batch digest SHA-256 &nbsp; <code>2876d98e55328484cd9777fbfa6d312017c6d5415e7bc39a44509c4afdd28d01</code></p>
+<p>Ordered content SHA-256 &nbsp; <code>c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed</code></p>
+</details>
+</section>
+<section>
+<h2>Materials and prior work</h2>
+<p>The model files come from <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c">thinkingmachines/Inkling-2-Small</a> at <code>885d78bfca61a7e9a498e33cfa7ad35850533b8c</code>. Only the tokenizer and configuration were needed. We did not train or distribute weights.</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/blob/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet">FineWeb-Edu, sample-10BT</a> at <code>87f09149ef4734204d70ed1d046ddc9ca3f2b8f9</code>. The <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml">Halo configuration</a> and <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/scripts/benchmarks/reference/rows.yaml">reference row</a> specify the workload.</li>
+<li><a href="https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet">WikiText-2 raw v1, test split</a> at <code>b08601e04326c79dfdd32d625aee71d232d685c3</code>. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/reproduction/check_output.py">replay script</a> generates the boundary cases. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/reproduction/checks.json">test record</a> also pins two Qwen fixtures used for separate CPU tests.</li>
+<li>Python 3.12.3, Transformers 5.24.1, Tokenizers 0.23.1, <a href="https://github.com/huggingface/datasets/tree/5.0.1">Datasets 5.0.1</a>, <a href="https://arrow.apache.org/docs/24.0/python/">PyArrow 24.0.0</a>, <a href="https://github.com/huggingface/trl/tree/v1.14.2">TRL 1.14.2</a>, <a href="https://github.com/scikit-hep/awkward">Awkward Array 2.12.0</a> and <a href="https://github.com/marcelroed/gigatoken">Gigatoken 0.9.0</a>.</li>
+</ul>
+<p><a href="https://huggingface.co/spaces/JamesBegin/halo-raw-text-bakes/blob/d6e4ebe352791a6130099e5328b86e7c15ae5305/README.md">James Begin</a> published the idea of streaming Parquet through parallel Gigatoken encoding and writing ordered Arrow output. We kept Halo's TRL packing decisions and publication checks. Our six entries share that work. The earlier mask experiment drew on <a href="https://github.com/tinygrad/tinygrad/blob/f6f1217593605960d4be2f3dc3227c92c1287b23/tinygrad/mixin/creation.py#L79-L86">tinygrad</a>. <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md">Karpathy's autoresearch</a> informed the fixed comparisons.</p>
+<p class="small">The <a href="https://github.com/whitecircle/halo/blob/db5cca3f2f529557a50dc9c76d116469dfbbdb32/LICENSE">Halo license</a> covers the changes to Halo. The article and separate reproduction materials use <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/writeup/LICENSE">Apache 2.0</a>. Third-party materials retain their original licenses.</p>
+</section>
+<section>
+<h2>Platforms used</h2>
+<p>Hugging Face Jobs provided the 16-CPU host for the reference comparison, the separate control and the clean reproductions. The RTX allocation billed 12 minutes. The total for the CPU and RTX instances in the linked receipts was <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/artifacts/packing-workers/receipts.json">$0.554496</a> before credits. Local Docker ran the output and regression checks. Modal ran the first CPU and RTX streaming tests for $0.75649971, including a failed startup, and the 1,048.001145-second serial comparison for $1.24469091 before credits. <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/reproduction/modal.md">Modal launcher and records</a>.</p>
+<p>GitHub hosts the Halo fork. Hugging Face provides the pinned files and this article. Codex assisted with implementation, tests and review. The <a href="https://github.com/mdegoll/halo/blob/feat/opt-inkling/competition/submission.yaml">manifest</a> lists the agent versions.</p>
+</section>
+</main>
+<footer><span>Team lead: @mdegoll</span><span>White Circle Halo Competition</span></footer>
+</body>
+</html>
