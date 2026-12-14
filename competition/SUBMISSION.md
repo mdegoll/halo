@@ -2,13 +2,15 @@
 
 Team lead: @mdegoll
 
+[Writeup](https://huggingface.co/spaces/mdegoll/halo-opt-inkling)
+
 Track `opt-inkling` · Data processing · Public fork branch `feat/opt-inkling` in `mdegoll/halo`
 
 The thinkingmachines/Inkling-2-Small tokenizer produced 23,469 packed rows from 100,000 FineWeb-Edu documents. Median preparation fell from 25.676 to 3.1695 seconds. Throughput rose from 3,895.3 to 31,551.2 input rows per second (8.099×). The reference kit timed four alternating pairs after a warm-up on each side. It used 16 pinned CPUs on one RTX PRO 6000 host. All 95,781,865 token IDs matched in order. Every document length matched too. We measured preparation through readback. We did not time training.
 
 We stream the Parquet text column through Gigatoken, count documents after filtering and write one Arrow file. Two workers call the existing TRL packer on independent batches. One writer drains them in source order. With `HALO_STREAM_PACKED_TEXT=1` the encoder is Gigatoken even when the configuration records `tokenizer_backend: hf`. The stream requires one local raw-text train split. A probe mismatch stops preparation.
 
-Two workers delivered 1.361× the throughput of serial packing on the same stream. They finished first in 4 of four pairs.
+On the same host and input stream, two packing workers delivered 1.361× the throughput of one and won all four pairs.
 
 [Original comparison](artifacts/packing-workers/official-report.txt) · [Control](artifacts/packing-workers/serial-report.txt) · [Raw logs](artifacts/packing-workers/rtx-launches.tar.gz) · [Checks](artifacts/packing-workers/rtx-verification.json) · [Article](writeup/index.html)
 
