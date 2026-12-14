@@ -82,7 +82,7 @@ finetune:
   - 'OpenAI Codex: GPT-6.3-Astra'
   eval_command: python -B -m competition.workflows.sales_cloud.evidence_fit.reproduce eval
   eval_data: https://huggingface.co/datasets/mdegoll/halo-inkling-evidence-data/blob/main/data/evaluation.jsonl
-  post: ''
+  post: "https://x.com/michaeldegoll/status/2132368457807335738"
 partner:
   used: Modal ran one H200 per job. Gross charges before credits were USD 1.13864351 for training and the
     original comparison, USD 1.13523287 for the three-seed replay and USD 2.31700268 for the earlier control
@@ -90,7 +90,7 @@ partner:
     committed readbacks and assertion checks.
   url: https://huggingface.co/spaces/mdegoll/halo-inkling-evidence
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - competition/trajectories.tar.gz
 builds_on:

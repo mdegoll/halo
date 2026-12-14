@@ -4,7 +4,7 @@ Team lead: @mdegoll
 
 - Track: `ft-inkling` · Model: [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9) · Best-use track: Modal
 - Branch of the public fork that holds the final code: [feat/inkling-evidence](https://github.com/mdegoll/halo/tree/feat/inkling-evidence)
-- [Writeup and demo](https://huggingface.co/spaces/mdegoll/halo-inkling-evidence) · [Adapter](https://huggingface.co/mdegoll/halo-inkling-evidence) · [Dataset](https://huggingface.co/datasets/mdegoll/halo-inkling-evidence-data) · [Code and raw results](workflows/sales_cloud/evidence_fit/) · [Scoped sessions](trajectories.tar.gz)
+- [Writeup and demo](https://huggingface.co/spaces/mdegoll/halo-inkling-evidence) · [Post on X](https://x.com/michaeldegoll/status/2132368457807335738) · [Adapter](https://huggingface.co/mdegoll/halo-inkling-evidence) · [Dataset](https://huggingface.co/datasets/mdegoll/halo-inkling-evidence-data) · [Code and raw results](workflows/sales_cloud/evidence_fit/) · [Scoped sessions](trajectories.tar.gz)
 
 ## What changed and why
 
