@@ -1,0 +1,158 @@
+{
+  "checked_utc": "2026-12-12T04:20:51.479414+00:00",
+  "org_id": "00DSv00000H8uODMAZ",
+  "source_sha256": {
+    "EfCatalogQuarantine": "c1e75888d9bcb3081600141da421419a1d7230365014ef7bd156f257eb7f48ad",
+    "EfOnboardingHandoff": "ae556b5cf6143e2a71fa070ae5048b51637b2c2411be90be73389c94a23a640a",
+    "EfWorkflowProfile": "935a84a92cc07c7649a264749e04d995ebcd6b4aec8a123e7a7d914767c0e6a4"
+  },
+  "accounts_verified_before_and_after": 32,
+  "selectors_verified_before_and_after": 2,
+  "remaining_temporary_accounts": 0,
+  "before_sha256": "d9b7eae04022be2ca5cb8faac93b2156744d13fa620972dc6439dcea3c1caa14",
+  "after_sha256": "d9b7eae04022be2ca5cb8faac93b2156744d13fa620972dc6439dcea3c1caa14",
+  "runs_by_apex_sha256": {
+    "dd6eceb9a572838027040e3e9acc55f624323dba6a0b498fb5ca92242cae8246": {
+      "uses": [
+        {
+          "id": "287cbc6fe9e9ccd5888a",
+          "kind": "reference"
+        },
+        {
+          "id": "287cbc6fe9e9ccd5888a",
+          "kind": "model",
+          "arm": "fit"
+        }
+      ],
+      "outcome": "passed"
+    },
+    "6a3541788257f4b955dff8f261ea5d57164e2474d70afec887b30f2e4f14b663": {
+      "uses": [
+        {
+          "id": "287cbc6fe9e9ccd5888a",
+          "kind": "rival"
+        }
+      ],
+      "outcome": "Parent value mismatch"
+    },
+    "bd9d361444a5e66d0259a682786a276b7c9465a8570c03962f636940c47db561": {
+      "uses": [
+        {
+          "id": "2f2ce3ededa17dd7442a",
+          "kind": "reference"
+        },
+        {
+          "id": "2f2ce3ededa17dd7442a",
+          "kind": "model",
+          "arm": "fit"
+        }
+      ],
+      "outcome": "passed"
+    },
+    "24ce75d53d742d31a4ca8520e3505080db5f44dcaf65ab37acf9d67babe08c7c": {
+      "uses": [
+        {
+          "id": "2f2ce3ededa17dd7442a",
+          "kind": "rival"
+        }
+      ],
+      "outcome": "Subsidiary value mismatch"
+    },
+    "06f691956a48479daa5e974d8353716e37e583bc7e2ae422fb870a71c9a77351": {
+      "uses": [
+        {
+          "id": "cbef5840927bc12c28c4",
+          "kind": "reference"
+        },
+        {
+          "id": "cbef5840927bc12c28c4",
+          "kind": "model",
+          "arm": "fixed"
+        },
+        {
+          "id": "cbef5840927bc12c28c4",
+          "kind": "model",
+          "arm": "fit"
+        }
+      ],
+      "outcome": "passed"
+    },
+    "2220d62440483e2674367b0383485c138daa0433aef78590a267d663c70794c9": {
+      "uses": [
+        {
+          "id": "cbef5840927bc12c28c4",
+          "kind": "rival"
+        }
+      ],
+      "outcome": "Parent value mismatch"
+    },
+    "4635a6c221a8ead3c5d66b4824d23a74fc87d1b0b0f1cca034255ee7f99408ae": {
+      "uses": [
+        {
+          "id": "fe0175671b4fe72ec2fa",
+          "kind": "reference"
+        },
+        {
+          "id": "fe0175671b4fe72ec2fa",
+          "kind": "model",
+          "arm": "base"
+        },
+        {
+          "id": "fe0175671b4fe72ec2fa",
+          "kind": "model",
+          "arm": "fit"
+        }
+      ],
+      "outcome": "passed"
+    },
+    "57d3edb7e5a4540d6d28f3309abc085abb17169f61490dd14043de06885147a7": {
+      "uses": [
+        {
+          "id": "fe0175671b4fe72ec2fa",
+          "kind": "rival"
+        }
+      ],
+      "outcome": "Subsidiary value mismatch"
+    },
+    "6c00d3e7e43091945e68478a1d5a5fb0973c95b0cf6e81d6082ccf2028aeedbe": {
+      "uses": [
+        {
+          "id": "287cbc6fe9e9ccd5888a",
+          "kind": "model",
+          "arm": "base"
+        },
+        {
+          "id": "287cbc6fe9e9ccd5888a",
+          "kind": "model",
+          "arm": "fixed"
+        }
+      ],
+      "outcome": "Subsidiary value mismatch"
+    },
+    "5c7587ccf1dbab87564d9b28cc925c9715b68564ac3c41da99f155558d95f2bd": {
+      "uses": [
+        {
+          "id": "2f2ce3ededa17dd7442a",
+          "kind": "model",
+          "arm": "base"
+        },
+        {
+          "id": "2f2ce3ededa17dd7442a",
+          "kind": "model",
+          "arm": "fixed"
+        }
+      ],
+      "outcome": "Parent value mismatch"
+    },
+    "8869906d23e9e5c770021c666102bcdfa181a6e30a1167b9f91cc3f7ddf58f56": {
+      "uses": [
+        {
+          "id": "fe0175671b4fe72ec2fa",
+          "kind": "model",
+          "arm": "fixed"
+        }
+      ],
+      "outcome": "Subsidiary value mismatch"
+    }
+  }
+}

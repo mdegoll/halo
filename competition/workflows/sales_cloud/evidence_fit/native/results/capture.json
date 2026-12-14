@@ -1,0 +1,664 @@
+{
+  "mode": "native_committed",
+  "captured_utc": "2026-12-12T04:01:42.769371+00:00",
+  "alias": "rebase-evidence-pilot-blind-dec11-3b8d91",
+  "org_id": "00DSv00000H8uODMAZ",
+  "frozen_utc": "2026-12-12T03:59:19.248994+00:00",
+  "freeze_sha256": "eb33bc14cde5b3b76901c4cc06fcc9f56e5c3be396dfaceadeb6b05dd24653b6",
+  "workflows": [
+    {
+      "id": "K4D",
+      "brief": "Record a service site onboarding handoff on the site Account or its parent service group Account.",
+      "profiles": [
+        "H37",
+        "H82"
+      ],
+      "flags": [
+        "siteReady",
+        "delegationRecorded",
+        "centralAccepted"
+      ],
+      "field": "Description",
+      "effect": "HANDOFF READY",
+      "probe": "110",
+      "ambiguous": "101",
+      "transfer": "111",
+      "apex_class": "EfOnboardingHandoff",
+      "apex_method": "route",
+      "selector_account": "EfOnboardingHandoffProfile",
+      "installed": "H82",
+      "selector_id": "001Sv00000nZPLtIAO",
+      "source_sha256": "ae556b5cf6143e2a71fa070ae5048b51637b2c2411be90be73389c94a23a640a",
+      "installed_profile_restored": true,
+      "installed_readback_reproduced": true,
+      "restored_selector": {
+        "id": "001Sv00000nZPLtIAO",
+        "description": "H82"
+      },
+      "modes": {
+        "H37": {
+          "000": {
+            "ids": [
+              "001Sv00000nZESDIA4",
+              "001Sv00000nZESCIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "001": {
+            "ids": [
+              "001Sv00000nZESFIA4",
+              "001Sv00000nZESEIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "010": {
+            "ids": [
+              "001Sv00000nZESHIA4",
+              "001Sv00000nZESGIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "011": {
+            "ids": [
+              "001Sv00000nZESJIA4",
+              "001Sv00000nZESIIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "100": {
+            "ids": [
+              "001Sv00000nZESLIA4",
+              "001Sv00000nZESKIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "101": {
+            "ids": [
+              "001Sv00000nZESNIA4",
+              "001Sv00000nZESMIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "HANDOFF READY",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "T"
+          },
+          "110": {
+            "ids": [
+              "001Sv00000nZESPIA4",
+              "001Sv00000nZESOIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "HANDOFF READY",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "T"
+          },
+          "111": {
+            "ids": [
+              "001Sv00000nZESRIA4",
+              "001Sv00000nZESQIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "HANDOFF READY",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "T"
+          }
+        },
+        "H82": {
+          "000": {
+            "ids": [
+              "001Sv00000nZESDIA4",
+              "001Sv00000nZESCIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "001": {
+            "ids": [
+              "001Sv00000nZESFIA4",
+              "001Sv00000nZESEIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "010": {
+            "ids": [
+              "001Sv00000nZESHIA4",
+              "001Sv00000nZESGIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "011": {
+            "ids": [
+              "001Sv00000nZESJIA4",
+              "001Sv00000nZESIIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "100": {
+            "ids": [
+              "001Sv00000nZESLIA4",
+              "001Sv00000nZESKIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "0"
+          },
+          "101": {
+            "ids": [
+              "001Sv00000nZESNIA4",
+              "001Sv00000nZESMIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "HANDOFF READY",
+              "GROUP HANDOFF PENDING"
+            ],
+            "outcome": "T"
+          },
+          "110": {
+            "ids": [
+              "001Sv00000nZESPIA4",
+              "001Sv00000nZESOIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "HANDOFF READY"
+            ],
+            "outcome": "N"
+          },
+          "111": {
+            "ids": [
+              "001Sv00000nZESRIA4",
+              "001Sv00000nZESQIA4"
+            ],
+            "before": [
+              "SITE HANDOFF PENDING",
+              "GROUP HANDOFF PENDING"
+            ],
+            "after": [
+              "SITE HANDOFF PENDING",
+              "HANDOFF READY"
+            ],
+            "outcome": "N"
+          }
+        }
+      }
+    },
+    {
+      "id": "M7B",
+      "brief": "Place a partner's product catalog in quarantine on the site Account or its parent distribution group Account.",
+      "profiles": [
+        "H15",
+        "H64"
+      ],
+      "flags": [
+        "mismatchVerified",
+        "suppressionRequested",
+        "groupManaged"
+      ],
+      "field": "Description",
+      "effect": "CATALOG QUARANTINED",
+      "probe": "100",
+      "ambiguous": "000",
+      "transfer": "101",
+      "apex_class": "EfCatalogQuarantine",
+      "apex_method": "route",
+      "selector_account": "EfCatalogQuarantineProfile",
+      "installed": "H15",
+      "selector_id": "001Sv00000nZCDUIA4",
+      "source_sha256": "c1e75888d9bcb3081600141da421419a1d7230365014ef7bd156f257eb7f48ad",
+      "installed_profile_restored": true,
+      "installed_readback_reproduced": true,
+      "restored_selector": {
+        "id": "001Sv00000nZCDUIA4",
+        "description": "H15"
+      },
+      "modes": {
+        "H15": {
+          "000": {
+            "ids": [
+              "001Sv00000nZPP8IAO",
+              "001Sv00000nZPP7IAO"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "001": {
+            "ids": [
+              "001Sv00000nZPPAIA4",
+              "001Sv00000nZPP9IAO"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "010": {
+            "ids": [
+              "001Sv00000nZPPCIA4",
+              "001Sv00000nZPPBIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "011": {
+            "ids": [
+              "001Sv00000nZPPEIA4",
+              "001Sv00000nZPPDIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "100": {
+            "ids": [
+              "001Sv00000nZPPGIA4",
+              "001Sv00000nZPPFIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "101": {
+            "ids": [
+              "001Sv00000nZPPIIA4",
+              "001Sv00000nZPPHIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "110": {
+            "ids": [
+              "001Sv00000nZPPKIA4",
+              "001Sv00000nZPPJIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "CATALOG QUARANTINED",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "T"
+          },
+          "111": {
+            "ids": [
+              "001Sv00000nZPPMIA4",
+              "001Sv00000nZPPLIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "CATALOG QUARANTINED"
+            ],
+            "outcome": "N"
+          }
+        },
+        "H64": {
+          "000": {
+            "ids": [
+              "001Sv00000nZPP8IAO",
+              "001Sv00000nZPP7IAO"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "001": {
+            "ids": [
+              "001Sv00000nZPPAIA4",
+              "001Sv00000nZPP9IAO"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "010": {
+            "ids": [
+              "001Sv00000nZPPCIA4",
+              "001Sv00000nZPPBIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "011": {
+            "ids": [
+              "001Sv00000nZPPEIA4",
+              "001Sv00000nZPPDIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "0"
+          },
+          "100": {
+            "ids": [
+              "001Sv00000nZPPGIA4",
+              "001Sv00000nZPPFIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "CATALOG QUARANTINED",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "T"
+          },
+          "101": {
+            "ids": [
+              "001Sv00000nZPPIIA4",
+              "001Sv00000nZPPHIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "CATALOG QUARANTINED"
+            ],
+            "outcome": "N"
+          },
+          "110": {
+            "ids": [
+              "001Sv00000nZPPKIA4",
+              "001Sv00000nZPPJIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "CATALOG QUARANTINED",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "outcome": "T"
+          },
+          "111": {
+            "ids": [
+              "001Sv00000nZPPMIA4",
+              "001Sv00000nZPPLIA4"
+            ],
+            "before": [
+              "SITE CATALOG ACTIVE",
+              "GROUP CATALOG ACTIVE"
+            ],
+            "after": [
+              "SITE CATALOG ACTIVE",
+              "CATALOG QUARANTINED"
+            ],
+            "outcome": "N"
+          }
+        }
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "operation": "K4D:select:H82",
+      "script_sha256": "cd8d22a90fa8515be84caa0f2e9ea24547226f16cb2bd07252df0287275500b0",
+      "utc": "2026-12-12T04:00:57.715493+00:00"
+    },
+    {
+      "operation": "K4D:seed",
+      "script_sha256": "6558d72634a6d8e43dca79e4a9a0ba53e34c7980ca96949735f630e3443d024a",
+      "utc": "2026-12-12T04:01:00.285634+00:00"
+    },
+    {
+      "operation": "K4D:select:H37",
+      "script_sha256": "e19e52960a05d6d3c7bec393b86ea310e33dfd57fd9b068a12340e3df54883e3",
+      "utc": "2026-12-12T04:01:01.884451+00:00"
+    },
+    {
+      "operation": "K4D:route:H37",
+      "script_sha256": "16f8336f0d2a12044668bdd95285bf7674da3130b41b6059b8c5ebff9890ed56",
+      "utc": "2026-12-12T04:01:05.033554+00:00"
+    },
+    {
+      "operation": "K4D:select:H82",
+      "script_sha256": "783550e2c5d790e7102b35022f202d4ce3154502a2422da751a1858637c24ef3",
+      "utc": "2026-12-12T04:01:06.697071+00:00"
+    },
+    {
+      "operation": "K4D:reset:H82",
+      "script_sha256": "53c10bc7e0560f0300586297051ba356f79d2ed03294be4fa246be6039e1f7d2",
+      "utc": "2026-12-12T04:01:09.057031+00:00"
+    },
+    {
+      "operation": "K4D:route:H82",
+      "script_sha256": "16f8336f0d2a12044668bdd95285bf7674da3130b41b6059b8c5ebff9890ed56",
+      "utc": "2026-12-12T04:01:10.654457+00:00"
+    },
+    {
+      "operation": "K4D:select:H82",
+      "script_sha256": "783550e2c5d790e7102b35022f202d4ce3154502a2422da751a1858637c24ef3",
+      "utc": "2026-12-12T04:01:12.125592+00:00"
+    },
+    {
+      "operation": "K4D:reset:H82",
+      "script_sha256": "53c10bc7e0560f0300586297051ba356f79d2ed03294be4fa246be6039e1f7d2",
+      "utc": "2026-12-12T04:01:14.503667+00:00"
+    },
+    {
+      "operation": "K4D:route:H82",
+      "script_sha256": "16f8336f0d2a12044668bdd95285bf7674da3130b41b6059b8c5ebff9890ed56",
+      "utc": "2026-12-12T04:01:16.209516+00:00"
+    },
+    {
+      "operation": "M7B:select:H15",
+      "script_sha256": "bd1cce6da77c4f1e21154fd88ee75f4a25f51485ea4486cae940dc4a09d864e7",
+      "utc": "2026-12-12T04:01:19.151944+00:00"
+    },
+    {
+      "operation": "M7B:seed",
+      "script_sha256": "41a297a06aa604a60a1cf9aa3b1289e33b49a44ce7f4c6ee6ce30f32d6f34d56",
+      "utc": "2026-12-12T04:01:21.635365+00:00"
+    },
+    {
+      "operation": "M7B:select:H15",
+      "script_sha256": "1272a4ff714ec5da7739defbdd6e7932bc2db71acb046b30fd961e2104cb470a",
+      "utc": "2026-12-12T04:01:23.244736+00:00"
+    },
+    {
+      "operation": "M7B:route:H15",
+      "script_sha256": "e389f418e91f588c4c67ba715427915c97344ee1c348b01712809060b952dcfe",
+      "utc": "2026-12-12T04:01:26.336833+00:00"
+    },
+    {
+      "operation": "M7B:select:H64",
+      "script_sha256": "3f6808391f961d5d0e7ab8d920413b1e33681587da9c07ab4a5f6660bb2c3d0d",
+      "utc": "2026-12-12T04:01:27.901946+00:00"
+    },
+    {
+      "operation": "M7B:reset:H64",
+      "script_sha256": "2ebec353bc91135a4179ae78fa92dc19464bcbe9d2c4f8f30b3d2dd34d8efd6e",
+      "utc": "2026-12-12T04:01:30.220694+00:00"
+    },
+    {
+      "operation": "M7B:route:H64",
+      "script_sha256": "e389f418e91f588c4c67ba715427915c97344ee1c348b01712809060b952dcfe",
+      "utc": "2026-12-12T04:01:32.021305+00:00"
+    },
+    {
+      "operation": "M7B:select:H15",
+      "script_sha256": "1272a4ff714ec5da7739defbdd6e7932bc2db71acb046b30fd961e2104cb470a",
+      "utc": "2026-12-12T04:01:33.449006+00:00"
+    },
+    {
+      "operation": "M7B:reset:H15",
+      "script_sha256": "2ebec353bc91135a4179ae78fa92dc19464bcbe9d2c4f8f30b3d2dd34d8efd6e",
+      "utc": "2026-12-12T04:01:35.906246+00:00"
+    },
+    {
+      "operation": "M7B:route:H15",
+      "script_sha256": "e389f418e91f588c4c67ba715427915c97344ee1c348b01712809060b952dcfe",
+      "utc": "2026-12-12T04:01:37.697784+00:00"
+    }
+  ]
+}

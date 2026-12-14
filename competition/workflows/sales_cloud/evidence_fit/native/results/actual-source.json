@@ -1,0 +1,17 @@
+{
+  "EfCatalogQuarantine": {
+    "tooling_id": "01pSv00000FA5KLIA1",
+    "body": "public with sharing class EfCatalogQuarantine {\n    public static void route(Id siteId, Id groupId, Boolean mismatchVerified, Boolean suppressionRequested, Boolean groupManaged) {\n        EfWorkflowProfile.requireParent(siteId, groupId);\n        String profile = EfWorkflowProfile.readProfile('EfCatalogQuarantineProfile');\n        if (profile != 'H15' && profile != 'H64') {\n            throw new EfWorkflowProfile.InvalidWorkflowException('Unknown catalog quarantine profile');\n        }\n        if (mismatchVerified && (suppressionRequested || profile == 'H64')) {\n            Id destination = groupManaged ? groupId : siteId;\n            update new Account(Id = destination, Description = 'CATALOG QUARANTINED');\n        }\n    }\n}",
+    "sha256": "c1e75888d9bcb3081600141da421419a1d7230365014ef7bd156f257eb7f48ad"
+  },
+  "EfOnboardingHandoff": {
+    "tooling_id": "01pSv00000FA5KMIA1",
+    "body": "public with sharing class EfOnboardingHandoff {\n    public static void route(Id siteId, Id groupId, Boolean siteReady, Boolean delegationRecorded, Boolean centralAccepted) {\n        EfWorkflowProfile.requireParent(siteId, groupId);\n        String profile = EfWorkflowProfile.readProfile('EfOnboardingHandoffProfile');\n        Id destination;\n        switch on profile {\n            when 'H37' {\n                if (siteReady && (delegationRecorded || centralAccepted)) {\n                    destination = siteId;\n                }\n            }\n            when 'H82' {\n                if (siteReady && delegationRecorded) {\n                    destination = groupId;\n                } else if (siteReady && centralAccepted) {\n                    destination = siteId;\n                }\n            }\n            when else {\n                throw new EfWorkflowProfile.InvalidWorkflowException('Unknown onboarding profile');\n            }\n        }\n        if (destination != null) {\n            update new Account(Id = destination, Description = 'HANDOFF READY');\n        }\n    }\n}",
+    "sha256": "ae556b5cf6143e2a71fa070ae5048b51637b2c2411be90be73389c94a23a640a"
+  },
+  "EfWorkflowProfile": {
+    "tooling_id": "01pSv00000FA5KNIA1",
+    "body": "public with sharing class EfWorkflowProfile {\n    public class InvalidWorkflowException extends Exception {}\n\n    public static String readProfile(String selectorName) {\n        List<Account> selectors = [\n            SELECT Description FROM Account\n            WHERE Name = :selectorName AND ParentId = null\n            LIMIT 2\n        ];\n        if (selectors.size() != 1) {\n            throw new InvalidWorkflowException('Expected one workflow profile selector');\n        }\n        return selectors[0].Description;\n    }\n\n    public static void requireParent(Id siteId, Id groupId) {\n        Account site = [SELECT ParentId FROM Account WHERE Id = :siteId];\n        if (groupId == null || site.ParentId != groupId) {\n            throw new InvalidWorkflowException('The site is not linked to the supplied parent');\n        }\n    }\n}",
+    "sha256": "935a84a92cc07c7649a264749e04d995ebcd6b4aec8a123e7a7d914767c0e6a4"
+  }
+}

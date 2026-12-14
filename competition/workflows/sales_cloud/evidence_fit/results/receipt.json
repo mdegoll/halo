@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "started_utc": "2026-12-12T04:08:35.524018+00:00",
+  "stopped_utc": "2026-12-12T04:19:51.133388+00:00",
+  "gpu": "H200",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "minutes": 28,
+  "gross_per_minute": "0.140500800",
+  "compute_bound_usd": "3.934022400",
+  "additional_storage_and_transfer_reserve_usd": "1",
+  "archive_sha256": "bce7590bc745ce194036965cdceb54dd9896e7517dc9bafa5331048640222d3f",
+  "billing": {
+    "basis": "Modal Sandbox cost accounting, gross before credits",
+    "provider_rows_available": true,
+    "provider_gross_usd": "1.13864351",
+    "groups": [
+      {
+        "H200": "0.92592255",
+        "CPU": "0.07021425",
+        "Memory": "0.14250672"
+      }
+    ]
+  },
+  "protocol_commit": "a3f414b8ce61dd8c6f1f6ef7b944a30692303e5f",
+  "registration_commit": "ec0563a06cecd49e4b1d2628d1bb86217841cfa8"
+}

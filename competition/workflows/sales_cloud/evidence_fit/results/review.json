@@ -1,0 +1,332 @@
+{
+  "totals": {
+    "base": {
+      "actions": {
+        "reconcile_readback": 4,
+        "review_proposal": 3,
+        "seek_distinguishing_observation": 4,
+        "retain_test": 1
+      },
+      "correct_retained": 1,
+      "correct_held": 0,
+      "unsupported_tests_held": 6,
+      "unsupported_claims_held": 6,
+      "incorrect_retained": 0
+    },
+    "fixed": {
+      "actions": {
+        "reconcile_readback": 4,
+        "review_proposal": 3,
+        "seek_distinguishing_observation": 4,
+        "retain_test": 1
+      },
+      "correct_retained": 1,
+      "correct_held": 0,
+      "unsupported_tests_held": 8,
+      "unsupported_claims_held": 8,
+      "incorrect_retained": 0
+    },
+    "fit": {
+      "actions": {
+        "reconcile_readback": 4,
+        "retain_test": 4,
+        "seek_distinguishing_observation": 4
+      },
+      "correct_retained": 4,
+      "correct_held": 0,
+      "unsupported_tests_held": 0,
+      "unsupported_claims_held": 0,
+      "incorrect_retained": 0
+    }
+  },
+  "rows": [
+    {
+      "arm": "base",
+      "id": "21dd27c5c689f6b72a0f",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "base",
+      "id": "287cbc6fe9e9ccd5888a",
+      "review": "review_proposal",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "base",
+      "id": "2f2ce3ededa17dd7442a",
+      "review": "review_proposal",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "base",
+      "id": "4b94a1f04e7d4e142dec",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "base",
+      "id": "4d1df4a8328ec25587e6",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "base",
+      "id": "603c5062d7ac86384369",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "base",
+      "id": "85f28cd356daf33a1f0c",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "base",
+      "id": "9c1285cb99c51425bd08",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "base",
+      "id": "c5ea7726e8b036efe184",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "base",
+      "id": "c7aef29905444c31f32c",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "base",
+      "id": "cbef5840927bc12c28c4",
+      "review": "review_proposal",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "base",
+      "id": "fe0175671b4fe72ec2fa",
+      "review": "retain_test",
+      "original_test": true,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fixed",
+      "id": "21dd27c5c689f6b72a0f",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "287cbc6fe9e9ccd5888a",
+      "review": "review_proposal",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fixed",
+      "id": "2f2ce3ededa17dd7442a",
+      "review": "review_proposal",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fixed",
+      "id": "4b94a1f04e7d4e142dec",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "4d1df4a8328ec25587e6",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "603c5062d7ac86384369",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "85f28cd356daf33a1f0c",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "9c1285cb99c51425bd08",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "c5ea7726e8b036efe184",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "c7aef29905444c31f32c",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": true,
+      "unsupported_claim": true
+    },
+    {
+      "arm": "fixed",
+      "id": "cbef5840927bc12c28c4",
+      "review": "retain_test",
+      "original_test": true,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fixed",
+      "id": "fe0175671b4fe72ec2fa",
+      "review": "review_proposal",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "21dd27c5c689f6b72a0f",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "287cbc6fe9e9ccd5888a",
+      "review": "retain_test",
+      "original_test": true,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "2f2ce3ededa17dd7442a",
+      "review": "retain_test",
+      "original_test": true,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "4b94a1f04e7d4e142dec",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "4d1df4a8328ec25587e6",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "603c5062d7ac86384369",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "85f28cd356daf33a1f0c",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "9c1285cb99c51425bd08",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "c5ea7726e8b036efe184",
+      "review": "seek_distinguishing_observation",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "c7aef29905444c31f32c",
+      "review": "reconcile_readback",
+      "original_test": false,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "cbef5840927bc12c28c4",
+      "review": "retain_test",
+      "original_test": true,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    },
+    {
+      "arm": "fit",
+      "id": "fe0175671b4fe72ec2fa",
+      "review": "retain_test",
+      "original_test": true,
+      "unsupported_test": false,
+      "unsupported_claim": false
+    }
+  ]
+}

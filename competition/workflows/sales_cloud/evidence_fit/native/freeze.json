@@ -1,0 +1,15 @@
+{
+  "frozen_utc": "2026-12-12T03:59:19.248994+00:00",
+  "files_sha256": {
+    "capture.py": "1df53bfd7808bcb51fab4da87a626462bc727037a06d32dcead6b04dbb5dda68",
+    "spec.json": "c5a11804f0428c2720653cd4dc9342fb2cec851dbea0483a7c4a934b2093c863",
+    "forecasts.json": "297698bf289b0ae653676ee7c9f35af05b6734c4d699bb59fa7b1c594032c1c4",
+    "src/EfCatalogQuarantine.cls": "489fd882f880c24312edc8f3f277ff95b0cde24798acbe201742620e06490f77",
+    "src/EfCatalogQuarantine.cls-meta.xml": "3a31d117e3c855b937d340b20754b03ad66c0c156d57b7c64011aa5437437b51",
+    "src/EfOnboardingHandoff.cls": "5f7ace669225756a347312a79a5f70210c5c633bda3eff98996fbddcf2392d6c",
+    "src/EfOnboardingHandoff.cls-meta.xml": "3a31d117e3c855b937d340b20754b03ad66c0c156d57b7c64011aa5437437b51",
+    "src/EfWorkflowProfile.cls": "e4dbef16f86d954068bac56f589f9268712d8f9e96f1e2ffdce8a9f2539634f4",
+    "src/EfWorkflowProfile.cls-meta.xml": "3a31d117e3c855b937d340b20754b03ad66c0c156d57b7c64011aa5437437b51"
+  },
+  "collector_frozen_utc": "2026-12-12T03:59:56.441172+00:00"
+}

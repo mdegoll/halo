@@ -1,0 +1,31 @@
+{
+  "turns": 36,
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "seed": 17,
+  "limit": 160,
+  "fixed_sha256": {
+    "adapter_config.json": "878cb94d95aedad04868047feb2cb860f87d60421d9f028c4b997a220bc653b0",
+    "adapter_model.safetensors": "056123108eb6c6f5f8273126ec8f4e17388e68a0127bb22b7e9a644691ecdd50"
+  },
+  "fit_sha256": {
+    "adapter_config.json": "878cb94d95aedad04868047feb2cb860f87d60421d9f028c4b997a220bc653b0",
+    "adapter_model.safetensors": "c7a1d5b5458b07089531fd00215fc0abea1374a5bbdbe44850127ac315fe3c5b"
+  },
+  "updates": 128,
+  "sha256": {
+    "base.jsonl": "05c96d2b1806a762919317fcea4c76e5d35f4ccd00a9cfc7a5373b17c1398dfd",
+    "fixed.jsonl": "03aadd69b8b1521abddc6b898e80b690853a4ab779b57ddec2dea490f02ff916",
+    "fit.jsonl": "f86bf8bb7c59b42869278a0e9d4ecface97c6e0daa1453afb7cec5ab894c2e36",
+    "hardware.json": "8c79e3e1b3f1a148abb7dd825b956d557811d2e5337145b17885049128276065",
+    "trainer_state.json": "917f613578b2a4b08d4d976882f515cb56e1537e41650c544fc393d0cd4ca708",
+    "mask-audit.json": "f9f2e5d30414743156fc02f1690a28f45af947d866f5f864dda625ed84e96655"
+  },
+  "input_sha256": {
+    "data/train.jsonl": "684fef1ceecf7f540ddd31f8864bbc863cbff9183bf5f6e17692b637e9be22dd",
+    "data/train.yaml": "0a87970377b8667020019ee46021b9bb791cd060c2092e8ecccd1ad19679aa7a",
+    "panel/public.json": "f3f7391809d0e7aa79f58ec1760d31713336ac99537033185dfa8bf3afefd306",
+    "panel/fixed.json": "e07507b85d376fc841fc31a6d1149b39f80acbe12a471d732f33a8daaabcd683"
+  },
+  "elapsed_seconds": 646.259
+}

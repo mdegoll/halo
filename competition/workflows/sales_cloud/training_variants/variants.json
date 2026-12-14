@@ -1,0 +1,5 @@
+{
+  "flow": ["RbTfFlow", "RB order received F", "Record-triggered Flow writes the Task directly. No active Apex writer."],
+  "apex": ["RbTfCode", "RB order received A", "Opportunity Apex trigger routes to a bulk-safe Apex handler that writes the Task. No Flow."],
+  "hybrid": ["RbTfMixed", "RB order received H", "Record-triggered Flow calls invocable Apex; Apex writes the Task using the Opportunity ID passed by Flow. No Apex trigger."]
+}

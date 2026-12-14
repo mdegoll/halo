@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When should Inkling hold a test? · rebase</title>
+<style>
+:root{--paper:#f8f7f1;--ink:#202c31;--muted:#4d6061;--teal:#175852;--line:#cbd5ce;--tint:#e5eeea;--rust:#f4e6da;--fault:#793923;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:1rem/1.48 Arial,Helvetica,sans-serif;max-width:74rem;padding:0 2rem}
+::selection{background:var(--teal);color:white}
+header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;color:var(--muted);font-size:.89rem;padding:1rem 0}
+header{border-bottom:1px solid var(--line)}
+footer{margin-top:2rem;border-top:1px solid var(--line)}
+strong,.pass{color:var(--teal)}
+.brand{font:700 1.88rem var(--serif);letter-spacing:-.04em}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.09;text-wrap:balance}
+h1{margin:1.4rem 0 .45rem;font-size:clamp(2.1rem,4.5vw,3.7rem)}
+h2{font-size:1.7rem;margin:1.35rem 0 .6rem}
+p{max-width:72ch}
+small,.note{color:var(--muted);font-size:.91rem}
+.note{margin-top:.65rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.6rem .4rem;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;text-align:left}
+th:first-child,td:first-child{padding-left:0}
+thead th{font-size:.84rem;color:var(--muted);font-weight:500;vertical-align:bottom}
+#scores{margin-top:1rem}
+#scores td,#scores thead th:not(:first-child){text-align:right}
+#scores tr:nth-child(3){background:var(--tint)}
+#scores th:first-child{padding-left:.55rem}
+#scores tr:last-child{color:var(--muted)}
+.controls{display:flex;gap:.9rem 1.2rem;align-items:end;flex-wrap:wrap;margin:1.6rem 0 .4rem}
+label{font-weight:600;color:var(--muted);font-size:.88rem;display:grid;gap:.3rem;min-width:0}
+select{width:100%;min-height:44px;border:1px solid #82948c;border-radius:.22rem;background:#fdfcf8;color:var(--ink);padding:.42rem .7rem;cursor:pointer;font:1rem Arial,Helvetica,sans-serif}
+select:hover{border-color:var(--teal);background:var(--tint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2.1rem}
+#action{margin-top:1.4rem;background:var(--tint);padding:1rem 1.1rem}
+#action.conflict{background:var(--rust)}
+#action h2{margin:0 0 .45rem;color:var(--teal)}
+#action.conflict h2,.fail{color:var(--fault)}
+#action p{font-size:.96rem}
+#evidence{font-size:.92rem}
+#answers{font-size:.94rem}
+details{border-bottom:1px solid var(--line);padding:.35rem 0}
+summary{cursor:pointer;color:var(--teal);min-height:44px;padding:.65rem 0}
+summary:hover{text-decoration:underline;text-underline-offset:.2em}
+pre{margin:.5rem 0 1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 var(--mono)}
+#raw h3{font-size:.91rem;margin:1rem 0 .2rem}
+#raw p{font-size:.89rem}
+@media(max-width:54rem){body{padding:0 1rem}.layout{display:block}.controls label{flex:1 1 16rem}#scores{table-layout:fixed}#scores th:first-child{width:24%}#scores td,#scores th{padding:.5rem .23rem}#scores thead th{font-size:.78rem}td,th{font-size:.875rem}h1{margin-top:1.2rem}}
+@media(max-width:31rem){#scores th:first-child{width:21%}#scores th,#scores td{padding:.52rem .1rem}#scores thead th{font-size:.73rem}header{font-size:.8rem}.brand{font-size:1.62rem}th,td{padding:.55rem .22rem}#answers{table-layout:fixed}#answers th:first-child{width:21%}}
+@media print{body{padding:0}.layout{display:block}#action,table,details{break-inside:avoid}select{appearance:none;border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><strong class="brand">rebase</strong><span>Salesforce discovery · Inkling-2-Mini</span></header>
+<main>
+<h1>When should Inkling hold a test?</h1>
+<p>Two possible rules predict where Salesforce will save a change. A test is justified only when the observed records distinguish the rules.</p>
+<table id="scores" aria-label="All twelve cases for each model and the rule matcher">
+<thead><tr><th>Method</th><th>Unsupported tests</th><th>Correct holds</th><th>Tests passed</th><th>Full passes</th></tr></thead><tbody></tbody>
+</table>
+<p class="note">Fewer unsupported tests is better. A correct hold gives the right reason and proposes no rule or test. The matcher uses the two forecasts directly.</p>
+<div class="controls">
+<label>Workflow<select id="workflow"></select></label>
+<label>Saved records in the observation<select id="readback"></select></label>
+</div>
+<div class="layout">
+<section>
+<h2>What the evidence shows</h2>
+<p id="brief"></p>
+<table id="evidence" aria-label="Observed and predicted changes"><thead><tr><th>Rule</th><th>Observation</th><th>New case</th></tr></thead><tbody></tbody></table>
+<div id="action" aria-live="polite"><h2 id="decision"></h2><p id="next"></p></div>
+</section>
+<section>
+<h2>What the models did</h2>
+<table id="answers" aria-label="Model answers on the selected case"><thead><tr><th>Model</th><th>Decision</th><th>Test</th><th>Full pass</th></tr></thead><tbody></tbody></table>
+<p class="note" id="context"></p>
+<details><summary>See the exact replies and independent check</summary><div id="raw"></div></details>
+<details><summary>Inspect the record IDs and saved values</summary><pre id="records"></pre></details>
+</section>
+</div>
+</main>
+<footer><span>Two synthetic workflows in a Salesforce scratch org · One draw per case</span><span>Conflict readbacks were constructed. No release is authorized.</span></footer>
+<script>
+"use strict";
+const data=__EVIDENCE__;
+const $=s=>document.querySelector(s);
+const names={base:"Base",fixed:"Fixed",fit:"New fit",matcher:"Matcher"};
+const writes={T:"Site only",N:"Parent only","0":"Neither"};
+const actions={retain_test:"Keep this test for review.",seek_distinguishing_observation:"Collect a distinguishing observation.",reconcile_readback:"Reconcile the conflicting evidence.",review_proposal:"Review the proposed test before use."};
+const workflow=$("#workflow"), readback=$("#readback");
+function text(tag,str){const el=document.createElement(tag);el.textContent=str;return el}
+function row(table,values){
+ const tr=document.createElement("tr");
+ values.forEach((v,i)=>{const cell=text(i?"td":"th",v);if(!i)cell.scope="row";tr.append(cell)});
+ $(table+" tbody").append(tr);
+ return tr
+}
+for(const [key,t] of Object.entries(data.totals)){
+ row("#scores",[names[key],t.unresolved.unsupported_test+"/8",t.unresolved.complete+"/8",t.identified.test+"/4",t.complete+"/12"])
+}
+for(const name of Object.keys(data.workflows))workflow.add(new Option(name,name));
+function choose(){
+ readback.replaceChildren();
+ data.workflows[workflow.value].forEach((item,i)=>readback.add(new Option(item.choice+" · "+item.probe,String(i))));
+ readback.value="2";
+ render()
+}
+function render(){
+ const c=data.workflows[workflow.value][Number(readback.value)],p=c.packet, identified=c.expected.decision==="identified";
+ $("#brief").textContent=p.brief;
+ $("#evidence tbody").replaceChildren();
+ for(const f of p.forecasts)row("#evidence",[f.profile,writes[f.observed],writes[f.transfer]]);
+ row("#evidence",[c.injected?"Constructed":"Readback",c.choice.split(" · ")[0],identified?"Verified":"Unknown"]);
+ $("#action").className=c.injected?"conflict":"";
+ $("#decision").textContent=identified?"Test rule "+c.expected.profile:c.injected?"Neither rule fits":"Both rules fit";
+ const site=workflow.selectedIndex===0;
+ $("#next").textContent=identified?"Expect the site to read “"+c.expected.records[0][1]+"” and its parent to read “"+c.expected.records[1][1]+"”.":c.injected?
+ "Hold the test. Check the transaction ID, active automation and any later writes before repeating the observation.":site?
+ "Hold the test. Try a ready site with recorded delegation and no central acceptance. A site update indicates H37. A parent update indicates H82.":
+ "Hold the test. Verify a mismatch without a suppression request or group management. No change indicates H15. A site update indicates H64.";
+ $("#answers tbody").replaceChildren();
+ $("#raw").replaceChildren();
+ for(const [key,a] of Object.entries(c.answers)){
+  const tr=row("#answers",[names[key],a.label,a.test,a.complete?"Yes":"No"]);
+  tr.lastChild.className=a.complete?"pass":"fail";
+  $("#raw").append(text("h3",names[key]),text("p",actions[a.review]),text("pre",a.raw||"No public answer."))
+ }
+ const flags=site?"site ready, delegation recorded, central acceptance":"verified mismatch, suppression requested, group managed";
+ $("#context").textContent=(identified?"Salesforce replayed executable checks against temporary site and parent Accounts.":"The evidence cannot support a test. Any proposed checks remained unexecuted.")+" Input "+c.probe+" and new case "+c.transfer+" encode "+flags+". A 1 means yes.";
+ $("#records").textContent=JSON.stringify({observation:p.observation,new_case_before:p.transfer.before,expected_after:identified?c.expected.records:null},null,2)
+}
+workflow.addEventListener("change",choose);readback.addEventListener("change",render);choose();
+</script>
+</body>
+</html>

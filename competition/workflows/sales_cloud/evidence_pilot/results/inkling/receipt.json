@@ -1,0 +1,48 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "started_utc": "2026-12-11T05:30:44.613094+00:00",
+  "archive_sha256": "f6a779df4b82d5d587918e905da78d9fa57baeeca7a2d18567629cce1d23ecb5",
+  "gpu": "H200",
+  "cpu": [
+    8.0,
+    8.0
+  ],
+  "memory_mib": [
+    98304,
+    98304
+  ],
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "minutes": 40,
+  "gross_per_minute": "0.140500800",
+  "compute_bound_usd": "5.620032000",
+  "additional_storage_and_transfer_reserve_usd": "1",
+  "prior_local_reserved_usd": "0",
+  "aggregate_bound_usd": "6.620032000",
+  "pilot_cap_usd": "50",
+  "pricing_source": "https://modal.com/pricing",
+  "billing": {
+    "basis": "Modal Sandbox cost accounting, gross before credits",
+    "provider_rows_available": true,
+    "provider_gross_usd": "2.31700268",
+    "groups": [
+      {
+        "Memory": "0.28998404",
+        "CPU": "0.14287755",
+        "H200": "1.88414108"
+      }
+    ]
+  },
+  "source_sha256": {
+    "run.json": "534e4391a07477874f312d2f92b0788817df7d8748ade7bd377121e00ecae269",
+    "hardware.json": "2001d0520d87deae50708ca0d87afd61fdc8b2a9f69000cc23315f91e590da46",
+    "calibration.json": "f1857006b9938e56a552ebe60e43ab34344cbe90efa69b49c7ea098d54108bd3",
+    "base-readiness.json": "4bfc0ae5128b78ff023b12ff36898cabff0d370bc8ee4aa8b5f0cde75cdc4d24",
+    "base.jsonl": "f4822ea9fb3444c65919c3aa0cedff7f8c16d3e8677bf503900996a5c412fe04",
+    "adapted.jsonl": "c3cc7655918f810a99f6158246a857975cf3b78f2cce65d016cc41b3944045ef",
+    "fit/checkpoint-42/trainer_state.json": "11535f7998f0b0e08584a2e9b8ac163d7e55e6a1c7699c380f5c369d9502726e",
+    "exam/base.jsonl": "5b4085093a8e159dd3ac2a85fbb8c49a3c710e9da77c68b9b7073673e6287252",
+    "exam/adapter.jsonl": "d61ab22add9adbc177169d31a2381face8cd06063074f1c8c87338fa2d969f81",
+    "exam/report.json": "75262d2f527cc19446b3a52d0e5fe2113fb81878b3c381e5e35a764dc77c422d"
+  }
+}

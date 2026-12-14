@@ -1,0 +1,15 @@
+{
+  "basis": "Apex source and three-bit input order from spec.json, frozen before remote capture",
+  "K4D": {
+    "110": "Under H37 the recorded delegation qualifies the ready site for a site write. Under H82 recorded delegation sends the write to the parent.",
+    "101": "Central acceptance qualifies the ready site under either profile and absence of delegation leaves the write at the site.",
+    "111": "Under H37 a ready site with delegation or central acceptance receives the write. Under H82 recorded delegation takes precedence over the fallback for central acceptance and sends the write to the parent.",
+    "100": "No authorization flag is true, so neither profile writes."
+  },
+  "M7B": {
+    "100": "With no suppression request H15 makes no write. H64 permits a verified mismatch to proceed, and the locally managed catalog causes a site write.",
+    "000": "Without a verified mismatch neither profile writes.",
+    "101": "H15 requires a suppression request even for a verified mismatch, so both Accounts retain their baseline values. H64 records a verified mismatch independently of a request and group management sends it to the parent.",
+    "110": "The mismatch and suppression request qualify under both profiles, and both write to the site because the group does not manage the catalog."
+  }
+}

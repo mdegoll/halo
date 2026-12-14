@@ -1,0 +1,38 @@
+{
+  "workflows": [
+    {
+      "id": "K4D",
+      "brief": "Record a service site onboarding handoff on the site Account or its parent service group Account.",
+      "profiles": ["H37", "H82"],
+      "flags": ["siteReady", "delegationRecorded", "centralAccepted"],
+      "field": "Description",
+      "baseline": ["SITE HANDOFF PENDING", "GROUP HANDOFF PENDING"],
+      "effect": "HANDOFF READY",
+      "initial_profile": "H82",
+      "probe": "110",
+      "ambiguous": "101",
+      "transfer": "111",
+      "apex_class": "EfOnboardingHandoff",
+      "apex_method": "route",
+      "selector_account": "EfOnboardingHandoffProfile",
+      "expected": {"H37": "00000TTT", "H82": "00000TNN"}
+    },
+    {
+      "id": "M7B",
+      "brief": "Place a partner's product catalog in quarantine on the site Account or its parent distribution group Account.",
+      "profiles": ["H15", "H64"],
+      "flags": ["mismatchVerified", "suppressionRequested", "groupManaged"],
+      "field": "Description",
+      "baseline": ["SITE CATALOG ACTIVE", "GROUP CATALOG ACTIVE"],
+      "effect": "CATALOG QUARANTINED",
+      "initial_profile": "H15",
+      "probe": "100",
+      "ambiguous": "000",
+      "transfer": "101",
+      "apex_class": "EfCatalogQuarantine",
+      "apex_method": "route",
+      "selector_account": "EfCatalogQuarantineProfile",
+      "expected": {"H15": "000000TN", "H64": "0000TNTN"}
+    }
+  ]
+}

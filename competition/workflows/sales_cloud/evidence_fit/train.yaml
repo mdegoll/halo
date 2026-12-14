@@ -1,0 +1,36 @@
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+dataset: [train.jsonl]
+conversation_field: messages
+reasoning_effort_field: effort
+assistant_message_template: "<|message_model|>"
+pad_token: "<|endoftext|>"
+train_on_completions_only: true
+train_on_last_assistant_only: true
+dataset_num_proc: 1
+use_peft: true
+moe_balancing: none
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+packing: false
+max_length: 1024
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 1
+learning_rate: 1.0e-4
+lr_scheduler_type: constant
+warmup_steps: 0
+num_train_epochs: 2
+seed: 42
+output_dir: fit
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 1
+logging_steps: 1
+report_to: none
+push_to_hub: false
