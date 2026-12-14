@@ -31,10 +31,10 @@ track: "opt-nemotron"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Pack streamed Nemotron documents in a single token copy"
+title: "Read the next Parquet batch while packing Nemotron documents"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Pack retained text rows in stable best-fit order. Copy each kept token once into its final bin and append EOS when it fits. This experimental branch has no official measurement."
+description: "Read one Parquet batch ahead while packing retained text rows in stable best-fit order. Copy each kept token once into its final bin and append EOS when it fits. This experimental branch has no official measurement."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it

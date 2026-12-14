@@ -16,11 +16,11 @@ One warm-up per version preceded six timed blocks. Each block used a different o
 | Deferred EOS and stable packing | 1.8445 s | 15.585 s | 1.445× | 6 of 6 |
 | Same packer, direct Arrow buffers and memory mapping | 1.912 s | 15.604 s | 1.394× | 6 of 6 |
 
-Packing alone reduced median prep time by 30.8%. The extra buffer and mapping changes lost time compared with that version. The implementation on this branch uses the packer alone. [Every timed value and order](first.json)
+Packing alone reduced median prep time by 30.8%. The extra buffer and mapping changes lost time compared with that version. Commit `ae45ec8c045501c34adac3556945838159267e21` uses the packer alone. [Every timed value and order](first.json)
 
 ## Separate read-ahead test
 
-A single background reader requested the next batch before packing finished. Four measured pairs alternated order after one warm-up each. Median prep went from 11.6845 seconds to 10.321 seconds. Read-ahead won 4 pairs. The gap exceeded the reference noise band on this local run. The same packer ran much slower in this second session. Other local checks ran on separate pinned CPU sets during part of this test. Compare only within pairs. We left read-ahead out of the implementation pending a repeat on a consistent host. [Every timed value and order](read-ahead.json)
+A single background reader requested the next batch before packing finished. Four measured pairs alternated order after one warm-up each. Median prep went from 11.6845 seconds to 10.321 seconds. Read-ahead won 4 pairs. The gap exceeded the reference noise band on this local run. The same packer ran much slower in this second session. Other local checks ran on separate pinned CPU sets during part of this test. Compare only within pairs. The subsequent experiment combines both changes and closes pending workers before the source file closes. [Every timed value and order](read-ahead.json)
 
 ## Output and limits
 

@@ -109,7 +109,9 @@ For `bfd`, the packer sorts by decreasing length and breaks ties by input order.
 tightest bin that fits, taking the first bin in the queue when several have the same space.
 It appends EOS during the final copy when the token fits inside the length limit.
 The `bfd_split` and `wrapped` strategies still use TRL.
-Two threads pack independent batches with at most two outstanding calls.
+When several workers are available, a reader decodes one extra Parquet batch while the packers run.
+Two threads pack independent batches with at most two outstanding calls. The tool waits for the
+reader and packers to stop before closing the source file, even if a write fails.
 With one worker, the stream packs each batch in sequence.
 One writer saves the packed batches in input order. The tool publishes the dataset after it closes
 the Arrow stream and writes the metadata.

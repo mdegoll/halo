@@ -1,4 +1,4 @@
-# Pack streamed Nemotron documents in a single token copy
+# Read the next Parquet batch while packing Nemotron documents
 
 Team lead: @mdegoll
 
@@ -6,9 +6,9 @@ Experimental branch `feat/opt-nemotron-astra-sprint` for `opt-nemotron`, data pr
 
 ## Method
 
-We stream a local Parquet file through Gigatoken and verify sample token IDs against nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. The writer drains completed batches in order. Split and wrapped packing still use TRL.
+We stream a local Parquet file through Gigatoken and verify sample token IDs against nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16. After filtering, the packer works on the same batches as Halo. It tracks how much space remains in each open bin, preserving source order for equal lengths and queue order for equal space. It copies each retained token into its final position and adds the end token when space remains. One reader decodes the next Parquet batch while two workers pack. The writer drains completed batches in order. The reader stops before the file closes, including on errors. Split and wrapped packing still use TRL.
 
-The [CPU pilot](artifacts/packed-bfd/README.md) covers data preparation and readback. It establishes neither training throughput nor a reference score. The logs and writeup for earlier experiments describe their original commits.
+The [CPU pilot](artifacts/packed-bfd/README.md) compared packing and read-ahead separately. This draft combines both changes and adds explicit cleanup on failure. The pilot covers data preparation and readback. The logs and writeup for earlier experiments describe their original commits.
 
 ## Reproduce
 

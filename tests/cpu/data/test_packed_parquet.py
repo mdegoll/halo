@@ -2,7 +2,8 @@
 
 import json
 from dataclasses import replace
-from threading import Event
+from threading import Event, current_thread
+from types import SimpleNamespace
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -109,6 +110,48 @@ def test_pack_keeps_source_order_when_second_batch_finishes_first(monkeypatch, s
     documents = pa.array([[1], [2], [3], [4]], type=pa.list_(pa.int32()))
     packed = list(packed_parquet._pack_windows(iter([documents]), config, count=4))
     assert pa.concat_tables(packed)["input_ids"].to_pylist() == documents.to_pylist()
+
+
+@pytest.mark.parametrize("failure", ["read", "write"])
+@pytest.mark.parametrize("workers", [1, 2])
+def test_input_reader_stops_before_bake_returns_on_error(monkeypatch, tmp_path, failure, workers):
+    """A failed writer must not leave a thread reading the caller's Parquet file."""
+    threads = []
+    batch = pa.record_batch({"body": ["a", "b"]})
+    encoded = pa.array([[1], [2]], type=pa.list_(pa.int32()))
+
+    def batches(**kwargs):
+        for index in range(16):
+            threads.append(current_thread())
+            if failure == "read" and index == 1:
+                raise OSError("read failed")
+            yield batch
+
+    def sink(tables, output):
+        for _ in tables:
+            if failure == "write":
+                raise OSError("write failed")
+        pytest.fail("the reader error should have propagated")
+
+    source = SimpleNamespace(schema_arrow=batch.schema, metadata=SimpleNamespace(num_rows=32), iter_batches=batches)
+    config = PreprocessingConfig(
+        model_name_or_path="unused", mode="text", text_field="body", pack_sequences=True, num_proc=workers
+    )
+    monkeypatch.setattr(packed_parquet, "PACK_BATCH_ROWS", 2)
+    monkeypatch.setattr(packed_parquet, "resolve_map_num_proc", lambda requested: requested)
+    monkeypatch.setattr(packed_parquet, "build_document_encoder", lambda tokenizer: object())
+    monkeypatch.setattr(packed_parquet, "_encode", lambda *args, **kwargs: encoded)
+    monkeypatch.setattr(packed_parquet, "_save_train", sink)
+    with pytest.raises(OSError, match=f"{failure} failed") as exc:
+        packed_parquet.bake_packed_parquet(source, SimpleNamespace(eos_token_id=0), config, str(tmp_path))
+    # Keep the traceback live. Garbage collection must not be responsible for draining the reader.
+    assert exc.value.__traceback__ is not None
+    assert threads and len(set(threads)) == 1
+    if workers == 1:
+        assert threads[0] is current_thread()
+    else:
+        assert not threads[0].is_alive()
+    assert len(threads) < 16
 
 
 if __name__ == "__main__":
